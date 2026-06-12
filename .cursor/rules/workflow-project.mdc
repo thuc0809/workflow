@@ -1,0 +1,47 @@
+---
+description: Tổng quan dự án workflow LangGraph — đọc AGENTS.md trước khi làm việc
+alwaysApply: true
+---
+
+# Workflow Project — LangGraph Studio
+
+**Đọc [AGENTS.md](../../AGENTS.md) trước** mỗi khi bắt đầu task trong project này.
+
+## Dự án là gì
+
+Knowledge base Markdown (không có code) để thiết kế workflow trên LangGraph Studio.
+
+## Cấu trúc
+
+| Folder | Vai trò |
+|--------|---------|
+| `nodes/` | Catalog định nghĩa từng loại node |
+| `references/` | Enum/option dùng chung (model, strategy) — **không** để trong `nodes/` |
+| `projects/` | Workflow cụ thể user đang xây dựng |
+
+## Node chính
+
+- **Start** (`input`) — entry, thu input user
+- **Knowledge Retrieval** — RAG, cung cấp context
+- **LLM** — gọi model một lần
+- **Agent** — suy luận nhiều bước + tool
+- **Supervisor** (`agent`, strategy Supervisor) — điều phối sub-agent
+- **Conditional** — phân nhánh IF/ELIF/ELSE
+- **Answer** — exit, trả response cuối
+
+Luồng cơ bản: `Start → [KR] → LLM/Agent/Supervisor → [Conditional] → Answer`
+
+## Khi làm việc
+
+1. Tham chiếu `nodes/<tên>.md` cho cấu hình node
+2. Tham chiếu `references/` cho model, strategy
+3. Workflow cụ thể viết trong `projects/<tên>/workflow.md`
+4. Không sửa catalog `nodes/` khi chỉ cấu hình workflow — override trong `projects/`
+5. Viết tiếng Việt; giữ nguyên label UI Studio (tiếng Anh)
+6. Enum/dropdown mới → thêm vào `references/`, link từ node liên quan
+
+## Tham chiếu nhanh
+
+- [AGENTS.md](../../AGENTS.md) — hướng dẫn đầy đủ
+- [references/models.md](../../references/models.md) — MODEL, TRANSCRIPTION MODEL
+- [references/agent-strategies.md](../../references/agent-strategies.md) — Agent Strategy

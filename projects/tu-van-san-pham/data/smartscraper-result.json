@@ -1,0 +1,1128 @@
+{
+    "products": [
+        {
+            "name": "Laptop Dell Pro 14 Essential PV14250",
+            "product_url": "https://www.phucanh.vn/laptop-dell-pro-14-essential-pv14250-71084489.html",
+            "promotion_price_vnd": "23.990.000",
+            "vnpay_price_vnd": "23.790.000",
+            "original_price_vnd": "29.887.000",
+            "discount_percent": 20,
+            "brand": "Dell",
+            "specs": {
+                "cpu": "Core 5 120U 1.4GHz",
+                "ram_gb": 16,
+                "storage": {
+                    "capacity_gb": 1000,
+                    "type": "SSD"
+                },
+                "gpu": "Intel Iris Xe",
+                "screen": "14 inch FHD+",
+                "os": "Windows 11 Home"
+            },
+            "warranty": "24 Tháng. Tại hãng. Tại nơi sử dụng. Đổi mới 30 ngày",
+            "stock": "Có hàng"
+        },
+        {
+            "name": "Laptop Dell 14 DC14250 DC4C5386W",
+            "product_url": "https://www.phucanh.vn/laptop-dell-14-dc14250-dc4c5386w.html",
+            "promotion_price_vnd": "22.990.000",
+            "vnpay_price_vnd": "22.790.000",
+            "original_price_vnd": "28.790.000",
+            "discount_percent": 21,
+            "brand": "Dell",
+            "specs": {
+                "cpu": "Core 5 120U 1.4GHz",
+                "ram_gb": 16,
+                "storage": {
+                    "capacity_gb": 512,
+                    "type": "SSD"
+                },
+                "gpu": "Intel UHD",
+                "screen": "14 inch WUXGA",
+                "os": "Windows 11 Home + Microsoft Office Home 2024 + Microsoft 365 Basic 1 year"
+            },
+            "warranty": "12 Tháng. Tại hãng. Tại nơi sử dụng. Đổi mới 30 ngày",
+            "stock": "Có hàng"
+        },
+        {
+            "name": "Laptop Acer Aspire Lite 14 AL14 71P 55P9",
+            "product_url": "https://www.phucanh.vn/laptop-acer-aspire-lite-14-al14-71p-55p9.html",
+            "promotion_price_vnd": "18.390.000",
+            "vnpay_price_vnd": "18.190.000",
+            "original_price_vnd": "23.387.000",
+            "discount_percent": 22,
+            "brand": "Acer",
+            "specs": {
+                "cpu": "Core i5 13500H 2.6GHz",
+                "ram_gb": 16,
+                "storage": {
+                    "capacity_gb": 512,
+                    "type": "SSD"
+                },
+                "gpu": "Intel Iris Xe",
+                "screen": "14 inch WUXGA",
+                "os": "Windows 11 Home"
+            },
+            "warranty": "24 Tháng. Tại hãng (Pin 12 tháng). Bảo hành 3S1. Đổi mới 30 ngày",
+            "stock": "Có hàng"
+        },
+        {
+            "name": "Laptop Dell 15 DC15250 i5",
+            "product_url": "https://www.phucanh.vn/laptop-dell-15-dc15250-i5u165w11slu-5.html",
+            "promotion_price_vnd": "20.790.000",
+            "vnpay_price_vnd": "20.590.000",
+            "original_price_vnd": "25.990.000",
+            "discount_percent": 21,
+            "brand": "Dell",
+            "specs": {
+                "cpu": "Core i5 1334U 1.3GHz",
+                "ram_gb": 16,
+                "storage": {
+                    "capacity_gb": 512,
+                    "type": "SSD"
+                },
+                "gpu": "Intel UHD",
+                "screen": "15.6 inch FHD",
+                "os": "Windows 11 Home + Office Home 2024"
+            },
+            "warranty": "12 Tháng. Tại hãng. Tại nơi sử dụng. Đổi mới 30 ngày",
+            "stock": "Có hàng"
+        },
+        {
+            "name": "Laptop Lenovo LOQ Gaming 15ARP10E (R5 7535HS/ 16GB/ 512GB SSD/ RTX 3050 6Gb/ 15.6 inch FHD/ 144Hz/ Win11/ Grey/ 2Y)",
+            "promotion_price": "24.390.000 ₫",
+            "vnpay_price": "24.190.000 ₫",
+            "original_price": "35.990.000 ₫",
+            "discount_percent": "33%",
+            "cpu": "Ryzen 5 7535HS 3.3Ghz",
+            "ram": "16GB",
+            "storage": "512GB SSD",
+            "gpu": "GeForce RTX 3050 6Gb",
+            "screen": "15.6 inch FHD (144Hz)",
+            "os": "Windows 11 Home",
+            "warranty": "24 Tháng. Tại hãng (Pin 12 tháng). Tại nơi sử dụng. Đổi mới 30 ngày",
+            "stock": "✔ Có hàng",
+            "description_summary": "Bộ VXL: Ryzen 5 7535HS 3.3Ghz; Bộ nhớ RAM: 16Gb DDR5 4800; Ổ cứng: 512Gb SSD; Card màn hình: VGA Nvidia - Nvidia GeForce RTX 3050 6Gb GDDR6; Kích thước màn hình: 15.6inch Full HD; Hệ điều hành: Windows 11 Home",
+            "promotions": [
+                "Giảm tới 1.000.000đ cho Học sinh, Sinh viên, Giáo viên",
+                "Chốt không dây",
+                "Bán đi chuột Phú Anh",
+                "Cặp hoặc Balo thời trang",
+                "Tặng dịch vụ bảo trì bảo dưỡng Laptop miễn phí trước đến Phú Anh",
+                "Giảm 500.000VNĐ cho màn hình khi mua kèm",
+                "Giảm 10% khi mua kèm phụ kiện Laptop, Giá làm mát, Tai, Cáp, Balo",
+                "Giảm thêm 5% cho bộ chuyển đổi khi mua kèm",
+                "Giảm thêm 5% cho loa khi mua kèm",
+                "Mua kèm giảm lên tới 10% cho Phím, Chụt, Gaming Gear"
+            ]
+        },
+        {
+            "name": "Laptop Dell Pro 14 Essential PV14250 120U 08512U (Core 5 120U/ 8GB/ 512GB SSD/ 14 inch FHD+/ NoOS/ Platinium Silver/ 2Y)",
+            "promotion_price": "19.390.000 ₫",
+            "vnpay_price": "19.190.000 ₫",
+            "original_price": "19.790.000 ₫",
+            "discount_percent": "3%",
+            "cpu": "Core 5 120U 1.4GHz",
+            "ram": "8GB",
+            "storage": "512GB SSD",
+            "gpu": "Intel Iris Xe",
+            "screen": "14 inch FHD+",
+            "os": "NoOS",
+            "warranty": "24 Tháng. Tại hãng. Tại nơi sử dụng. Đổi mới 30 ngày",
+            "stock": "✔ Có hàng",
+            "description_summary": "Bộ VXL: Core 5 120U 1.4GHz; Bộ nhớ RAM: 8Gb DDR5 5200; Ổ cứng: 512Gb SSD; Card màn hình: VGA onboard - Intel Iris Xe Graphics; Kích thước màn hình: 14.0inch Full HD+; Hệ điều hành: NoOS",
+            "promotions": [
+                "Giảm tới 1.000.000đ cho Học sinh, Sinh viên, Giáo viên",
+                "Chốt không dây",
+                "Bán đi chuột Phú Anh",
+                "Cặp hoặc Balo thời trang",
+                "Tặng dịch vụ bảo trì bảo dưỡng Laptop miễn phí trước đến Phú Anh",
+                "Giảm 500.000VNĐ cho màn hình khi mua kèm",
+                "Giảm 10% khi mua kèm phụ kiện Laptop, Giá làm mát, Tai, Cáp, Balo",
+                "Giảm thêm 5% cho bộ chuyển đổi khi mua kèm",
+                "Giảm thêm 5% cho loa khi mua kèm",
+                "Mua kèm giảm lên tới 10% cho Phím, Chụt, Gaming Gear",
+                "Giảm tới 100.000 VND cho phần mềm Windows - Office kèm máy tính"
+            ]
+        },
+        {
+            "name": "Laptop Asus Vivobook 14 X1404VA-EB609W (Core 3 100U/ 8GB/ 512GB SSD/ 14 inch FHD/ Win11/ Silver)",
+            "promotion_price": "15.390.000 ₫",
+            "vnpay_price": "15.190.000 ₫",
+            "original_price": "18.990.000 ₫",
+            "discount_percent": "19%",
+            "cpu": "Core 3 100U 1.2GHz",
+            "ram": "8GB",
+            "storage": "512GB SSD",
+            "gpu": "Intel UHD",
+            "screen": "14 inch FHD",
+            "os": "Windows 11 Home",
+            "warranty": "24 Tháng. Tại hãng (Pin 12 tháng). Bảo hành toàn cầu. Đổi mới 30 ngày",
+            "stock": "✔ Có hàng",
+            "description_summary": "Bộ VXL: Core 3 100U 1.2GHz; Bộ nhớ RAM: 8Gb (Onboard) DDR5; Ổ cứng: 512Gb SSD; Card màn hình: VGA onboard - Intel UHD Graphics; Kích thước màn hình: 14.0inch Full HD; Hệ điều hành: Windows 11 Home",
+            "promotions": [
+                "Giảm ngay 30% khi khách hàng mua gói dịch vụ bảo hành rời vè ADP 1 năm/ 2 năm khi khách mua kèm laptop Asus",
+                "Tặng chuốt không dây",
+                "Tặng balo Phúc Anh",
+                "Tặng dịch vụ bảo trì bảo dưỡng Laptop miễn phí trước đến Phú Anh",
+                "Giảm tới 1.000.000đ cho Học sinh, Sinh viên, Giáo viên",
+                "Giảm tới 500.000VNĐ cho màn hình khi mua kèm",
+                "Giảm 10% khi mua kèm phụ kiện Laptop, Giá làm mát, Tai, Cáp, Balo",
+                "Giảm thêm 5% cho bộ chuyển đổi khi mua kèm",
+                "Giảm thêm 5% cho loa khi mua kèm",
+                "Mua kèm giảm lên tới 10% cho Phím, Chụt, Gaming Gear"
+            ]
+        },
+        {
+            "name": "Laptop Dell 15 DC15250 i5 (i5 1334U/ 16GB/ 512GB SSD/ 15.6 inch FHD/ 120Hz/ Win 11/ Office/ Silver/ 1Y)",
+            "promotion_price": "20.790.000 ₫",
+            "vnpay_price": "20.590.000 ₫",
+            "original_price": "25.990.000 ₫",
+            "discount_percent": "21%",
+            "cpu": "Core i5 1334U 1.3GHz",
+            "ram": "16GB",
+            "storage": "512GB SSD",
+            "gpu": "Intel UHD",
+            "screen": "15.6 inch FHD (120Hz)",
+            "os": "Windows 11 Home + Office Home 2024",
+            "warranty": "12 Tháng. Tại hãng. Tại nơi sử dụng. Đổi mới 30 ngày",
+            "stock": "Có hàng",
+            "description_summary": "Bộ VXL: Core i5 1334U 1.3GHz; Bộ nhớ RAM: 16Gb DDR5 5200; Ổ cứng: 512Gb SSD; Card màn hình: VGA onboard - Intel UHD Graphics; Kích thước màn hình: 15.6inch Full HD; Hệ điều hành: Windows 11 Home + Office Home 2024",
+            "promotions": [
+                "Giảm tới 1.000.000đ cho Học sinh, Sinh viên, Giáo viên",
+                "Chốt không dây",
+                "Bán đi chuột Phú Anh",
+                "Cặp hoặc Balo thời trang",
+                "Tặng dịch vụ bảo trì bảo dưỡng Laptop miễn phí trước đến Phú Anh",
+                "Giảm 500.000VNĐ cho màn hình khi mua kèm",
+                "Giảm 10% khi mua kèm phụ kiện Laptop, Giá làm mát, Tai, Cáp, Balo",
+                "Giảm thêm 5% cho bộ chuyển đổi khi mua kèm",
+                "Giảm thêm 5% cho loa khi mua kèm",
+                "Mua kèm giảm lên tới 10% cho Phím, Chụt, Gaming Gear",
+                "Giảm tới 100.000 VND cho phần mềm Windows - Office kèm máy tính"
+            ]
+        },
+        {
+            "name": "Laptop HP 15 fd1289TU C2CV8PA (Ultra 7 155H/ 16GB/ 512GB SSD/ 15.6 inch FHD/ Win11/ Bác)",
+            "promotion_price": "24.490.000 ₫",
+            "vnpay_price": "24.290.000 ₫",
+            "original_price": "26.800.000 ₫",
+            "discount_percent": "9%",
+            "cpu": "Ultra 7 155H 1.4GHz",
+            "ram": "16GB",
+            "storage": "512GB SSD",
+            "gpu": "Intel (unspecified)",
+            "screen": "15.6 inch FHD",
+            "os": "Windows 11",
+            "warranty": "N/A",
+            "stock": "N/A",
+            "description_summary": "N/A",
+            "promotions": []
+        },
+        {
+            "brand": "HP",
+            "model": "15 fd1289TU C2CV8PA",
+            "cpu": "Ultra 7 155H 1.4GHz",
+            "ram": "16GB DDR5 5600 (2x8GB)",
+            "storage": "512GB SSD",
+            "gpu": "Intel Iris Xe",
+            "screen": "15.6 inch Full HD",
+            "os": "Windows 11 Home",
+            "warranty": "12 months (manufacturer)",
+            "price_vnd": null,
+            "availability": "In stock",
+            "product_url": "https://www.phucanh.vn/laptop-hp-15-fd1289tu-c2cv8pa.html"
+        },
+        {
+            "brand": "Asus",
+            "model": "Vivobook Go 15 E1504FA-BQ340W",
+            "cpu": "Ryzen 5 7520U 2.8GHz",
+            "ram": "16GB DDR5 (Onboard)",
+            "storage": "512GB SSD",
+            "gpu": "AMD Radeon",
+            "screen": "15.6 inch Full HD",
+            "os": "Windows 11 Home",
+            "warranty": "24 months (manufacturer, Pin 12 months)",
+            "price_vnd": 17790000,
+            "availability": "In stock",
+            "product_url": "https://www.phucanh.vn/laptop-asus-vivobook-go-15-e1504fa-bq340w.html"
+        },
+        {
+            "brand": "Asus",
+            "model": "Vivobook 16 X1607CA-MB990W",
+            "cpu": "Ultra 7 255H 2.0GHz",
+            "ram": "16GB DDR5 (Onboard)",
+            "storage": "512GB SSD",
+            "gpu": "Intel UHD",
+            "screen": "16 inch WUXGA",
+            "os": "Windows 11 Home",
+            "warranty": "24 months (manufacturer, Pin 12 months)",
+            "price_vnd": 24190000,
+            "availability": "In stock",
+            "product_url": "https://www.phucanh.vn/laptop-asus-vivobook-16-x1607ca-mb990w.html"
+        },
+        {
+            "brand": "HP",
+            "model": "250R G9 B93H3AT",
+            "cpu": "Core i5 1334U 1.3GHz",
+            "ram": "16GB DDR4 3200",
+            "storage": "512GB SSD",
+            "gpu": "Intel Iris Xe",
+            "screen": "15.6 inch Full HD",
+            "os": "Windows 11 Home",
+            "warranty": "12 months (manufacturer)",
+            "price_vnd": 19890000,
+            "availability": "In stock",
+            "product_url": "https://www.phucanh.vn/laptop-hp-250r-g9-b93h3at.html"
+        },
+        {
+            "brand": "HP",
+            "model": "14 ep1176TU C89ZQPA",
+            "cpu": "Ultra 5 125H 1.2GHz",
+            "ram": "16GB DDR5 5600",
+            "storage": "512GB SSD",
+            "gpu": "Intel Arc",
+            "screen": "14 inch Full HD",
+            "os": "Windows 11 Home",
+            "warranty": "12 months (manufacturer)",
+            "price_vnd": 21490000,
+            "availability": "In stock",
+            "product_url": "https://www.phucanh.vn/laptop-hp-14-ep1176tu-c89zqpa.html"
+        },
+        {
+            "name": "Laptop Dell 15 DC15250 i5 (i5 1334U/ 16GB/ 512GB SSD/ 15.6 inch FHD/ 120Hz/ Win 11/ Office/ Silver/ 1Y)",
+            "url": "https://www.phucanh.vn/laptop-dell-15-dc15250-71092479.html",
+            "price_promotion": "20.790.000 ₫",
+            "price_vnpay": "20.590.000 ₫",
+            "discount_percent": "21%",
+            "cpu": "Core i5 1334U 1.3GHz",
+            "ram": "16GB",
+            "storage": "512GB SSD",
+            "graphics": "Intel UHD",
+            "screen": "15.6 inch FHD",
+            "operating_system": "Windows 11 Home + Office Home 2024",
+            "warranty": "12 Tháng. Tại hãng. Tại nơi sử dụng. Đổi mới 30 ngày.",
+            "stock": "Có hàng",
+            "promotions": [
+                "Giảm tới 1.000.000đ cho Học sinh, Sinh viên, Giáo viên",
+                "Tặng chuốt không dây",
+                "Tặng balo Phú Anh",
+                "Tặng dịch vụ bảo trì bảo dưỡng Laptop miễn phí trước đến Phú Anh",
+                "Giảm 500.000VNĐ cho màn hình khi mua kèm",
+                "Giảm 10% khi mua kèm phụ kiện Laptop, Giá làm mát, Tai, Cáp, Balo",
+                "Giảm thêm 5% cho bộ chuyển đổi khi mua kèm",
+                "Giảm thêm 5% cho loa khi mua kèm",
+                "Mua kèm giảm lên tới 10% cho Phím, Chụt, Gaming Gear"
+            ]
+        },
+        {
+            "name": "Laptop Asus Vivobook 14 X1404VA-EB355W (Core 7 150U/ 16GB/ 512GB SSD/ 14 inch FHD/ Win11/ Silver)",
+            "url": "https://www.phucanh.vn/laptop-asus-vivobook-14-x1404va-eb355w.html",
+            "price_promotion": "21.190.000 ₫",
+            "price_vnpay": "20.990.000 ₫",
+            "discount_percent": "25%",
+            "cpu": "Core 7 150U 1.7GHz",
+            "ram": "16GB",
+            "storage": "512GB SSD",
+            "graphics": "Intel Graphics",
+            "screen": "14 inch FHD",
+            "operating_system": "Windows 11 Home",
+            "warranty": "24 Tháng. Tại hãng (Pin 12 tháng). Bảo hành toàn cầu. Đổi mới 30 ngày.",
+            "stock": "Có hàng",
+            "promotions": [
+                "Giảm tới 1.000.000đ cho Học sinh, Sinh viên, Giáo viên",
+                "Giảm ngay 30% khi khách hàng mua gói dịch vụ bảo hành rời vè ADP 1 năm/ 2 năm khi khách mua kèm laptop Asus",
+                "Tặng chuốt không dây",
+                "Tặng balo Phú Anh",
+                "Tặng dịch vụ bảo trì bảo dưỡng Laptop miễn phí trước đến Phú Anh",
+                "Giảm 500.000VNĐ cho màn hình khi mua kèm",
+                "Giảm 10% khi mua kèm phụ kiện Laptop, Giá làm mát, Tai, Cáp, Balo",
+                "Giảm thêm 5% cho bộ chuyển đổi khi mua kèm",
+                "Giảm thêm 5% cho loa khi mua kèm",
+                "Mua kèm giảm lên tới 10% cho Phím, Chụt, Gaming Gear"
+            ]
+        },
+        {
+            "name": "Laptop Dell 15 DC15255 X9YM41 (R7 7730U/ 16GB/ 1TB SSD/ 15.6 inch FHD/ 120Hz/ Win 11/ Office/ Silver/ 1Y)",
+            "url": "https://www.phucanh.vn/laptop-dell-15-dc15255-x9ym41.html",
+            "price_promotion": "21.990.000 ₫",
+            "price_vnpay": "21.790.000 ₫",
+            "discount_percent": "24%",
+            "cpu": "Ryzen 7 7730U 2.0GHz",
+            "ram": "16GB",
+            "storage": "1TB SSD",
+            "graphics": "Intel UHD",
+            "screen": "15.6 inch FHD",
+            "operating_system": "Windows 11 Home + Office Home 2024",
+            "warranty": "12 Tháng. Tại hãng. Tại nơi sử dụng. Đổi mới 30 ngày.",
+            "stock": "Có hàng",
+            "promotions": [
+                "Giảm tới 1.000.000đ cho Học sinh, Sinh viên, Giáo viên",
+                "Tặng chuốt không dây",
+                "Tặng balo Phú Anh",
+                "Tặng dịch vụ bảo trì bảo dưỡng Laptop miễn phí trước đến Phú Anh",
+                "Giảm 500.000VNĐ cho màn hình khi mua kèm",
+                "Giảm 10% khi mua kèm phụ kiện Laptop, Giá làm mát, Tai, Cáp, Balo",
+                "Giảm thêm 5% cho bộ chuyển đổi khi mua kèm",
+                "Giảm thêm 5% cho loa khi mua kèm",
+                "Mua kèm giảm lên tới 10% cho Phím, Chụt, Gaming Gear",
+                "Giảm tới 100.000 VND cho phần mềm Windows - Office kèm máy tính"
+            ]
+        },
+        {
+            "name": "Laptop Dell 15 DC15250 i7/512Gb (i7 1355U/ 16GB/ 512GB SSD/ 15.6 inch FHD/ 120Hz/ Win 11/ Office/ Silver/ 1Y)",
+            "url": "https://www.phucanh.vn/laptop-dell-15-dc15250-dc5i7952w1.html",
+            "price_promotion": "23.790.000 ₫",
+            "price_vnpay": "23.590.000 ₫",
+            "discount_percent": "21%",
+            "cpu": "Core i7 1355U 1.7GHz",
+            "ram": "16GB",
+            "storage": "512GB SSD",
+            "graphics": null,
+            "screen": "15.6 inch FHD",
+            "operating_system": null,
+            "warranty": null,
+            "stock": null,
+            "promotions": []
+        },
+        {
+            "brand": "Dell",
+            "model": "Dell 15 DC15250",
+            "product_url": "https://www.phucanh.vn/laptop-dell-15-dc15250-dc5i7952w1.html",
+            "cpu": "Core i7 1355U 1.7GHz",
+            "ram": "16GB DDR5 5200",
+            "storage": "512GB SSD",
+            "gpu": "Intel UHD",
+            "screen": "15.6 inch FHD",
+            "refresh_rate_hz": null,
+            "operating_system": "Windows 11 Home + Office Home 2024",
+            "warranty": "12 months (at manufacturer, at place of use, 30‑day exchange)",
+            "stock": "In stock",
+            "price_vnd": null,
+            "promotion": null
+        },
+        {
+            "brand": "Lenovo",
+            "model": "Legion Gaming 5 15IRX10",
+            "product_url": "https://www.phucanh.vn/laptop-lenovo-legion-gaming-5-15irx10-83ly00hrvn.html",
+            "cpu": "Core i7-13650HX 2.6GHz",
+            "ram": "16GB DDR5 4800",
+            "storage": "512GB SSD",
+            "gpu": "GeForce RTX 5050 8GB",
+            "screen": "15.3 inch WUXGA",
+            "refresh_rate_hz": 165,
+            "operating_system": "Windows 11 home + Office Home 2024 + Lenovo AI Now",
+            "warranty": "36 months (at manufacturer, battery 12 months, 30‑day exchange)",
+            "stock": "In stock",
+            "price_vnd": 41990000,
+            "promotion": "Giá khuyến mãi"
+        },
+        {
+            "brand": "Dell",
+            "model": "Pro 14 Essential PV14250",
+            "product_url": "https://www.phucanh.vn/laptop-dell-pro-14-essential-pv14250-71092661.html",
+            "cpu": "Core 3 100U 1.2GHz",
+            "ram": "8GB DDR5 5200",
+            "storage": "512GB SSD",
+            "gpu": "Intel Iris Xe",
+            "screen": "14 inch FHD+",
+            "refresh_rate_hz": null,
+            "operating_system": "Windows 11 Home",
+            "warranty": "24 months (at manufacturer, at place of use, 30‑day exchange)",
+            "stock": "In stock",
+            "price_vnd": 17390000,
+            "promotion": "Giá khuyến mãi"
+        },
+        {
+            "brand": "Lenovo",
+            "model": "ThinkBook 14 G9 IRL 21UY008YVN",
+            "product_url": "https://www.phucanh.vn/laptop-lenovo-thinkbook-14-g9-irl-21uy008yvn.html",
+            "cpu": "Core 5 210H 2.2GHz",
+            "ram": "16GB DDR5 5200",
+            "storage": "1TB SSD",
+            "gpu": "Integrated Intel",
+            "screen": "14 inch WUXGA",
+            "refresh_rate_hz": null,
+            "operating_system": "Windows 11 Home",
+            "warranty": "24 months (at manufacturer, battery 12 months, 30‑day exchange)",
+            "stock": "In stock",
+            "price_vnd": 31990000,
+            "promotion": "Giá khuyến mãi"
+        },
+        {
+            "brand": "Lenovo",
+            "model": "ThinkBook 14 G9 IRL 21UY008TVN",
+            "product_url": "https://www.phucanh.vn/laptop-lenovo-thinkbook-14-g9-irl-21uy008tvn.html",
+            "cpu": "Core i5 13420H 2.1GHz",
+            "ram": "16GB DDR5 5200",
+            "storage": "512GB SSD",
+            "gpu": "Integrated Intel",
+            "screen": "14 inch WUXGA",
+            "refresh_rate_hz": null,
+            "operating_system": "Windows 11 Home",
+            "warranty": "24 months (at manufacturer, battery 12 months, 30‑day exchange)",
+            "stock": "In stock",
+            "price_vnd": 26990000,
+            "promotion": "Giá khuyến mãi"
+        },
+        {
+            "name": "Laptop MSI Gaming Cyborg 15 A13UC-2088VN",
+            "url": "https://www.phucanh.vn/laptop-msi-gaming-cyborg-15-a13uc-2088vn.html",
+            "price_promotion": "25.988.000 ₫",
+            "price_vnpay": "25.788.000 ₫",
+            "original_price": "29.100.000 ₫",
+            "discount_percent": "11%",
+            "specs": {
+                "CPU": "Core i5 13420H 2.1GHz",
+                "RAM": "16GB",
+                "Storage": "512GB SSD",
+                "GPU": "GeForce RTX 3050",
+                "Screen": "15.6 inch FHD",
+                "OS": "Windows 11 Home"
+            },
+            "availability": "Có hàng",
+            "warranty": "24 Tháng. Tại hãng (Pin, Sạc 12 tháng). Đổi mới 30 ngày",
+            "stock": "Có hàng",
+            "description_summary": "Bộ VXL: Core i5 13420H 2.1GHz, RAM 16Gb DDR5 5200, 512Gb SSD, Card VGA Nvidia GeForce RTX 3050 4Gb GDDR6, Màn hình 15.6inch Full HD, Windows 11 Home",
+            "promotions": [
+                "Chốt không dây",
+                "Tặng bán đi chuột Phú Anh",
+                "Tặng balo MSI chính hãng (kèm máy)",
+                "Tặng dịch vụ bảo trì bảo dưỡng Laptop miễn phí trước đến Phú Anh",
+                "Giảm tới 1.000.000đ cho Học sinh, Sinh viên, Giáo viên",
+                "Giảm 500.000VNĐ cho màn hình khi mua kèm",
+                "Giảm 10% khi mua kèm phụ kiện Laptop, Giá làm mát, Tai, Cáp, Balo",
+                "Giảm thêm 5% cho bộ chuyển đổi khi mua kèm",
+                "Giảm thêm 5% cho loa khi mua kèm",
+                "Mua kèm giảm lên tới 10% cho Phím, Chụt, Gaming Gear",
+                "Giảm tới 100.000 VND cho phần mềm Windows - Office kèm máy tính"
+            ]
+        },
+        {
+            "name": "Laptop Lenovo ThinkPad E14 GEN 7",
+            "url": "https://www.phucanh.vn/laptop-lenovo-thinkpad-e14-gen-7-21t9s08f00.html",
+            "price_promotion": "29.990.000 ₫",
+            "price_vnpay": "29.790.000 ₫",
+            "original_price": "31.490.000 ₫",
+            "discount_percent": "5%",
+            "specs": {
+                "CPU": "Core 5 210H 2.2GHz",
+                "RAM": "16GB",
+                "Storage": "512GB SSD",
+                "GPU": "Integrated Intel",
+                "Screen": "14 inch WUXGA",
+                "Material": "Aluminium",
+                "OS": "NoOS"
+            },
+            "availability": "Có hàng",
+            "warranty": "24 Tháng. Tại hãng (Pin 12 tháng). Tại nơi sử dụng. Đổi mới 30 ngày",
+            "stock": "Có hàng",
+            "description_summary": "Bộ VXL: Core 5 210H 2.2GHz, RAM 16Gb DDR5 5600, 512Gb SSD, Card VGA onboard - Integrated Intel Graphics, Màn hình 14.0inch WUXGA, NoOS",
+            "promotions": [
+                "Giảm tới 1.000.000đ cho Học sinh, Sinh viên, Giáo viên",
+                "Chuốt không dây chính hãng trả giá 690.000đ",
+                "Bán đi chuột Phú Anh",
+                "Balo hoặc Cáp Laptop",
+                "Tặng dịch vụ bảo trì bảo dưỡng Laptop miễn phí trước đến Phú Anh",
+                "Giảm 500.000VNĐ cho màn hình khi mua kèm",
+                "Giảm thêm 5% cho bộ chuyển đổi khi mua kèm",
+                "Giảm thêm 5% cho loa khi mua kèm",
+                "Giảm tới 100.000 VND cho phần mềm Windows - Office kèm máy tính"
+            ]
+        },
+        {
+            "name": "Laptop Asus Vivobook 15 X1502VA-BQ886W",
+            "url": "https://www.phucanh.vn/laptop-asus-vivobook-15-x1502va-bq886w.html",
+            "price_promotion": "20.990.000 ₫",
+            "price_vnpay": "20.790.000 ₫",
+            "original_price": "27.990.000 ₫",
+            "discount_percent": "26%",
+            "specs": {
+                "CPU": "Core i7 13620H",
+                "RAM": "16GB",
+                "Storage": "512GB SSD",
+                "GPU": "Intel Iris Xe",
+                "Screen": "15.6 inch FHD",
+                "OS": "Windows 11 Home"
+            },
+            "availability": "Có hàng",
+            "warranty": "24 Tháng. Tại hãng (Pin 12 tháng). Bảo hành toàn cầu. Đổi mới 30 ngày",
+            "stock": "Có hàng",
+            "description_summary": "Bộ VXL: Core i7 13620H, RAM 16Gb (8Gb onboard + 1 khe rẻ) DDR4, 512Gb SSD, Card VGA onboard - Intel Iris Xe Graphics, Màn hình 15.6inch Full HD, Windows 11 Home",
+            "promotions": [
+                "Giảm tới 1.000.000đ cho Học sinh, Sinh viên, Giáo viên",
+                "Giảm ngay 30% khi khách hàng mua gói dịch vụ bảo hành rời vè ADP 1 năm/ 2 năm khi khách mua kèm laptop Asus",
+                "Tặng chuốt không dây",
+                "Tặng balo Phú Anh",
+                "Tặng dịch vụ bảo trì bảo dưỡng Laptop miễn phí trước đến Phú Anh",
+                "Giảm 500.000VNĐ cho màn hình khi mua kèm",
+                "Giảm 10% khi mua kèm phụ kiện Laptop, Giá làm mát, Tai, Cáp, Balo",
+                "Giảm thêm 5% cho bộ chuyển đổi khi mua kèm",
+                "Giảm thêm 5% cho loa khi mua kèm",
+                "Mua kèm giảm lên tới 10% cho Phím, Chụt, Gaming Gear",
+                "Giảm tới 100.000 VND cho phần mềm Windows - Office kèm máy tính"
+            ]
+        },
+        {
+            "name": "Laptop Lenovo ThinkBook 16 G9 IRL",
+            "url": "https://www.phucanh.vn/laptop-lenovo-thinkbook-16-g9-irl-21us008fvn.html",
+            "price_promotion": "24.990.000 ₫",
+            "price_vnpay": "24.790.000 ₫",
+            "original_price": "29.100.000 ₫",
+            "discount_percent": "15%",
+            "specs": {
+                "CPU": "Core i5 13420H 2.1GHz",
+                "RAM": "16GB",
+                "Storage": "512GB SSD",
+                "GPU": "Intel UHD",
+                "Screen": "16 inch WUXGA",
+                "Material": "Aluminium",
+                "OS": "Windows 11 Home"
+            },
+            "availability": "Có hàng",
+            "warranty": "24 Tháng. Tại hãng (Pin 12 tháng). Tại nơi sử dụng. Đổi mới 30 ngày",
+            "stock": "Có hàng",
+            "description_summary": "Bộ VXL: Core i5 13420H 2.1GHz, RAM 16Gb DDR5 5200, 512Gb SSD, Card VGA onboard - Intel UHD Graphics, Màn hình 16 inch WUXGA, Windows 11 Home",
+            "promotions": [
+                "Giảm tới 1.000.000đ cho Học sinh, Sinh viên, Giáo viên",
+                "Chuốt không dây chính hãng trả giá 690.000đ",
+                "Bán đi chuột Phú Anh",
+                "Balo hoặc Cáp Laptop",
+                "Tặng dịch vụ bảo trì bảo dưỡng Laptop miễn phí trước đến Phú Anh",
+                "Giảm 500.000VNĐ cho màn hình khi mua kèm",
+                "Giảm thêm 5% cho bộ chuyển đổi khi mua kèm",
+                "Giảm thêm 5% cho loa khi mua kèm"
+            ]
+        },
+        {
+            "name": "Laptop Dell Pro 14 Essential PV14250 150U 161TBU",
+            "url": "https://www.phucanh.vn/laptop-dell-pro-14-essiential-pv14250-150u-161tbu.html",
+            "price_promotion": "27.990.000 ₫",
+            "price_vnpay": "27.790.000 ₫",
+            "original_price": "37.427.000 ₫",
+            "discount_percent": "26%",
+            "specs": {
+                "CPU": "Core 7 150U 1.7GHz",
+                "RAM": "16GB",
+                "Storage": "1TB SSD",
+                "GPU": "Intel Iris Xe",
+                "Screen": "14 inch FHD+",
+                "OS": "NoOS"
+            },
+            "availability": "Có hàng",
+            "warranty": null,
+            "stock": "Có hàng",
+            "description_summary": null,
+            "promotions": []
+        },
+        {
+            "name": "Laptop Dell Pro 14 Essential",
+            "brand": "Dell",
+            "price_promotion": null,
+            "price_vnpay": null,
+            "discount_percent": null,
+            "cpu": "Core 7 150U 1.7GHz",
+            "ram": "16GB DDR5 5200",
+            "storage": "1TB SSD",
+            "gpu": "Intel Iris Xe Graphics (VGA onboard)",
+            "screen": "14.0 inch Full HD+",
+            "os": "NoOS",
+            "warranty": "24 Tháng. Tại hãng. Tại nơi sử dụng. Đổi mới 30 ngày",
+            "stock": true,
+            "promotions": []
+        },
+        {
+            "name": "Laptop Asus Vivobook 14 X1407CA-LY008W (Ultra 5 225H/ 16GB/ 512GB SSD/ 14.5inch WUXGA/ 60HZ/ Win11/ Silver)",
+            "brand": "Asus",
+            "price_promotion": "21.390.000 ₫",
+            "price_vnpay": "21.190.000 ₫",
+            "discount_percent": "24%",
+            "cpu": "Ultra 5 225H 1.7GHz",
+            "ram": "16GB",
+            "storage": "512GB SSD",
+            "gpu": "Intel UHD Graphics (VGA onboard)",
+            "screen": "14 inch WUXGA",
+            "os": "Windows 11 Home",
+            "warranty": "24 Tháng. Tại hãng (Pin 12 tháng). Bảo hành toàn cầu. Đổi mới 30 ngày",
+            "stock": true,
+            "promotions": [
+                "Giảm tới 1.000.000đ cho Học sinh, Sinh viên, Giáo viên",
+                "Giảm ngay 30% khi khách hàng mua gói dịch vụ bảo hành rời vè ADP 1 năm/ 2 năm khi khách mua kèm laptop Asus",
+                "Tặng chuốt không dây",
+                "Tặng balo Phúc Anh",
+                "Tặng dịch vụ bảo trì bảo dưỡng Laptop miễn phí trước đến Phú Anh",
+                "Giảm 500.000VNĐ cho màn hình khi mua kèm",
+                "Giảm 10% khi mua kèm phụ kiện Laptop, Giá làm mát, Tai, Cáp, Balo",
+                "Giảm thêm 5% cho bộ chuyển đổi khi mua kèm",
+                "Giảm thêm 5% cho loa khi mua kèm",
+                "Mua kèm giảm lên tới 10% cho Phím, Chụt, Gaming Gear"
+            ]
+        },
+        {
+            "name": "Laptop HP Gaming Victus 15 FA2452TX",
+            "brand": "HP",
+            "model": "Victus 15 FA2452TX",
+            "url": "https://www.phucanh.vn/laptop-hp-gaming-victus-15-fa2452tx-d44vlpa.html",
+            "attributes": {}
+        },
+        {
+            "name": "Laptop Dell 15 DC15255 X9YM41",
+            "brand": "Dell",
+            "model": "DC15255 X9YM41",
+            "url": "https://www.phucanh.vn/laptop-dell-15-dc15255-x9ym41.html",
+            "attributes": {}
+        },
+        {
+            "name": "Laptop Dell 15 DC15250 i5U165W11SLU-5",
+            "brand": "Dell",
+            "model": "DC15250 i5U165W11SLU-5",
+            "url": "https://www.phucanh.vn/laptop-dell-15-dc15250-i5u165w11slu-5.html",
+            "attributes": {}
+        },
+        {
+            "name": "ASUS VivoBook 14 X1404VA EB609W",
+            "brand": "ASUS",
+            "model": "VivoBook 14 X1404VA EB609W",
+            "url": "https://www.phucanh.vn/laptop-asus-vivobook-14-x1404va-eb609w.html",
+            "attributes": {}
+        },
+        {
+            "name": "Lenovo Legion Gaming 5 15IRX10 83LY00HRVN",
+            "brand": "Lenovo",
+            "model": "Legion Gaming 5 15IRX10 83LY00HRVN",
+            "url": "https://www.phucanh.vn/laptop-lenovo-legion-gaming-5-15irx10-83ly00hrvn.html",
+            "attributes": {}
+        },
+        {
+            "name": "Laptop Lenovo LOQ Gaming 15ARP10E",
+            "url": "https://www.phucanh.vn/laptop-lenovo-loq-gaming-15arp10e-83s0004fvn.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop HP 15 FD1289TU",
+            "url": "https://www.phucanh.vn/laptop-hp-15-fd1289tu-c2cv8pa.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop Dell 15 DC15250",
+            "url": "https://www.phucanh.vn/laptop-dell-15-dc15250-dc5i7952w1.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop Lenovo ThinkPad E14 Gen 7",
+            "url": "https://www.phucanh.vn/laptop-lenovo-thinkpad-e14-gen-7-21t9s08f00.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop ASUS VivoBook GO 15",
+            "url": "https://www.phucanh.vn/laptop-asus-vivobook-go-15-e1504fa-bq340w.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop Dell 14 DC14250",
+            "url": "https://www.phucanh.vn/laptop-dell-14-dc14250-dc4c5386w.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop Apple (Category)",
+            "url": "https://www.phucanh.vn/laptop-apple.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop LG (Category)",
+            "url": "https://www.phucanh.vn/laptop-lg.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop ASUS VivoBook 14 X1407CA",
+            "url": "https://www.phucanh.vn/laptop-asus-vivobook-14-x1407ca-ly008w.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop Dell Pro 14 Essential PV14250 150U 161TBU",
+            "url": "https://www.phucanh.vn/laptop-dell-pro-14-essiential-pv14250-150u-161tbu.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop Workstation (Category)",
+            "url": "https://www.phucanh.vn/laptop-workstation.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop Gigabyte (Category)",
+            "url": "https://www.phucanh.vn/laptop-gigabyte.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop ASUS VivoBook 15 X1502VA",
+            "url": "https://www.phucanh.vn/laptop-asus-vivobook-15-x1502va-bq886w.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop ASUS VivoBook 16 X1607CA",
+            "url": "https://www.phucanh.vn/laptop-asus-vivobook-16-x1607ca-mb990w.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop HP 250R G9",
+            "url": "https://www.phucanh.vn/laptop-hp-250r-g9-b93h3at.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop Dell 15 DC15250 (Variant)",
+            "url": "https://www.phucanh.vn/laptop-dell-15-dc15250-dc5i5897w1.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop Dell 15 DC15250 71092479",
+            "url": "https://www.phucanh.vn/laptop-dell-15-dc15250-71092479.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop Dell 15 DC15250 71092480",
+            "url": "https://www.phucanh.vn/laptop-dell-15-dc15250-71092480.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop Dell Pro 14 Essential PV14250 71092661",
+            "url": "https://www.phucanh.vn/laptop-dell-pro-14-essential-pv14250-71092661.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop Dell Pro 14 Essential PV14250 120U 08512U",
+            "url": "https://www.phucanh.vn/laptop-dell-pro-14-essiential-pv14250-120u-08512u.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop Lenovo LOQ Gaming 15ARP10E (Variant)",
+            "url": "https://www.phucanh.vn/laptop-lenovo-loq-gaming-15arp10e-83s0000dvn.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop Lenovo ThinkBook 14 G9 IRL (Variant)",
+            "url": "https://www.phucanh.vn/laptop-lenovo-thinkbook-14-g9-irl-21uy008yvn.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop Acer Aspire Lite 14 AL14",
+            "url": "https://www.phucanh.vn/laptop-acer-aspire-lite-14-al14-71p-55p9.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop Lenovo ThinkBook 16 G9 IRL",
+            "url": "https://www.phucanh.vn/laptop-lenovo-thinkbook-16-g9-irl-21us008fvn.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop HP 14 EP1176TU",
+            "url": "https://www.phucanh.vn/laptop-hp-14-ep1176tu-c89zqpa.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop Gaming (Category)",
+            "url": "https://www.phucanh.vn/laptop-gaming.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop ASUS VivoBook 14 X1404VA",
+            "url": "https://www.phucanh.vn/laptop-asus-vivobook-14-x1404va-eb355w.html",
+            "price": "N/A",
+            "specifications": {}
+        },
+        {
+            "name": "Laptop Dell Pro 14 Essential PV14250 71084489",
+            "url": "https://www.phucanh.vn/laptop-dell-pro-14-essential-pv14250-71084489.html",
+            "price": "N/A",
+            "specifications": {}
+        }
+    ],
+    "notes": [
+        "No product details were found in the provided web page content.",
+        "The page content provided only contained links to laptop product pages without detailed specifications. Attributes are left empty and can be filled in by visiting the individual product URLs."
+    ],
+    "categories": [
+        {
+            "name": "Laptop sử dụng macOS",
+            "description": "Laptop chạy hệ điều hành macOS được tính chỉnh để người dùng có trải nghiệm mạnh, sử dụng bổ xử lý của Apple.",
+            "attributes": {
+                "operating_system": "macOS",
+                "processor": "Apple proprietary",
+                "performance": "High",
+                "target_audience": "Người dùng muốn trải nghiệm mạnh, hiệu năng cao",
+                "price_range": "Not specified"
+            }
+        },
+        {
+            "name": "Laptop sử dụng Chrome OS",
+            "description": "Laptop chạy hệ điều hành Chrome OS của Google, thích hợp cho các tác vụ văn phòng, tốc độ mắt và bảo mật tốt.",
+            "attributes": {
+                "operating_system": "Chrome OS",
+                "processor": "Not specified",
+                "performance": "Smooth, secure",
+                "target_audience": "Người dùng văn phòng, học sinh, sinh viên",
+                "price_range": "Not specified"
+            }
+        },
+        {
+            "name": "Laptop sử dụng Linux",
+            "description": "Laptop chạy các bản phân phối Linux (Ubuntu, Fedora, Debian, Mint, Manjaro, Arch). Thích hợp cho lập trình viên, kỹ sư hệ thống, sinh viên CNTT.",
+            "attributes": {
+                "operating_system": "Linux (various distros)",
+                "processor": "Not specified",
+                "performance": "Lightweight, stable, secure",
+                "target_audience": "Lập trình viên, kỹ sư hệ thống, sinh viên CNTT",
+                "price_range": "Not specified"
+            }
+        },
+        {
+            "name": "Laptop giá rẻ dành cho cá nhân thông thường",
+            "description": "Laptop cơ bản với thiết kế đơn giản, đáp ứng các nhu cầu công việc hàng ngày.",
+            "attributes": {
+                "price_range": "Low",
+                "target_audience": "Người dùng cá nhân thông thường",
+                "specifications": "Varied from entry–level to mid–range"
+            }
+        },
+        {
+            "name": "Laptop 2 in 1",
+            "description": "Laptop có màn hình cảm ứng, có thể chuyển đổi giữa laptop và tablet bằng cách xoay hoặc tách bàn phím.",
+            "attributes": {
+                "form_factor": "Convertible / Detachable",
+                "price_range": "Higher than standard laptops",
+                "target_audience": "Người dùng cần tính linh hoạt"
+            }
+        },
+        {
+            "name": "Laptop Workstation",
+            "description": "Laptop cao cấp chuyên dụng, cấu hình mạnh với nhiều lõi CPU, SSD, card đồ họa rời, GPU mạnh.",
+            "attributes": {
+                "use_case": "Render, 3D, CAD, video editing, data analysis",
+                "processor": "Multi‑core high‑performance",
+                "storage": "SSD",
+                "graphics": "Dedicated GPU",
+                "price_range": "High"
+            }
+        },
+        {
+            "name": "Laptop sinh viên, văn phòng",
+            "description": "Laptop cơ bản từ phân khúc giá rẻ tới trung, dùng chip Core i3 hoặc Ryzen 3, RAM 4‑8 GB.",
+            "attributes": {
+                "processor": "Intel Core i3 / AMD Ryzen 3",
+                "ram": "4‑8 GB",
+                "storage": "Not specified",
+                "target_audience": "Sinh viên, nhân viên văn phòng",
+                "price_range": "Low to mid"
+            }
+        },
+        {
+            "name": "Laptop đồ họa",
+            "description": "Laptop cấu hình cao, card đồ họa rời, màn hình độ phân giải cao, phù hợp cho công việc thiết kế đồ họa.",
+            "attributes": {
+                "processor": "Intel Core i5+ / AMD Ryzen 5+",
+                "ram": "8‑16 GB",
+                "storage": "SSD",
+                "graphics": "Dedicated GPU (e.g., NVIDIA)",
+                "target_audience": "Designer, artist",
+                "price_range": "Mid to high"
+            }
+        },
+        {
+            "name": "Laptop Gaming",
+            "description": "Laptop thiết kế cho game nặng, cấu hình mạnh, tản nhiệt tốt, thương có công năng mới.",
+            "attributes": {
+                "processor": "Intel Core i7/i9 H‑series / AMD Ryzen 7/9 HX",
+                "ram": "16 GB+",
+                "storage": "SSD",
+                "graphics": "NVIDIA RTX 3060+",
+                "screen_refresh_rate": "≥144 Hz",
+                "target_audience": "Game thủ",
+                "price_range": "High"
+            }
+        },
+        {
+            "name": "Laptop doanh nhân",
+            "description": "Laptop dành cho doanh nhân với độ bền cao, pin lớn, thiết kế sang trọng, nhiều cổng kết nối, di động.",
+            "attributes": {
+                "durability": "High",
+                "battery_life": "Long",
+                "design": "Premium",
+                "target_audience": "Doanh nhân",
+                "price_range": "Mid to high"
+            }
+        },
+        {
+            "name": "Laptop doanh nghiệp",
+            "description": "Laptop chuyên biệt cho môi trường công ty, tập trung vào bảo mật và ổn định lâu dài.",
+            "attributes": {
+                "durability": "High",
+                "security_features": "Advanced",
+                "target_audience": "Doanh nghiệp",
+                "price_range": "Mid to high"
+            }
+        },
+        {
+            "name": "Laptop mỏng nhẹ",
+            "description": "Laptop thiết kế mỏng nhẹ, cấu hình đa dạng, phù hợp cho người dùng di chuyển nhiều.",
+            "attributes": {
+                "form_factor": "Thin & Light",
+                "target_audience": "Người dùng di động",
+                "price_range": "Varied",
+                "upgradeability": "Limited"
+            }
+        }
+    ],
+    "brands": [
+        {
+            "name": "Apple MacBook",
+            "models": [
+                "MacBook Air",
+                "MacBook Pro"
+            ],
+            "attributes": {
+                "operating_system": "macOS",
+                "design": "Premium, durable",
+                "performance": "High",
+                "price_range": "Mid to high"
+            }
+        },
+        {
+            "name": "Dell",
+            "attributes": {
+                "price_value": "Good",
+                "durability": "High",
+                "product_range": "Broad (entry‑level to high‑end)"
+            }
+        },
+        {
+            "name": "Asus",
+            "attributes": {
+                "price_value": "Competitive",
+                "design": "Youthful, premium",
+                "product_range": "Various segments"
+            }
+        },
+        {
+            "name": "Microsoft Surface",
+            "attributes": {
+                "form_factor": "2‑in‑1 convertible",
+                "touchscreen": "Multi‑point",
+                "design": "Premium",
+                "price_range": "Mid to high"
+            }
+        },
+        {
+            "name": "LG Gram",
+            "attributes": {
+                "weight": "Ultra‑light",
+                "durability": "High",
+                "battery": "Long",
+                "price_range": "Mid"
+            }
+        },
+        {
+            "name": "HP",
+            "attributes": {
+                "design": "Elegant, premium",
+                "quality": "High",
+                "price_range": "Mid"
+            }
+        },
+        {
+            "name": "Acer",
+            "attributes": {
+                "product_range": "Wide (budget to gaming)",
+                "price_value": "Affordable",
+                "warranty": "Optimized"
+            }
+        },
+        {
+            "name": "Lenovo",
+            "attributes": {
+                "design": "Stylish, trendy",
+                "durability": "Robust",
+                "performance": "Strong",
+                "price_range": "Competitive"
+            }
+        },
+        {
+            "name": "MSI",
+            "attributes": {
+                "focus": "Gaming",
+                "audio": "Dynaudio",
+                "cooling": "Cooler Boost",
+                "price_range": "Mid to high"
+            }
+        }
+    ],
+    "selection_criteria": [
+        "Màn hình (LCD, OLED, Retina, kích thước, độ phân giải)",
+        "Cấu hình (CPU, RAM, ổ cứng, card đồ họa)",
+        "Dung lượng Pin (Wh, thời gian sử dụng, công nghệ nhanh)",
+        "Kích thước và trọng lượng",
+        "Thương hiệu sản xuất",
+        "Các tính năng tích hợp (vân tay, Face ID, bảo mật)",
+        "Số lượng và loại cổng kết nối (USB‑A, USB‑C, HDMI, Jack 3.5 mm)",
+        "Giá cả"
+    ],
+    "recommended_configurations": [
+        {
+            "user_type": "Học tập – Văn phòng",
+            "cpu": "Intel Core i3 / AMD Ryzen 3",
+            "ram": "8 GB",
+            "ssd": "256 GB",
+            "screen": "13‑15\" Full HD",
+            "battery": "~5‑8 giờ",
+            "budget": "Dưới ~15 triệu đồng"
+        },
+        {
+            "user_type": "Di động – Doanh nhân",
+            "cpu": "Intel Core i5/i7 U‑series hoặc Ryzen 5/7 tiết kiệm điện",
+            "ram": "8‑16 GB",
+            "ssd": "512 GB",
+            "weight": "Not specified",
+            "budget": "~15‑25 triệu đồng"
+        },
+        {
+            "user_type": "Đồ họa – Kỹ thuật",
+            "cpu": "Intel Core i7/i9 hoặc Ryzen 7/9",
+            "ram": "16 GB+",
+            "graphics": "Dedicated GPU (NVIDIA RTX hoặc AMD)",
+            "screen": "15‑17\" 2K/4K, chuẩn màu",
+            "budget": "~25‑40 triệu đồng"
+        },
+        {
+            "user_type": "Gaming",
+            "cpu": "Intel Core i7/i9 H‑series hoặc Ryzen 7/9 HX",
+            "graphics": "NVIDIA RTX 3060 trở lên",
+            "screen": "≥15\" with ≥144 Hz refresh rate",
+            "cooling": "Advanced cooling system",
+            "budget": "> ~25 triệu đồng"
+        }
+    ]
+}
