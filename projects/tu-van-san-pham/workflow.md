@@ -41,16 +41,16 @@ flowchart LR
 
 ## Danh sách node
 
-| # | Label | Catalog | File cấu hình |
-|---|-------|---------|---------------|
-| 1 | Start | [start.md](../../nodes/start.md) | [nodes/start.md](nodes/start.md) |
-| 2 | Knowledge Retrieval | [knowledge-retrieval.md](../../nodes/knowledge-retrieval.md) | [nodes/knowledge-retrieval.md](nodes/knowledge-retrieval.md) |
-| 3 | Supervisor | [supervisor.md](../../nodes/supervisor.md) | [nodes/supervisor.md](nodes/supervisor.md) |
-| 4 | Info Agent | [agent.md](../../nodes/agent.md) | [nodes/info-agent.md](nodes/info-agent.md) |
-| 5 | Consult Agent | [agent.md](../../nodes/agent.md) | [nodes/consult-agent.md](nodes/consult-agent.md) |
-| 6 | Compare Agent | [agent.md](../../nodes/agent.md) | [nodes/compare-agent.md](nodes/compare-agent.md) |
-| 7 | Lead Agent | [agent.md](../../nodes/agent.md) | [nodes/lead-agent.md](nodes/lead-agent.md) |
-| 8 | Answer | [answer.md](../../nodes/answer.md) | [nodes/answer.md](nodes/answer.md) |
+| # | Label | Catalog |
+|---|-------|---------|
+| 1 | Start | [start.md](../../nodes/start.md) |
+| 2 | Knowledge Retrieval | [knowledge-retrieval.md](../../nodes/knowledge-retrieval.md) |
+| 3 | Supervisor | [supervisor.md](../../nodes/supervisor.md) |
+| 4 | Info Agent | [agent.md](../../nodes/agent.md) |
+| 5 | Consult Agent | [agent.md](../../nodes/agent.md) |
+| 6 | Compare Agent | [agent.md](../../nodes/agent.md) |
+| 7 | Lead Agent | [agent.md](../../nodes/agent.md) |
+| 8 | Answer | [answer.md](../../nodes/answer.md) |
 
 ---
 
@@ -103,7 +103,7 @@ threshold: 0.45
 search_mode: Hybrid Search
 ```
 
-> Index data từ [data/smartscraper-result.json](data/smartscraper-result.json) — xem [data/README.md](data/README.md).
+> Upload folder [data/kb/](data/kb/) lên Knowledge Base — xem [data/README.md](data/README.md).
 
 ### 3. Supervisor
 
@@ -154,13 +154,81 @@ advanced:
   use_shared_thread: False (recommended)
 ```
 
-### 4–7. Sub-agents
+### 4. Info Agent
 
-Xem file riêng:
-- [nodes/info-agent.md](nodes/info-agent.md)
-- [nodes/consult-agent.md](nodes/consult-agent.md)
-- [nodes/compare-agent.md](nodes/compare-agent.md)
-- [nodes/lead-agent.md](nodes/lead-agent.md)
+```yaml
+label: Info Agent
+type: agent
+model: GPT-4.1 Mini (default)
+strategy: ReAct (Reasoning task)
+enable_ltm: false
+thinking_mode: OFF
+instruction_prompt: |
+  Bạn là nhân viên tư vấn thông tin laptop Phú Anh.
+  Trả lời về sản phẩm, thương hiệu, khuyến mãi, bảo hành từ context.
+  Tiếng Việt, ngắn gọn. Nhắc SP → kèm giá VNĐ và link.
+input_query: /Start/user_query
+temperature: 0.4
+max_iterations: 8
+```
+
+### 5. Consult Agent
+
+```yaml
+label: Consult Agent
+type: agent
+model: GPT-4.1 Mini (default)
+strategy: ReAct (Reasoning task)
+enable_ltm: false
+thinking_mode: OFF
+instruction_prompt: |
+  Bạn là chuyên viên tư vấn chọn laptop cá nhân hóa tại Phú Anh.
+  Phân tích ngân sách, mục đích (gaming/văn phòng/đồ họa...), gợi ý 2–3 SP từ context.
+  Mỗi SP: tên, giá, 3–4 spec, link. Hỏi thêm nếu thiếu ngân sách/mục đích.
+input_query: /Start/user_query
+temperature: 0.5
+max_iterations: 10
+```
+
+### 6. Compare Agent
+
+```yaml
+label: Compare Agent
+type: agent
+model: GPT-4.1 Mini (default)
+strategy: ReAct (Reasoning task)
+enable_ltm: false
+thinking_mode: OFF
+instruction_prompt: |
+  Bạn là chuyên viên so sánh laptop tại Phú Anh.
+  So sánh 2+ SP: giá, CPU, RAM, GPU, màn hình, bảo hành, link.
+  Trình bày bảng/bullet. Kết luận ngắn nếu khách nêu nhu cầu.
+input_query: /Start/user_query
+temperature: 0.3
+max_iterations: 10
+```
+
+### 7. Lead Agent
+
+```yaml
+label: Lead Agent
+type: agent
+model: GPT-4.1 Mini (default)
+strategy: Function Calling (Simple task)
+enable_ltm: false
+thinking_mode: OFF
+instruction_prompt: |
+  Thu thập: họ tên, SĐT (bắt buộc), email, nội dung yêu cầu.
+  Đủ thông tin → gọi tool create_bravo_ticket. Xác nhận với khách.
+input_query: /Start/user_query
+temperature: 0.2
+max_iterations: 6
+tools:
+  - name: create_bravo_ticket
+    description: Tạo ticket Bravo (mock)
+```
+
+**Tool `create_bravo_ticket` (mock):** input `customer_name`, `phone`, `email`, `request_summary` → output `ticket_id`, `message`. Thay API Bravo thật sau.
 
 ### 8. Answer
 
@@ -181,6 +249,12 @@ return_messages_history: False
 
 ---
 
+## Prompt đầy đủ (copy một lượt)
+
+Xem **[prompt-guidelines.md](prompt-guidelines.md)** — instruction prompt hoàn chỉnh cho Supervisor + 4 sub-agent, kèm quy tắc theo từng loại câu hỏi.
+
+---
+
 ## Quy tắc trả lời chung (áp dụng mọi sub-agent)
 
 1. Trả lời **tiếng Việt**, ngắn gọn, thân thiện.
@@ -193,10 +267,10 @@ return_messages_history: False
 
 ## Checklist triển khai trên LangGraph Studio
 
-- [ ] Tạo Knowledge Base `phuc-anh-laptop-kb`, index [data/smartscraper-result.json](data/smartscraper-result.json)
+- [ ] Tạo Knowledge Base `phuc-anh-laptop-kb`, upload folder [data/kb/](data/kb/)
 - [ ] Tạo 8 node theo sơ đồ
 - [ ] Kết nối Start → KR → Supervisor → sub-agents → Answer
-- [ ] Gắn tool `create_bravo_ticket` vào Lead Agent ([nodes/tools.md](nodes/tools.md))
+- [ ] Gắn tool `create_bravo_ticket` vào Lead Agent (mock — xem mục 7)
 - [ ] Test 4 intent: hỏi KM, gợi ý máy, so sánh 2 SP, để lại SĐT
 - [ ] Khi có API Bravo → thay mock tool
 
