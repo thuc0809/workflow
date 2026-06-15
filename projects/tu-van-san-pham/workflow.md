@@ -1,6 +1,6 @@
 # Workflow: Tư vấn sản phẩm (Usecase 1)
 
-> **Mục tiêu:** Chatbot tư vấn laptop cho khách hàng Phú Anh — trả lời thông tin, gợi ý cá nhân hóa, so sánh SP, ghi nhận lead qua Bravo (mock).
+> **Mục tiêu:** Chatbot tư vấn laptop cho khách hàng Phú Anh — trả lời thông tin, gợi ý cá nhân hóa, so sánh SP, ghi nhận lead.
 
 ## Map use case → chức năng
 
@@ -9,13 +9,12 @@
 | 1 | Cung cấp thông tin (quy trình, KM, SP) | **Info Agent** | KB: products, promotions, categories |
 | 2 | Tư vấn cá nhân hóa | **Consult Agent** | KB: products, recommended_configurations, selection_criteria |
 | 3 | So sánh SP chi tiết | **Compare Agent** | KB: products (giá, specs, URL) |
-| 4 | Ghi nhận yêu cầu KH → Bravo | **Lead Agent** | Tool `create_bravo_ticket` (mock) |
+| 4 | Ghi nhận yêu cầu KH | **Lead Agent** | Thu thông tin + xác nhận với khách |
 
 **Lựa chọn đã xác nhận:**
 - Chat tự do (một ô `user_query`)
 - Supervisor + 4 sub-agent
 - Data laptop specs + mở rộng sau
-- Bravo = tool placeholder
 
 ---
 
@@ -140,7 +139,7 @@ instruction_prompt: |
   4. **Lead Agent** — khách muốn để lại liên hệ / đặt hàng / hỗ trợ:
      - Cung cấp hoặc sẵn sàng cung cấp tên, SĐT, email
      - "Tư vấn viên gọi lại", "đặt mua", "báo giá"
-     - Agent này sẽ thu thập thông tin và tạo ticket
+     - Agent này thu thập thông tin và xác nhận với khách
 
   Nếu không rõ intent → hỏi lại ngắn gọn (1 câu) qua Info Agent.
 
@@ -186,7 +185,7 @@ instruction_prompt: |
   Phân tích ngân sách, mục đích (gaming/văn phòng/đồ họa...), gợi ý 2–3 SP từ context.
   Mỗi SP: tên, giá, 3–4 spec, link. Hỏi thêm nếu thiếu ngân sách/mục đích.
 input_query: /Start/user_query
-temperature: 0.5
+temperature: 0.3
 max_iterations: 10
 ```
 
@@ -214,21 +213,15 @@ max_iterations: 10
 label: Lead Agent
 type: agent
 model: GPT-4.1 Mini (default)
-strategy: Function Calling (Simple task)
+strategy: ReAct (Reasoning task)
 enable_ltm: false
 thinking_mode: OFF
 instruction_prompt: |
-  Thu thập: họ tên, SĐT (bắt buộc), email, nội dung yêu cầu.
-  Đủ thông tin → gọi tool create_bravo_ticket. Xác nhận với khách.
+  # Copy từ prompts/lead-agent.txt
 input_query: /Start/user_query
 temperature: 0.2
 max_iterations: 6
-tools:
-  - name: create_bravo_ticket
-    description: Tạo ticket Bravo (mock)
 ```
-
-**Tool `create_bravo_ticket` (mock):** input `customer_name`, `phone`, `email`, `request_summary` → output `ticket_id`, `message`. Thay API Bravo thật sau.
 
 ### 8. Answer
 
@@ -251,17 +244,16 @@ return_messages_history: False
 
 ## Prompt đầy đủ (copy một lượt)
 
-Xem **[prompt-guidelines.md](prompt-guidelines.md)** — instruction prompt hoàn chỉnh cho Supervisor + 4 sub-agent, kèm quy tắc theo từng loại câu hỏi.
+Copy prompt từ **[prompts/](prompts/)** — file `.txt` theo từng node vào Instruction Prompt trên Studio.
 
 ---
 
-## Quy tắc trả lời chung (áp dụng mọi sub-agent)
+## Quy tắc trả lời chung (áp dụng mọi sub-agent có KR)
 
-1. Trả lời **tiếng Việt**, ngắn gọn, thân thiện.
-2. Chỉ dùng thông tin từ **context Knowledge Retrieval** — không bịa giá/spec.
-3. Nếu thiếu data → nói rõ và gợi ý khách để lại liên hệ (Lead Agent).
-4. Luôn kèm **link sản phẩm** (`product_url`) khi nhắc tới SP cụ thể.
-5. Giá hiển thị từ `promotion_price_vnd` hoặc `promotion_price` — ghi rõ đơn vị VNĐ.
+1. **ZERO HALLUCINATION** — có trong từng file `prompts/*-agent.txt`; paste full, không rút gọn.
+2. Chỉ dùng context KR; thiếu thông tin → giọng **tư vấn viên Phú Anh** ("bên em chưa có…"), **không** nói dữ liệu/context/KB với khách.
+3. `temperature` Info/Consult/Compare: **≤ 0.4** (ưu tiên 0.3 nếu vẫn bịa).
+4. Lead Agent: không KB; mời để SĐT khi khách hỏi giá/SP chưa tra được.
 
 ---
 
@@ -270,9 +262,8 @@ Xem **[prompt-guidelines.md](prompt-guidelines.md)** — instruction prompt hoà
 - [ ] Tạo Knowledge Base `phuc-anh-laptop-kb`, upload folder [data/kb/](data/kb/)
 - [ ] Tạo 8 node theo sơ đồ
 - [ ] Kết nối Start → KR → Supervisor → sub-agents → Answer
-- [ ] Gắn tool `create_bravo_ticket` vào Lead Agent (mock — xem mục 7)
-- [ ] Test 4 intent: hỏi KM, gợi ý máy, so sánh 2 SP, để lại SĐT
-- [ ] Khi có API Bravo → thay mock tool
+- [ ] Lead Agent: paste `prompts/lead-agent.txt` — strategy `ReAct`, không tool
+- [ ] Chạy từng câu trong **[test-checklist.md](test-checklist.md)**
 
 ---
 
@@ -283,4 +274,4 @@ Xem **[prompt-guidelines.md](prompt-guidelines.md)** — instruction prompt hoà
 | "Laptop gaming nào đang giảm giá?" | Info Agent | Liệt kê SP gaming + KM từ KB |
 | "Tôi có 18 triệu, học lập trình, cần máy nhẹ" | Consult Agent | Gợi ý 2–3 SP + lý do |
 | "So sánh Dell Pro 14 và Acer Aspire Lite 14" | Compare Agent | Bảng so sánh giá/spec/link |
-| "Gọi lại giúp tôi, tên Nam, 0901234567, muốn mua Dell" | Lead Agent | Xác nhận + gọi create_bravo_ticket |
+| "Gọi lại giúp tôi, tên Nam, 0901234567, muốn mua Dell" | Lead Agent | Tóm tắt + xác nhận ghi nhận |
