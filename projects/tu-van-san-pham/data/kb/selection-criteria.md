@@ -72,7 +72,7 @@ Nhắc khi khách hỏi sâu hoặc cần phân định hai máy tương đươn
 ## Tiêu chí bổ sung (chưa có trong bản cũ)
 
 - **Mục đích sử dụng** — thiếu hoàn toàn; là tiêu chí đầu tiên khi tư vấn cá nhân hóa  
-- **Bảo hành & hậu mãi** — rất quan trọng tại Phú Anh, có sẵn trong `products.md`  
+- **Bảo hành & hậu mãi** — rất quan trọng tại Phúc Anh, có sẵn trong `products.md`  
 - **Tình trạng kho** — có trong `products.md`, khách thường hỏi “còn hàng không”  
 - **Khuyến mãi & ưu đãi** — % giảm, chương trình HS-SV  
 - **Hệ điều hành & phần mềm đi kèm** — Win11, Office, NoOS  

@@ -62,7 +62,7 @@ Tổng hợp các **phân loại laptop theo loại khách hàng / mục đích*
 
 **Thương hiệu phổ biến:** Dell, HP, Asus, Acer, Lenovo
 
-**Lưu ý tư vấn:** Phân khúc phổ biến nhất trong catalog Phú Anh. Ưu tiên RAM 16 GB nếu khách dùng nhiều tab hoặc phần mềm nhẹ.
+**Lưu ý tư vấn:** Phân khúc phổ biến nhất trong catalog Phúc Anh. Ưu tiên RAM 16 GB nếu khách dùng nhiều tab hoặc phần mềm nhẹ.
 
 ---
 

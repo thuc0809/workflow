@@ -1,4 +1,4 @@
-# Sản phẩm laptop Phú Anh
+# Sản phẩm laptop Phúc Anh
 
 > **40** sản phẩm crawl từ [phucanh.vn](https://www.phucanh.vn/may-tinh-xach-tay-laptop.html?p=15trieu-20trieu) (cập nhật **2026-06-15**).
 > Mỗi section `##` = 1 laptop. Cấu hình chi tiết từ trang sản phẩm.

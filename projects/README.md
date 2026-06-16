@@ -32,4 +32,4 @@ projects/
 
 | Project | Mô tả |
 |---------|-------|
-| [tu-van-san-pham](tu-van-san-pham/workflow.md) | Usecase 1: Tư vấn laptop Phú Anh — Supervisor + 4 sub-agent |
+| [tu-van-san-pham](tu-van-san-pham/workflow.md) | Usecase 1: Tư vấn laptop Phúc Anh — Supervisor + 4 sub-agent |

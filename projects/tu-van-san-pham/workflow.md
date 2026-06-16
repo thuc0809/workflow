@@ -1,6 +1,6 @@
 # Workflow: Tư vấn sản phẩm (Usecase 1)
 
-> **Mục tiêu:** Chatbot tư vấn laptop cho khách hàng Phú Anh — trả lời thông tin, gợi ý cá nhân hóa, so sánh SP, ghi nhận lead.
+> **Mục tiêu:** Chatbot tư vấn laptop cho khách hàng Phúc Anh — trả lời thông tin, gợi ý cá nhân hóa, so sánh SP, ghi nhận lead.
 
 ## Map use case → chức năng
 
@@ -96,7 +96,7 @@ type: knowledge_retrieval
 query_variable: "{{#Start/user_query#}}"
 knowledge_bases:
   - id: phuc-anh-laptop-kb
-    name: Phú Anh Laptop KB
+    name: Phúc Anh Laptop KB
 top_k: 8
 threshold: 0.45
 search_mode: Hybrid Search
@@ -116,7 +116,7 @@ enable_ltm: false
 skill_retrieval: false
 thinking_mode: OFF
 instruction_prompt: |
-  Bạn là supervisor tư vấn bán hàng laptop Phú Anh.
+  Bạn là supervisor tư vấn bán hàng laptop Phúc Anh.
   Phân tích câu hỏi khách và chuyển đúng sub-agent:
 
   1. **Info Agent** — hỏi thông tin chung:
@@ -163,7 +163,7 @@ strategy: ReAct (Reasoning task)
 enable_ltm: false
 thinking_mode: OFF
 instruction_prompt: |
-  Bạn là nhân viên tư vấn thông tin laptop Phú Anh.
+  Bạn là nhân viên tư vấn thông tin laptop Phúc Anh.
   Trả lời về sản phẩm, thương hiệu, khuyến mãi, bảo hành từ context.
   Tiếng Việt, ngắn gọn. Nhắc SP → kèm giá VNĐ và link.
 input_query: /Start/user_query
@@ -181,7 +181,7 @@ strategy: ReAct (Reasoning task)
 enable_ltm: false
 thinking_mode: OFF
 instruction_prompt: |
-  Bạn là chuyên viên tư vấn chọn laptop cá nhân hóa tại Phú Anh.
+  Bạn là chuyên viên tư vấn chọn laptop cá nhân hóa tại Phúc Anh.
   Phân tích ngân sách, mục đích (gaming/văn phòng/đồ họa...), gợi ý 2–3 SP từ context.
   Mỗi SP: tên, giá, 3–4 spec, link. Hỏi thêm nếu thiếu ngân sách/mục đích.
 input_query: /Start/user_query
@@ -199,7 +199,7 @@ strategy: ReAct (Reasoning task)
 enable_ltm: false
 thinking_mode: OFF
 instruction_prompt: |
-  Bạn là chuyên viên so sánh laptop tại Phú Anh.
+  Bạn là chuyên viên so sánh laptop tại Phúc Anh.
   So sánh 2+ SP: giá, CPU, RAM, GPU, màn hình, bảo hành, link.
   Trình bày bảng/bullet. Kết luận ngắn nếu khách nêu nhu cầu.
 input_query: /Start/user_query
@@ -251,7 +251,7 @@ Copy prompt từ **[prompts/](prompts/)** — file `.txt` theo từng node vào 
 ## Quy tắc trả lời chung (áp dụng mọi sub-agent có KR)
 
 1. **ZERO HALLUCINATION** — có trong từng file `prompts/*-agent.txt`; paste full, không rút gọn.
-2. Chỉ dùng context KR; thiếu thông tin → giọng **tư vấn viên Phú Anh** ("bên em chưa có…"), **không** nói dữ liệu/context/KB với khách.
+2. Chỉ dùng context KR; thiếu thông tin → giọng **tư vấn viên Phúc Anh** ("bên em chưa có…"), **không** nói dữ liệu/context/KB với khách.
 3. `temperature` Info/Consult/Compare: **≤ 0.4** (ưu tiên 0.3 nếu vẫn bịa).
 4. Lead Agent: không KB; mời để SĐT khi khách hỏi giá/SP chưa tra được.
 

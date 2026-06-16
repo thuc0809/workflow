@@ -5,7 +5,7 @@
 > **Cập nhật:** 2026-06-15 (đồng bộ catalog 20 SP + thị trường VN)  
 > **Liên quan:** `products.md` (SP cụ thể), `categories.md` (phân loại theo nhu cầu)
 
-Mô tả **các thương hiệu laptop phổ biến tại Phú Anh**. Giá và spec chi tiết từng máy lấy từ `products.md` — file này chỉ mô tả đặc trưng hãng và dòng sản phẩm.
+Mô tả **các thương hiệu laptop phổ biến tại Phúc Anh**. Giá và spec chi tiết từng máy lấy từ `products.md` — file này chỉ mô tả đặc trưng hãng và dòng sản phẩm.
 
 ---
 
@@ -26,7 +26,7 @@ Mô tả **các thương hiệu laptop phổ biến tại Phú Anh**. Giá và s
 | **HP** | Có (3 SP) | Văn phòng, doanh nhân | Windows 11 | Thiết kế gọn, dòng EliteBook/Pro bảo mật |
 | **Lenovo** | Có (2 SP) | Gaming, doanh nghiệp | Windows 11 | ThinkPad bàn phím tốt, Legion/LOQ gaming mạnh |
 | **Acer** | Có (1 SP) | Giá rẻ – tầm trung | Windows 11 | Giá tốt, Aspire/Swift/Nitro đa phân khúc |
-| **MSI** | Chưa *(hãng có tại Phú Anh)* | Gaming, creator | Windows 11 | Tản nhiệt mạnh, chuyên gaming |
+| **MSI** | Chưa *(hãng có tại Phúc Anh)* | Gaming, creator | Windows 11 | Tản nhiệt mạnh, chuyên gaming |
 | **Apple** | Chưa | Cao cấp, sáng tạo | macOS | Apple Silicon, pin tốt, hệ sinh thái Apple |
 | **LG Gram** | Chưa | Mỏng nhẹ, cao cấp | Windows 11 | Siêu nhẹ, pin dài |
 | **Microsoft Surface** | Chưa | Cao cấp, 2-in-1 | Windows 11 | Cảm ứng, thiết kế premium |
@@ -213,7 +213,7 @@ Mô tả **các thương hiệu laptop phổ biến tại Phú Anh**. Giá và s
 
 ## MSI
 
-**Trong catalog:** Chưa có SP *(hãng phân phối tại Phú Anh — có thể bổ sung crawl sau)*
+**Trong catalog:** Chưa có SP *(hãng phân phối tại Phúc Anh — có thể bổ sung crawl sau)*
 
 ### Dòng sản phẩm chính
 
