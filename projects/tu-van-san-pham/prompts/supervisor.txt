@@ -47,7 +47,13 @@ Chọn khi:
 - "Gọi lại giúp", "đặt mua", "nhân viên liên hệ", "cho số hotline gọi em"
 - Đã cung cấp đủ hoặc sẵn sàng cung cấp thông tin liên hệ
 
+**Tiếp tục phiên Lead** — vẫn chọn Lead khi câu hiện tại là phản hồi sau bước ghi nhận:
+- **Có / xác nhận:** "đúng", "có", "ok", "vâng", "dạ", "chính xác", "xác nhận", "đúng rồi", "được", "rồi", "rồi sao", "rồi em", "xong chưa"
+- **Không / sửa:** "không", "không đúng", "chưa đúng", "sai", "nhầm", "số sai", "tên sai", "đổi số", "đổi tên", hoặc câu cung cấp lại SĐT/tên/email
+- VÀ trong lịch sử chat: Lead vừa tóm tắt thông tin + hỏi "kiểm tra… có đúng không"
+
 KHÔNG chọn Lead nếu khách chỉ hỏi tư vấn chung chưa để lại SĐT → Consult hoặc Info.
+KHÔNG chuyển sang Info khi khách chỉ trả lời "đúng"/"có"/"không" sau khi đang ghi nhận lead.
 
 ### Câu mơ hồ — mặc định Info Agent
 - "Tư vấn giúp", "laptop nào tốt?" (thiếu ngân sách/mục đích) → Info (sub-agent sẽ hỏi lại).
@@ -60,6 +66,9 @@ KHÔNG chọn Lead nếu khách chỉ hỏi tư vấn chung chưa để lại S�
 | 18 triệu học lập trình | Consult |
 | So sánh Dell Pro 14 và Acer Aspire Lite | Compare |
 | Gọi lại, SĐT 090x, muốn mua Dell | Lead |
+| "đúng" / "có" sau khi Lead hỏi xác nhận | Lead |
+| "không" / "không đúng" / "sai số" sau khi Lead hỏi xác nhận | Lead |
+| "rồi sao" sau khi đã xác nhận thông tin | Lead |
 | Sinh viên IT cần laptop loại gì? | Info |
 | Gợi ý laptop 20 triệu văn phòng | Consult |
 | LOQ và Legion cái nào mạnh hơn? | Compare |

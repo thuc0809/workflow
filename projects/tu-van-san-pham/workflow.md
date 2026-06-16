@@ -124,12 +124,12 @@ temperature: 0.2
 max_iterations: 5
 
 advanced:
-  inherit_messages: false
+  inherit_messages: true
   timeout_seconds: 300
-  use_shared_thread: False (recommended)
+  use_shared_thread: True
 ```
 
-> Supervisor **không** kết nối upstream KR. Không rõ intent → route **Info Agent** (theo `supervisor.txt`).
+> Supervisor **không** kết nối upstream KR. Không rõ intent → route **Info Agent** (theo `supervisor.txt`). Cần `use_shared_thread: True` + `inherit_messages: true` để route lại **Lead** khi khách trả lời "đúng"/"rồi sao".
 
 > **Node Knowledge Retrieval** trên Studio **không có Instruction Prompt** — chỉ cấu hình `query_variable`, `knowledge_bases`, `top_k`, `threshold`, `search_mode`. Nội dung file `prompts/kr-*-query.txt` paste vào **`query_variable`**.
 
@@ -246,9 +246,13 @@ instruction_prompt: |
 input_query: /Start/user_query
 temperature: 0.2
 max_iterations: 6
+
+advanced:
+  inherit_messages: true
+  use_shared_thread: True
 ```
 
-> Lead: **không** nối KR. Không tool. Chỉ ghi nhận + xác nhận với khách.
+> Lead: **không** nối KR. Không tool. **Bắt buộc** `use_shared_thread: True` + `inherit_messages: true` — nhiều lượt (thu thông tin → xác nhận → "đúng" → cảm ơn).
 
 ### 10. Answer
 
@@ -299,7 +303,7 @@ Paste **full** nội dung — không rút gọn.
 2. Chỉ dùng context từ KR **cùng nhánh**; thiếu thông tin → giọng tư vấn viên Phúc Anh. **Cấm** nói với khách: dữ liệu, context, KB, catalog, tham khảo.
 3. Giá/% phải từ **cùng chunk** với tên SP — không gán giá máy A cho máy B.
 4. `temperature` Info/Consult/Compare: **0.3**.
-5. Lead: không KB; mời SĐT khi khách hỏi giá/SP.
+5. Lead: không KB; **Supervisor + Lead** bật `use_shared_thread: True` và `inherit_messages: true` (ghi nhận nhiều lượt).
 
 ---
 
@@ -323,4 +327,7 @@ Paste **full** nội dung — không rút gọn.
 | "Laptop gaming nào đang giảm giá?" | KR Info → Info | LOQ 15ARP10E — 24.390.000 ₫, 33%; Legion 15IRX10 — 41.990.000 ₫, 25% |
 | "Tôi có 18 triệu, học lập trình, cần máy nhẹ" | KR Consult → Consult | Gợi ý 1–3 SP + giá KM copy đúng từ chunk |
 | "So sánh Dell Pro 14 và Acer Aspire Lite 14" | KR Compare → Compare | Bảng spec/giá — mỗi ô từ chunk đúng SP |
-| "Gọi lại giúp tôi, tên Nam, 0901234567, muốn mua Dell" | Lead (no KR) | Tóm tắt + xác nhận ghi nhận |
+| "Gọi lại giúp tôi, tên Nam, 0901234567, muốn mua Dell" | Lead (no KR) | Tóm tắt + hỏi xác nhận |
+| "đúng" (lượt sau, đang ghi nhận lead) | Lead | "Em đã ghi nhận… sẽ liên hệ sớm nhất" |
+| "không" / "số sai" (sau khi bot hỏi xác nhận) | Lead | Hỏi phần cần sửa; chưa nói "đã ghi nhận" |
+| "rồi sao" (sau khi đã xác nhận) | Lead | Vẫn trả lời đã ghi nhận + sẽ liên hệ |

@@ -87,3 +87,10 @@
 52. Tư vấn viên liên hệ giúp em qua 0909123456, em quan tâm Macbook Neo A18 Pro
 53. Cho em xin báo giá Asus Vivobook S S14, SĐT em là 0918765432, tên Lan
 54. Em muốn đặt mua laptop Acer Aspire GO 14 AI AG14 72P 563L
+
+### Nhiều lượt — xác nhận (cần `use_shared_thread: True`)
+
+55. *(sau khi bot tóm tắt + hỏi "có đúng không")* → **đúng**
+56. *(sau xác nhận)* → **rồi sao**
+57. *(sau khi bot tóm tắt + hỏi "có đúng không")* → **không, số điện thoại sai**
+58. *(sau "không")* → **0877999888, số mới này nhé**
