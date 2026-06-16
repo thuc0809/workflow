@@ -1,7 +1,8 @@
 # Tiêu chí chọn laptop
 
 > **Loại tài liệu:** tiêu chí tư vấn chung  
-> **Dùng cho:** Consult Agent, Info Agent — thứ tự ưu tiên khi hỏi khách và so sánh SP  
+> **KR node:** Consult — chỉ upload vào `phuc-anh-kb-consult`  
+> **Dùng cho:** Consult Agent — thứ tự ưu tiên khi hỏi khách và lọc SP  
 > **Cập nhật:** 2026-06-15  
 > **Liên quan:** `recommended-configurations.md` (cấu hình theo mục đích), `products.md` (giá, spec, bảo hành, kho)
 

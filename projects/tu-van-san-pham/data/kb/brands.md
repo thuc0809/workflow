@@ -1,8 +1,9 @@
 # Thương hiệu laptop
 
 > **Loại tài liệu:** thông tin thương hiệu & dòng sản phẩm  
-> **Dùng cho:** Info Agent, Consult Agent — giới thiệu hãng, map dòng máy → nhu cầu khách  
-> **Cập nhật:** 2026-06-15 (đồng bộ catalog 20 SP + thị trường VN)  
+> **KR node:** Info — chỉ upload vào `phuc-anh-kb-info`  
+> **Dùng cho:** Info Agent — giới thiệu hãng, map dòng máy → nhu cầu khách  
+> **Cập nhật:** 2026-06-15 (đồng bộ catalog 40 SP)  
 > **Liên quan:** `products.md` (SP cụ thể), `categories.md` (phân loại theo nhu cầu)
 
 Mô tả **các thương hiệu laptop phổ biến tại Phúc Anh**. Giá và spec chi tiết từng máy lấy từ `products.md` — file này chỉ mô tả đặc trưng hãng và dòng sản phẩm.

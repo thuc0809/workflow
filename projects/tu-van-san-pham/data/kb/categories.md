@@ -1,8 +1,9 @@
 # Phân loại laptop
 
 > **Loại tài liệu:** phân loại theo đối tượng khách hàng & mục đích sử dụng  
-> **Dùng cho:** Info Agent, Consult Agent — giải thích loại máy, map khách → gợi ý SP  
-> **Cập nhật:** 2026-06-15 (đồng bộ `recommended-configurations.md`, catalog 20 SP)  
+> **KR node:** Info — chỉ upload vào `phuc-anh-kb-info`  
+> **Dùng cho:** Info Agent — giải thích loại máy, map khách → phân loại  
+> **Cập nhật:** 2026-06-15 (đồng bộ catalog 40 SP)  
 > **Liên quan:** `recommended-configurations.md`, `selection-criteria.md`, `brands.md`, `products.md`
 
 Tổng hợp các **phân loại laptop theo loại khách hàng / mục đích**. Mỗi category dùng cùng một khung thông tin để agent đọc và trả lời nhất quán.

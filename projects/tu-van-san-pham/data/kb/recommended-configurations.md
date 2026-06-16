@@ -1,8 +1,9 @@
 # Cấu hình gợi ý theo nhu cầu
 
 > **Loại tài liệu:** cấu hình gợi ý theo nhu cầu  
+> **KR node:** Consult — chỉ upload vào `phuc-anh-kb-consult`  
 > **Dùng cho:** Consult Agent — tham chiếu khi lọc và gợi ý laptop từ `products.md`  
-> **Cập nhật:** 2026-06-15 (đồng bộ catalog 20 SP, giá 15,4–42 triệu VNĐ)  
+> **Cập nhật:** 2026-06-15 (đồng bộ catalog 40 SP, giá ~15–42 triệu VNĐ)  
 > **Liên quan:** `categories.md` (phân loại), `selection-criteria.md` (tiêu chí chọn)
 
 ## Cách dùng (cho agent)

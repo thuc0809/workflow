@@ -1,5 +1,7 @@
 # Sản phẩm laptop Phúc Anh
 
+> **Loại tài liệu:** sản phẩm laptop  
+> **KR node:** Info, Consult, Compare — upload vào cả 3 KB (`phuc-anh-kb-info`, `phuc-anh-kb-consult`, `phuc-anh-kb-compare`)  
 > **40** sản phẩm crawl từ [phucanh.vn](https://www.phucanh.vn/may-tinh-xach-tay-laptop.html?p=15trieu-20trieu) (cập nhật **2026-06-15**).
 > Mỗi section `##` = 1 laptop. Cấu hình chi tiết từ trang sản phẩm.
 

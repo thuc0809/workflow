@@ -10,8 +10,11 @@ Folder này chứa các **workflow** bạn lắp ráp từ những node trong `.
 ```
 projects/
 └── <ten-project>/
-    ├── workflow.md      ← mô tả + cấu hình toàn bộ node
-    └── data/kb/         ← (nếu cần) file upload Knowledge Base
+    ├── workflow.md
+    ├── prompts/           ← instruction + KR query
+    └── data/
+        ├── kb/            ← nguồn canonical
+        └── kb-by-node/    ← (tùy chọn) gói upload theo KR
 ```
 
 ## Cách tạo workflow mới
@@ -32,4 +35,4 @@ projects/
 
 | Project | Mô tả |
 |---------|-------|
-| [tu-van-san-pham](tu-van-san-pham/workflow.md) | Usecase 1: Tư vấn laptop Phúc Anh — Supervisor + 4 sub-agent |
+| [tu-van-san-pham](tu-van-san-pham/workflow.md) | Tư vấn laptop Phúc Anh — Supervisor → KR riêng (Info/Consult/Compare) + Lead không KR |
