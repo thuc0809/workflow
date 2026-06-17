@@ -1,7 +1,7 @@
 # Danh sách câu hỏi test — Tư vấn sản phẩm Phúc Anh
 
 > Sắp xếp theo **4 use case** trong [workflow.md](workflow.md).  
-> Catalog: `data/products-sample.md` (40 SP).
+> Catalog: `data/kb/products.txt` (40 SP).
 
 ---
 

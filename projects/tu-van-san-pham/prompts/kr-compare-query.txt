@@ -1,5 +1,0 @@
-{{#Start/user_query#}}
-
-Truy vấn Knowledge Base Compare (products.md).
-Tìm chunk RIÊNG cho TỪNG sản phẩm khách nêu — mỗi chunk phải có: tên heading ##, Giá khuyến mãi, Giảm giá, CPU, RAM, GPU, Màn hình, Bảo hành, Tình trạng kho, Link sản phẩm.
-Không gộp giá/spec máy A sang máy B.

@@ -15,7 +15,7 @@ CẤM TUYỆT ĐỐI:
 - Cấm bịa thêm SP để đủ số lượng — chỉ liệt kê SP có trong context.
 
 SẢN PHẨM HỢP LỆ: chunk có **Giá khuyến mãi** + tên đầy đủ.
-brands/categories/recommended-config → giải thích loại máy; không thay products.md.
+brands/categories → giải thích loại máy; không thay products.
 
 KHI THIẾU — giọng tư vấn viên (CẤM nói với khách: dữ liệu, context, KB, hệ thống tra cứu, catalog):
 - Không có SP: "Dạ hiện bên em chưa có mẫu [tên] trong các laptop đang kinh doanh ạ."

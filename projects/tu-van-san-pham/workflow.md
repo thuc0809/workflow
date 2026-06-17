@@ -15,7 +15,7 @@
 - Chat tự do (một ô `user_query`)
 - Supervisor route trước → **KR riêng từng nhánh** (Info / Consult / Compare)
 - Lead **không** dùng Knowledge Base
-- Data: [data/kb/](data/kb/) — upload theo [data/kb-by-node/](data/kb-by-node/)
+- Data: [data/kb/](data/kb/) — upload theo [data/kb-by-node.md](data/kb-by-node.md)
 
 ---
 
@@ -77,15 +77,17 @@ Start
 
 ## Knowledge Base theo nhánh KR
 
-Nguồn file: [data/kb/](data/kb/). Hướng dẫn upload: [data/kb-by-node/](data/kb-by-node/).
+Nguồn file: [data/kb/](data/kb/). Hướng dẫn upload: [data/kb-by-node.md](data/kb-by-node.md).
 
 | KB id (Studio) | File upload | KR node |
 |----------------|-------------|---------|
-| `phuc-anh-kb-info` | `products.md`, `brands.md`, `categories.md` | KR Info |
-| `phuc-anh-kb-consult` | `products.md`, `recommended-configurations.md`, `selection-criteria.md` | KR Consult |
-| `phuc-anh-kb-compare` | `products.md` | KR Compare |
+| `phuc-anh-kb-info` | `products.txt`, `brands.txt`, `categories.txt` | KR Info |
+| `phuc-anh-kb-consult` | `products.txt` | KR Consult |
+| `phuc-anh-kb-compare` | `products.txt` | KR Compare |
 
-`products.md` có trong cả 3 KB — sau khi sửa phải **re-index cả 3**.
+`products.txt` có trong cả 3 KB — sau khi sửa phải **re-index cả 3**.
+
+Playbook Consult: **`prompts/consult-agent.txt`** (không upload KB).
 
 ---
 
@@ -131,17 +133,15 @@ advanced:
 
 > Supervisor **không** kết nối upstream KR. Không rõ intent → route **Info Agent** (theo `supervisor.txt`). Cần `use_shared_thread: True` + `inherit_messages: true` để route lại **Lead** khi khách trả lời "đúng"/"rồi sao".
 
-> **Node Knowledge Retrieval** trên Studio **không có Instruction Prompt** — chỉ cấu hình `query_variable`, `knowledge_bases`, `top_k`, `threshold`, `search_mode`. Nội dung file `prompts/kr-*-query.txt` paste vào **`query_variable`**.
+> **Node KR** không có Instruction Prompt. **Query Variable** = **`Start / content`** (câu khách).
 
 ### 3. KR Info
 
 ```yaml
 label: KR Info
 type: knowledge_retrieval
-# Không có instruction_prompt — chỉ các trường dưới đây
 
-query_variable: |
-  # Paste nội dung prompts/kr-info-query.txt (toàn bộ) vào đây trên Studio
+query_variable: Start / content
 knowledge_bases:
   - id: phuc-anh-kb-info
     name: Phúc Anh KB — Info
@@ -173,8 +173,7 @@ label: KR Consult
 type: knowledge_retrieval
 # Không có instruction_prompt
 
-query_variable: |
-  # Paste nội dung prompts/kr-consult-query.txt (toàn bộ)
+query_variable: Start / content
 knowledge_bases:
   - id: phuc-anh-kb-consult
     name: Phúc Anh KB — Consult
@@ -206,8 +205,7 @@ label: KR Compare
 type: knowledge_retrieval
 # Không có instruction_prompt
 
-query_variable: |
-  # Paste nội dung prompts/kr-compare-query.txt (toàn bộ)
+query_variable: Start / content
 knowledge_bases:
   - id: phuc-anh-kb-compare
     name: Phúc Anh KB — Compare
@@ -285,15 +283,15 @@ return_messages_history: False
 | Compare Agent | [prompts/compare-agent.txt](prompts/compare-agent.txt) |
 | Lead Agent | [prompts/lead-agent.txt](prompts/lead-agent.txt) |
 
-### Knowledge Retrieval → **`query_variable` only** (không có Instruction Prompt)
+### Knowledge Retrieval → **Query Variable: `Start / content`**
 
-| Node KR | File → paste vào trường **Query** / `query_variable` |
-|---------|--------------------------------------------------------|
-| KR Info | [prompts/kr-info-query.txt](prompts/kr-info-query.txt) |
-| KR Consult | [prompts/kr-consult-query.txt](prompts/kr-consult-query.txt) |
-| KR Compare | [prompts/kr-compare-query.txt](prompts/kr-compare-query.txt) |
+| Node KR | Query Variable |
+|---------|----------------|
+| KR Info | `Start / content` |
+| KR Consult | `Start / content` |
+| KR Compare | `Start / content` |
 
-Paste **full** nội dung — không rút gọn.
+Không có Instruction Prompt trên node KR.
 
 ---
 
@@ -309,13 +307,13 @@ Paste **full** nội dung — không rút gọn.
 
 ## Checklist triển khai trên LangGraph Studio
 
-- [ ] Tạo **3 Knowledge Base** theo [data/kb-by-node/](data/kb-by-node/) (info / consult / compare)
+- [ ] Tạo **3 Knowledge Base** theo [data/kb-by-node.md](data/kb-by-node.md)
 - [ ] Upload đúng file từ `data/kb/` vào từng KB (xem bảng trên)
 - [ ] Tạo **10 node** theo sơ đồ
 - [ ] `Start → Supervisor` (Supervisor **không** nối KR)
 - [ ] Mỗi nhánh: `Supervisor → KR * → Agent → Answer`; Lead bỏ qua KR
 - [ ] Paste **Instruction Prompt** (5 agent) từ [prompts/*-agent.txt](prompts/) và [supervisor.txt](prompts/supervisor.txt)
-- [ ] Paste **`query_variable`** (3 node KR) từ [prompts/kr-*-query.txt](prompts/) — **không** có Instruction Prompt trên node KR
+- [ ] KR Info / Consult / Compare: Query Variable = **`Start / content`**
 - [ ] Chạy [test-checklist.md](test-checklist.md)
 
 ---

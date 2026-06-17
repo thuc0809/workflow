@@ -11,10 +11,11 @@ Folder này chứa các **workflow** bạn lắp ráp từ những node trong `.
 projects/
 └── <ten-project>/
     ├── workflow.md
+    ├── test-checklist.md   ← (khuyến nghị) danh sách test để kiểm hành vi
     ├── prompts/           ← instruction + KR query
     └── data/
-        ├── kb/            ← nguồn canonical
-        └── kb-by-node/    ← (tùy chọn) gói upload theo KR
+        ├── kb/              ← nguồn canonical
+        └── kb-by-node.md    ← map upload theo node KR
 ```
 
 ## Cách tạo workflow mới

@@ -1,5 +1,0 @@
-{{#Start/user_query#}}
-
-Truy vấn Knowledge Base Info (products.md, brands.md, categories.md).
-Mỗi sản phẩm cần chunk đủ: tên heading ##, Giá khuyến mãi, Giảm giá, GPU, Thương hiệu, Tình trạng kho, Link sản phẩm.
-Hỏi gaming / LOQ / Legion / giảm giá → chỉ máy LOQ, Legion, Gaming hoặc GPU RTX rời; không lấy laptop văn phòng.

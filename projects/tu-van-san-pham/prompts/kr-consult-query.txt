@@ -1,6 +1,0 @@
-{{#Start/user_query#}}
-
-Truy vấn Knowledge Base Consult (products.md, recommended-configurations.md, selection-criteria.md).
-Lọc products.md theo ngân sách và mục đích trong câu khách (±10% giá KM).
-Mỗi SP gợi ý cần chunk đủ: tên đầy đủ, Giá khuyến mãi, CPU, RAM, SSD, GPU, link.
-Ưu tiên recommended-configurations.md cho tiêu chí theo nhu cầu; selection-criteria.md cho thứ tự ưu tiên spec.
