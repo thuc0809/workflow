@@ -42,8 +42,8 @@ workflow/
 ### Sơ đồ luồng cơ bản
 
 ```
-Start → [Knowledge Retrieval] → LLM / Agent / Supervisor → [Conditional] → Answer
-         (tùy chọn)              (xử lý chính)            (tùy chọn)      (kết thúc)
+Start → [Knowledge Retrieval] → LLM / Agent / Supervisor / Function → [Conditional] → Answer
+         (tùy chọn)              (xử lý chính)                         (tùy chọn)      (kết thúc)
 ```
 
 ### Bảng node
@@ -56,6 +56,7 @@ Start → [Knowledge Retrieval] → LLM / Agent / Supervisor → [Conditional] �
 | **Agent** | `agent` | Sub-agent suy luận nhiều bước, gọi tool (ReAct, v.v.) | Giữa | [nodes/agent.md](nodes/agent.md) |
 | **Supervisor** | `agent` | Điều phối multi-agent, route tới sub-agent | Giữa | [nodes/supervisor.md](nodes/supervisor.md) |
 | **Conditional** | `conditional` | Phân nhánh IF/ELIF/ELSE theo điều kiện | Giữa | [nodes/conditional.md](nodes/conditional.md) |
+| **Function** | `function` | Chạy Python tùy chỉnh — transform/parse dữ liệu | Giữa | [nodes/function.md](nodes/function.md) |
 | **Answer** | `answer` | Format và trả response cuối cho user | **Exit** | [nodes/answer.md](nodes/answer.md) |
 | Tool | — | *(chưa có trong catalog)* | — | — |
 
@@ -69,6 +70,7 @@ Start → [Knowledge Retrieval] → LLM / Agent / Supervisor → [Conditional] �
 | Suy luận nhiều bước, gọi tool | **Agent** |
 | Nhiều agent chuyên biệt, cần điều phối | **Supervisor** |
 | Rẽ nhánh theo điều kiện | **Conditional** |
+| Transform/parse dữ liệu bằng Python | **Function** |
 | Trả kết quả cuối | **Answer** |
 
 ### Kết nối giữa các node

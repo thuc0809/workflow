@@ -27,9 +27,10 @@ Knowledge base Markdown (không có code) để thiết kế workflow trên Lang
 - **Agent** — suy luận nhiều bước + tool
 - **Supervisor** (`agent`, strategy Supervisor) — điều phối sub-agent
 - **Conditional** — phân nhánh IF/ELIF/ELSE
+- **Function** (`function`) — Python tùy chỉnh, transform dữ liệu
 - **Answer** — exit, trả response cuối
 
-Luồng cơ bản: `Start → [KR] → LLM/Agent/Supervisor → [Conditional] → Answer`
+Luồng cơ bản: `Start → [KR] → LLM/Agent/Supervisor/Function → [Conditional] → Answer`
 
 ## Khi làm việc
 

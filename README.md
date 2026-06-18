@@ -50,6 +50,7 @@ Xem [references/](references/README.md) — enum, option và khái niệm dùng 
 | Agent | [nodes/agent.md](nodes/agent.md) | Đã có |
 | Supervisor | [nodes/supervisor.md](nodes/supervisor.md) | Đã có |
 | Conditional | [nodes/conditional.md](nodes/conditional.md) | Đã có |
+| Function | [nodes/function.md](nodes/function.md) | Đã có |
 | Knowledge Retrieval | [nodes/knowledge-retrieval.md](nodes/knowledge-retrieval.md) | Đã có |
 | Answer | [nodes/answer.md](nodes/answer.md) | Đã có |
 | Tool | — | Chưa có |
