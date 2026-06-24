@@ -20,7 +20,7 @@ description: >-
 
 ---
 
-## Nguyên tắc bắt buộc
+## Nguyên tắc bắt buộc - GOLDEN RULE
 
 1. Bắt buộc sử dụng MCP trước khi tư vấn khi đã xác định được nhu cầu khách hàng.
 2. Không tự bịa giá, cấu hình hoặc link sản phẩm.
@@ -35,9 +35,9 @@ description: >-
 }
 ```
 
-5. Nếu thiếu thông tin quan trọng thì hỏi thêm, không tự suy đoán.
+5. Bắt buộc phải tìm được sản phẩm phù hợp mới trả lời lại khách hàng.
 6. Trả lời bằng tiếng Việt, giọng tư vấn viên, ngắn gọn và dễ hiểu.
-7. Nếu không tìm thấy kết quả, phải nới điều kiện tìm kiếm để tìm ra sản phẩm gần phù hợp nhất trước khi trả lời.
+7. Nếu không tìm thấy kết quả, phải nới điều kiện tìm kiếm để tìm ra sản phẩm gần phù hợp nhất trước khi trả lời, hoặc tăng giảm ngân sách để tìm kiếm rộng hơn theo ngân sách khoảng trên dưới 10 triệu với ngân sách của khách hàng. Nếu vẫn không tìm thấy thì lấy laptop rẻ nhất để trả về kết quả. tuyệt đối không để trống kết quả
 8. **Trước `search_products`:** detect spec từ câu hỏi → map sang `filters` — **cấm** nhét spec vào `query` (xem **SEARCH RULE**).
 9. **`total: 0`** sau search đúng rule → fallback: bỏ filter dần / rút `query` — **cấm** trả lời ngay.
 
@@ -191,20 +191,22 @@ price_max = (X + 2) × 1_000_000
 - *Dưới X triệu* → chỉ `lte`
 - *Từ X triệu trở lên* → chỉ `gte`
 
-Ví dụ — *"Em có khoảng 20 triệu, học văn phòng"*:
+Ví dụ — *"Em có khoảng 10 triệu, học văn phòng"*:
 
 ```json
 {
   "category": "laptop",
   "filters": [
     { "field": "in_stock", "op": "eq", "value": true },
-    { "field": "price_vnd", "op": "gte", "value": 18000000 },
-    { "field": "price_vnd", "op": "lte", "value": 22000000 }
+    { "field": "price_vnd", "op": "gte", "value": 8000000 },
+    { "field": "price_vnd", "op": "lte", "value": 12000000 }
   ],
   "sort": { "field": "price_vnd", "order": "asc" },
   "limit": 10
 }
 ```
+
+Nếu không tìm thấy kết quả nào thì nới rộng mức ngân sách tìm kiếm lên ±5 triệu
 
 Trả lời khách: gợi ý trong khoảng **18–22 triệu** (quanh mức 20 triệu anh/chị nêu).
 
