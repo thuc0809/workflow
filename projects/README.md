@@ -36,4 +36,5 @@ projects/
 
 | Project | Mô tả |
 |---------|-------|
+| [phuc-anh](phuc-anh/workflow.md) | Tư vấn laptop Phúc Anh qua MCP `product-catalog` — Start → Agent → Answer |
 | [tu-van-san-pham](tu-van-san-pham/workflow.md) | Tư vấn laptop Phúc Anh — Supervisor → KR riêng (Info/Consult/Compare) + Lead không KR |
