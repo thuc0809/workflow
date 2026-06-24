@@ -355,3 +355,36 @@ Nếu vẫn `total: 0` → fallback (bỏ `cpu contains`, giữ `cpu_series`) �
 `total: 0` → thử lại với `query: "IdeaPad Slim 5 14AGP11"`, hoặc bỏ filter `os` / `screen` trước khi bỏ `ram_gb`.
 
 **Trả lời:** Cấu hình từ `get_product.attributes` — không đọc từ tiêu đề.
+
+---
+
+## Ví dụ 8 — CPU mới nhất trong nhóm (vd. văn phòng dưới 23 triệu)
+
+**Khách:** Trong các laptop văn phòng dưới 23 triệu, máy nào có CPU mới nhất?
+
+**Sai** — sort `attributes.cpu` (chuỗi mô tả, không phản ánh thế hệ):
+
+```json
+{
+  "sort": { "field": "attributes.cpu", "order": "desc" }
+}
+```
+
+**Đúng** — filter tag + giá, không sort CPU:
+
+```json
+{
+  "category": "laptop",
+  "filters": [
+    { "field": "in_stock", "op": "eq", "value": true },
+    { "field": "tags", "op": "contains", "value": "van_phong" },
+    { "field": "price_vnd", "op": "lte", "value": 23000000 }
+  ],
+  "sort": { "field": "price_vnd", "order": "asc" },
+  "limit": 10
+}
+```
+
+**Bước tiếp:** Đọc `attributes.cpu` từng SP → xếp hạng theo bảng thế hệ (Ultra / Ryzen AI / Snapdragon / Core 7 1xxU …) trong SKILL → trả lời máy đứng đầu → `get_product` nếu cần chi tiết.
+
+Nếu 10 SP đầu không có CPU thế hệ cao → search thêm với `attributes.cpu contains "Ultra"` (hoặc `Ryzen AI`, `Snapdragon`) + cùng filter giá/tag.

@@ -191,3 +191,4 @@ return_messages_history: False
 | "Asus Vivobook 14 X1404VA giá bao nhiêu?" | Detect → search → `get_product` → giá + ngày cập nhật |
 | "Laptop rẻ" | Hỏi thêm nhu cầu + ngân sách (chưa gọi MCP cho đến khi đủ thông tin) |
 | "Tư vấn giúp em" | Hỏi làm rõ nhu cầu (ngân sách / cấu hình / mục đích) |
+| "Văn phòng dưới 23tr, CPU mới nhất?" | Filter `van_phong` + `price lte`; **cấm** sort `attributes.cpu` → xếp hạng thế hệ từ results |

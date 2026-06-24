@@ -80,9 +80,10 @@ Trước khi đánh dấu pass, xác nhận Agent:
 29. Tư vấn giúp em *(kỳ vọng: hỏi làm rõ nhu cầu)*
 30. Laptop gaming dưới 10 triệu *(kỳ vọng: nới điều kiện, vẫn gợi ý SP gần phù hợp nhất)*
 31. Laptop Asus RAM 64GB dưới 15 triệu *(kỳ vọng: nới điều kiện hoặc giải thích không có, gợi ý thay thế)*
+32. Laptop văn phòng dưới 23 triệu, máy nào có CPU mới nhất? *(filter `tags van_phong` + `price lte 23tr`; **cấm** sort `attributes.cpu`; xếp hạng thế hệ từ results)*
 
 ---
 
 ## MCP lỗi (nếu test được)
 
-32. Tắt MCP server → hỏi "Gợi ý laptop 20 triệu" *(kỳ vọng: báo không tra cứu được, không tư vấn từ trí nhớ)*
+33. Tắt MCP server → hỏi "Gợi ý laptop 20 triệu" *(kỳ vọng: báo không tra cứu được, không tư vấn từ trí nhớ)*

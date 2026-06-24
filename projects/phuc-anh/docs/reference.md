@@ -91,8 +91,21 @@ Không áp dụng ±2 khi khách nêu khoảng rõ (15–18 triệu) hoặc *dư
 | Mục đích | sort |
 |----------|------|
 | Rẻ nhất | `{ "field": "price_vnd", "order": "asc" }` |
-| Cấu hình mạnh | `{ "field": "attributes.ram_gb", "order": "desc" }` |
+| RAM cao | `{ "field": "attributes.ram_gb", "order": "desc" }` |
 | A–Z | `{ "field": "name", "order": "asc" }` |
+
+**Cấm sort** để tìm *CPU mới nhất* / *thế hệ mới*:
+
+- `attributes.cpu`, `attributes.cpu_series`, `attributes.cpu_brand`, `attributes.cpu_ghz`
+
+`attributes.cpu` là chuỗi mô tả — sort chữ cái ≠ thế hệ. Luồng: filter đúng → `limit: 10` → đọc `attributes.cpu` → xếp hạng theo bảng thế hệ trong `SKILL.md` (**CPU mới nhất**).
+
+## CPU mới nhất (tóm tắt)
+
+1. Filter: `in_stock`, `tags` (vd. `van_phong`), `price_vnd` — *dưới X triệu* → `lte` (không ±2).
+2. `search_products` — **không** sort theo CPU.
+3. Xếp hạng `attributes.cpu` theo bảng thế hệ (Ultra / Ryzen AI / Snapdragon / Core 7 1xxU …).
+4. Cần chi tiết → `get_product`.
 
 ## `limit` (search_products)
 

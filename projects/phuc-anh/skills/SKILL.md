@@ -165,7 +165,8 @@ Giá: 18.990.000 ₫
 | Intel Iris Xe       | attributes.gpu_model contains Iris Xe |
 | Windows 11          | attributes.os contains Windows 11     |
 | Chơi game           | attributes.gpu_type ne onboard        |
-| Văn phòng / học tập | ưu tiên gpu_type = onboard            |
+| Văn phòng / học tập | ưu tiên gpu_type = onboard; tag `van_phong` / `hoc_tap` |
+| CPU mới nhất trong nhóm | filter tag + giá → **cấm** sort `attributes.cpu`; xếp hạng thế hệ — xem **CPU mới nhất** |
 | Từ khóa tự do       | root `query` (SP Windows/Dell/Asus…) — **Mac** xem **Map Mac** |
 
 ### Ngân sách ±2 triệu (`PRICE_TOLERANCE`)
@@ -522,6 +523,67 @@ Ví dụ:
 
 ---
 
+### CPU mới nhất / thế hệ CPU — **cấm sort `attributes.cpu`**
+
+Catalog **không có** field thế hệ / ngày ra mắt CPU. `attributes.cpu` là **chuỗi mô tả** (vd. `"Core 5 120U"`, `"Ultra 5 225H"`) — sort `attributes.cpu` / `cpu_series` / `cpu_brand` / `cpu_ghz` **không** cho biết CPU mới hay cũ (sort chữ cái ≠ thế hệ).
+
+**Cấm** khi khách hỏi *CPU mới nhất*, *thế hệ CPU mới*, *chip mới*:
+
+```json
+{ "sort": { "field": "attributes.cpu", "order": "desc" } }
+```
+
+**Luồng đúng:**
+
+```text
+1. Filter nhu cầu + giá + in_stock (vd. tags van_phong, price_vnd lte)
+2. search_products — sort price_vnd asc hoặc bỏ sort; limit 10
+3. Đọc attributes.cpu từng SP trong results
+4. Xếp hạng thủ công theo bảng thế hệ (mới → cũ) bên dưới
+5. Trả lời SP có CPU đứng cao nhất; cần chi tiết → get_product
+```
+
+Nếu 10 SP đầu **không** có dòng CPU thế hệ cao → search thêm (cùng filter giá/tag) với `attributes.cpu contains` lần lượt: `"Ultra"`, `"Ryzen AI"`, `"Snapdragon"`, `"Core 7"` — rồi gộp kết quả và xếp hạng.
+
+#### Bảng thế hệ CPU (mới → cũ) — so khớp `attributes.cpu`
+
+| Ưu tiên | Nhận diện (contains / pattern) | Ví dụ |
+|--------|----------------------------------|-------|
+| 1 | Snapdragon X Elite, X2 | X Elite, X2 Elite |
+| 2 | Snapdragon X1E, X Plus, X1 | X1E-84-100, Snapdragon X |
+| 3 | Core Ultra 9, Ultra 7 | Ultra 7 265H |
+| 4 | Core Ultra 5, Ultra 3 | Ultra 5 225H |
+| 5 | Ryzen AI 9, Ryzen AI 7 | Ryzen AI 7 445, AI 9 |
+| 6 | Ryzen AI 5 | Ryzen AI 5 340 |
+| 7 | Core 7 + mã 1xxU | Core 7 150U, 160U |
+| 8 | Core 5 + mã 1xxU | Core 5 120U, 210U |
+| 9 | Ryzen 7 8, Ryzen 5 8 | 8845HS, 8640U |
+| 10 | Core i7 thế hệ 12–14 | i7-1355U, i7-1360P |
+| 11 | Ryzen 7 7, Ryzen 5 7 | 7735U, 7530U |
+| 12 | Core i5 thế hệ 12–14 | i5-1335U, i5-1240P |
+| 13 | Còn lại / Celeron / N-series | N100, N200 |
+
+Cùng một bậc → liệt kê các máy, nêu rõ cùng thế hệ. **Mạnh nhất** ≠ **mới nhất** — so sánh hiệu năng xem luồng **So sánh 2 máy**.
+
+**Ví dụ** — *Trong laptop văn phòng dưới 23 triệu, máy nào có CPU mới nhất?*
+
+```json
+{
+  "category": "laptop",
+  "filters": [
+    { "field": "in_stock", "op": "eq", "value": true },
+    { "field": "tags", "op": "contains", "value": "van_phong" },
+    { "field": "price_vnd", "op": "lte", "value": 23000000 }
+  ],
+  "sort": { "field": "price_vnd", "order": "asc" },
+  "limit": 10
+}
+```
+
+→ Xếp hạng `attributes.cpu` theo bảng → gợi ý máy đứng đầu + `get_product` nếu cần.
+
+---
+
 ### Không có kết quả
 
 Nới điều kiện theo thứ tự:
@@ -801,6 +863,7 @@ Anh/chị muốn lọc thêm hãng, màn hình hay tăng/giảm ngân sách khô
 | Tên máy + spec        | Detect spec trước → `query` ngắn + filters; **cấm** spec trong `query` |
 | total = 0             | Fallback: bỏ filter dần / rút query — **cấm** trả lời ngay |
 | >10 kết quả           | Sort theo giá và chỉ gợi ý top 3                       |
+| CPU mới nhất / thế hệ | Filter tag/giá → **cấm** sort `attributes.cpu`; xếp hạng thủ công theo bảng thế hệ |
 | So sánh 2 máy         | get_product cả hai rồi tạo bảng                        |
 | Khách hỏi "laptop rẻ" | Hỏi nhu cầu + ngân sách                                |
 | MCP lỗi               | Báo không thể tra cứu catalog, không tư vấn từ trí nhớ |
