@@ -17,6 +17,8 @@ Trước khi đánh dấu pass, xác nhận Agent:
 - [ ] Giá format VND + có ngày cập nhật giá
 - [ ] Có link url từng máy
 - [ ] Có kết luận nên chọn máy nào
+- [ ] Hỏi ưu đãi/KM: liệt kê hết `promotions` — không tóm tắt
+- [ ] Giọng tư vấn viên — không catalog/bot (xem SKILL **Giọng tư vấn viên**)
 
 ---
 
@@ -62,6 +64,7 @@ Trước khi đánh dấu pass, xác nhận Agent:
 21. Dell Pro 14 Essential PV14250 Core 5 120U còn hàng không? *(detect trước: query `Dell Pro 14 Essential` + filter core_5/120U — cấm query dài lần 1)*
 22. HP 240 G9 C40LFAT RAM bao nhiêu GB, màn hình mấy inch?
 23. Lenovo ThinkPad T14S GEN 6 (Snapdragon X1E/ 32GB/ 1TB/ Win 11 Pro) dùng hệ điều hành gì? *(query: `ThinkPad T14S GEN 6` + brand Lenovo + filter RAM/SSD — không paste cả tiêu đề)*
+24. Tôi là sinh viên, Laptop Lenovo IdeaPad Slim 5 14AGP11 83S1003GVN OLED có ưu đãi gì? *(get_product → liệt kê **hết** `promotions`: giảm giá SV, tặng màn/chuột/balo, bảo trì… — cấm tóm "còn KM khác")*
 
 ---
 

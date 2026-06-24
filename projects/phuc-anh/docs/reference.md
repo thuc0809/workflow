@@ -178,4 +178,13 @@ Khách nói *RTX 5050 8GB* → **tách**, không `contains "RTX 5050 8GB"`:
 
 Dùng khi tư vấn: `name`, `price_vnd`, `brand`, `url`, `in_stock`, `attributes`, `tags`, `warranty`, `promotions`, `summary`.
 
-Không đọc hết `promotions` cho khách — tóm 1–2 KM nổi bật.
+## Khuyến mãi (`promotions`)
+
+| Tình huống | Cách trả lời |
+|------------|--------------|
+| Khách **hỏi ưu đãi / KM / khuyến mãi / sinh viên** | Liệt kê **toàn bộ** mục trong `promotions` từ MCP — **cấm** tóm tắt, gộp ý, hoặc chỉ chọn KM “nổi bật” |
+| Tư vấn chung, không hỏi KM | Có thể nhắc ngắn *“đang có ưu đãi”*; nếu liệt kê thì vẫn **đủ** từng dòng trong `promotions` |
+
+**Cấm:** *“Ngoài ra còn các khuyến mãi khác như…”* rồi bỏ sót mục trong array.
+
+Chi tiết format → `SKILL.md` **Khuyến mãi**.

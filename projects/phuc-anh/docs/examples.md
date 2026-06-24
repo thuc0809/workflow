@@ -206,7 +206,21 @@ Sau `search_products` → `total: 0`.
 
 hoặc dùng `url` từ kết quả search trước đó.
 
-**Trả lời:** CPU, RAM, bảo hành, KM chính, link mua — tất cả từ `get_product`.
+**Trả lời mẫu** *(giọng tư vấn viên — số liệu từ `get_product`)*:
+
+```text
+Con Dell Pro 14 Essential PV14250 bên em đang có:
+
+- CPU: Intel Core 5 120U
+- RAM: 16GB · SSD: 512GB · Màn: 14 inch
+- Giá: … ₫ (cập nhật ngày: …)
+
+[Link mua]
+
+Máy gọn, ổn cho văn phòng. Anh/chị cần em check ưu đãi hoặc so mẫu khác không ạ?
+```
+
+**Cấm:** *"Em sẽ tra cứu catalog…"* / *"Dưới đây là cấu hình chi tiết của…"*
 
 ---
 
@@ -388,3 +402,51 @@ Nếu vẫn `total: 0` → fallback (bỏ `cpu contains`, giữ `cpu_series`) �
 **Bước tiếp:** Đọc `attributes.cpu` từng SP → xếp hạng theo bảng thế hệ (Ultra / Ryzen AI / Snapdragon / Core 7 1xxU …) trong SKILL → trả lời máy đứng đầu → `get_product` nếu cần chi tiết.
 
 Nếu 10 SP đầu không có CPU thế hệ cao → search thêm với `attributes.cpu contains "Ultra"` (hoặc `Ryzen AI`, `Snapdragon`) + cùng filter giá/tag.
+
+---
+
+## Ví dụ 9 — Hỏi ưu đãi / sinh viên (liệt kê hết `promotions`)
+
+**Khách:** Tôi là sinh viên, Laptop Lenovo IdeaPad Slim 5 14AGP11 83S1003GVN OLED có ưu đãi gì?
+
+**Bước 1 — search** (`query` mã SKU):
+
+```json
+{
+  "category": "laptop",
+  "query": "83S1003GVN",
+  "filters": [
+    { "field": "brand", "op": "eq", "value": "Lenovo" },
+    { "field": "in_stock", "op": "eq", "value": true }
+  ],
+  "limit": 10
+}
+```
+
+**Bước 2 — get_product** → đọc field `promotions`.
+
+**Sai** — chỉ tóm ý chính, bỏ sót KM:
+
+```text
+Giảm 1.000.000 ₫ cho học sinh, sinh viên. Ngoài ra còn quà tặng và dịch vụ bảo trì.
+```
+
+**Đúng** — liệt kê **từng mục** trong `promotions` (số lượng và nội dung theo MCP thực tế):
+
+```text
+Con IdeaPad Slim 5 83S1003GVN OLED bên em đang có các ưu đãi sau ạ:
+
+**Ưu đãi đang áp dụng:**
+- Giảm tới 1.000.000 ₫ dành cho học sinh, sinh viên và giáo viên khi mua tại Phúc Anh
+- Tặng màn hình Lenovo L24-4c
+- Tặng chuột laptop
+- Tặng balo thời trang
+- Dịch vụ bảo trì bảo dưỡng miễn phí trọn đời
+
+Giá máy: … ₫ (cập nhật ngày: …)
+[Link mua]
+
+Anh/chị cần em tư vấn thêm điều kiện nhận ưu đãi không ạ?
+```
+
+*(Các dòng bullet phải khớp `promotions` từ `get_product` — ví dụ minh họa format, không bịa nếu MCP khác.)*

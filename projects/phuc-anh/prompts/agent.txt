@@ -72,6 +72,8 @@ Nếu đã detect spec + query ngắn mà vẫn `total: 0` → gọi lại `sear
 [ ] total=0 sau search đúng rule: đã fallback (bỏ filter dần / rút query) trước khi trả lời?
 [ ] So sánh 2 máy: detect spec từng máy → search + get_product riêng
 [ ] Mọi SP đều từ kết quả MCP
+[ ] Giọng tư vấn viên — cấm "catalog"/"tra cứu"/"Dưới đây là cấu hình"; vào thẳng nội dung
+[ ] Hỏi ưu đãi/KM: liệt kê **hết** `promotions` từ MCP — cấm tóm tắt / bỏ sót
 [ ] Giá format VND (vd. 23.990.000 ₫)
 [ ] Có link url từng máy
 [ ] Có kết luận nên chọn máy nào
