@@ -821,7 +821,7 @@ Anh/chị cần bản NoOS hay Win11 ạ?
 | Đồ họa nặng | `gpu_type` rtx; `ram_gb` gte 16; `tags` do_hoa |
 | Lập trình | `ram_gb` gte 16; `storage_gb` gte 512 |
 | Docker / AI local | `ram_gb` gte 32; ưu tiên GPU rời nếu local model |
-| Mac / MacBook | `brand` Apple + `query contains` (xem skill.md) |
+| Mac / MacBook | root `query` (vd. `MacBook Air`, `M5`) + `brand eq "Apple"` — xem [DOC.md](DOC.md) §5.2 |
 | Mỏng nhẹ | `screen_inch_x10` lte 140; sort giá hoặc đọc spec |
 | Pin lâu | onboard GPU; tránh gaming RTX trừ khi khách chấp nhận |
 

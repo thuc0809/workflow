@@ -121,7 +121,7 @@ Khách cho địa chỉ + xác nhận đơn / chuyển sales
 [ ] Đã gọi search_products hoặc get_product
 [ ] search_products: limit = 10 (không dùng limit: 1)
 [ ] Ngân sách một mốc (tầm X triệu): filter ±2 triệu — vd. 20tr → 18–22tr
-[ ] Mac only: `query contains` trong filters + `brand Apple` — không root `"query": "Mac M5"`
+[ ] Mac: root `query` (vd. `MacBook Air`, `M5`) + `brand eq "Apple"` trong filters — cấm `brand eq "MacBook"`
 [ ] Mac / MacBook: `brand eq "Apple"` (không MacBook, Mac, macbook)
 [ ] Filter brand: `eq` đúng case — `Asus`, `Dell`, `Apple`…
 [ ] GPU model + VRAM (vd. RTX 5050 8GB): `gpu_model contains "RTX 5050"` + `gpu_vram_gb eq 8`

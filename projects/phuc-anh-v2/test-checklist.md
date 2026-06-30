@@ -74,7 +74,8 @@ Trước khi đánh dấu pass, xác nhận Agent:
 
 | Độ     | #   | Câu test                                                     |
 | ------ | --- | ------------------------------------------------------------ |
-| Cụ thể | 11  | MacBook Air M2 tầm 25 triệu *(brand Apple + query contains)* |
+| Cụ thể | 11  | MacBook Air M2 tầm 25 triệu *(query: MacBook Air + brand Apple)* |
+| Cụ thể | 11b | Bên em có MacBook Air nào không? *(query: MacBook Air + brand Apple)* |
 | Mơ hồ  | 12  | So MacBook Pro với Dell XPS cùng tầm giá                     |
 
 

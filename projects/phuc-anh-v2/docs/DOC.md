@@ -157,7 +157,7 @@ DOC → detect spec → query + filters → search_products → [get_product]
 |---------|----------|--------|
 | `category` | Có | Luôn `"laptop"` |
 | `filters` | Khuyến nghị | Mảng filter — luôn kèm `in_stock eq true` khi tư vấn mua |
-| `query` | Tùy | Root `query` — tên dòng / mã SKU (Windows/Dell/Asus…). **Mac:** xem mục 5.2 |
+| `query` | Tùy | Root `query` — tên dòng / mã SKU. **Mac:** root `query` + `brand eq "Apple"` — xem mục 5.2 |
 | `sort` | Tùy | `{ "field": "...", "order": "asc" \| "desc" }` |
 | `limit` | Có | **Luôn 10** — cấm `limit: 1` |
 
@@ -192,8 +192,8 @@ DOC → detect spec → query + filters → search_products → [get_product]
 |--------------------------|---------------------|-----------------------------|
 | Dòng máy, model, mã SKU | `brand eq` | RAM (`32GB`) |
 | Vd. `ThinkPad T14S GEN 6`, `PV14250` | `attributes.ram_gb eq` | SSD (`1TB`) |
-| | `attributes.storage_gb gte` | CPU chi tiết (`Core 5 120U`, `Ultra 5 225H`) |
-| | | Màn hình (`14 inch WUXGA`) |
+| Mac: `MacBook Air`, `MacBook Pro`, `M5`, `M2`… | `brand eq "Apple"` (Mac) | CPU chi tiết Intel/AMD (`Core 5 120U`) |
+| | `attributes.storage_gb gte` | Màn hình (`14 inch WUXGA`) |
 | | | OS (`Win 11 Pro`) |
 | | | Màu, Carbon, bảo hành (`3Y`) |
 
@@ -205,7 +205,7 @@ DOC → detect spec → query + filters → search_products → [get_product]
 4. **Cấm** nhét CPU/RAM/SSD/OS/màn vào `query` — luôn đưa vào `attributes.*`.
 5. Spec có thể nằm trong ngoặc, sau tên máy, hoặc rải rác — **luôn map sang filter**.
 
-**Mac (ngoại lệ):** không dùng root `query` — dùng filter `{ field: "query", op: "contains", value: "..." }` trong `filters` + `brand eq "Apple"`. Xem mục 5.2.
+**Mac (Apple):** root `query` = tên dòng / chip Apple (vd. `MacBook Air`, `M5`) + **`brand eq "Apple"`** trong `filters` — xem **5.2**.
 
 ---
 
@@ -266,35 +266,52 @@ Nếu `total: 0` với `brand eq` sai case → gọi lại search với brand đ
 
 ### 5.2 Mac (Apple)
 
-Catalog lưu **`brand: "Apple"`** — **không** có `MacBook` / `Mac` / `macbook`.
+Catalog lưu **`brand: "Apple"`** — **không** có `MacBook` / `Mac` / `macbook` làm giá trị `brand`.
 
-**Chỉ riêng Mac:** dùng filter `query contains` trong `filters` (không root `"query"`).
+**Mac:** đưa tên dòng / chip vào **root `query`** (cùng cấp `filters`), kèm **`brand eq "Apple"`** trong `filters`.
 
-| Khách nói | `brand` | `query contains` |
-|-----------|---------|------------------|
-| MacBook, Mac, Apple | `Apple` | — hoặc `MacBook` |
-| Mac M5, MacBook M5 | `Apple` | `M5` |
-| Mac M1–M4 | `Apple` | `M1` … `M4` |
-| MacBook Air | `Apple` | `MacBook Air` |
-| MacBook Pro | `Apple` | `MacBook Pro` |
-| MacBook Neo / Mac Neo | `Apple` | `Mac Neo` / `Macbook Neo` |
-| iMac | `Apple` | `iMac` |
+| Khách nói | `query` (root) | `brand` (filter) |
+|-----------|----------------|------------------|
+| MacBook, Mac, Apple (chung) | `MacBook` hoặc bỏ `query` | `Apple` |
+| Mac M5, MacBook M5 | `M5` | `Apple` |
+| Mac M1–M4 | `M1` … `M4` | `Apple` |
+| MacBook Air | `MacBook Air` | `Apple` |
+| MacBook Air M2 | `MacBook Air M2` hoặc `MacBook Air` + filter chip nếu cần | `Apple` |
+| MacBook Pro | `MacBook Pro` | `Apple` |
+| MacBook Neo / Mac Neo | `Mac Neo` / `Macbook Neo` | `Apple` |
+| iMac | `iMac` | `Apple` |
 
 **Cấm:**
 
 - `brand eq "MacBook"` · `brand eq "Mac"` · `macbook`
-- Root `"query": "Mac M5"` không kèm `brand: Apple` trong `filters`
+- Root `query` Mac **không** kèm `brand eq "Apple"` trong `filters`
+- Nhét RAM/SSD/OS Windows-style vào `query` — map sang `attributes.*`
 
 **Ví dụ** — *"Cho tôi vài con Mac M5 để tham khảo"*:
 
 ```json
 {
   "category": "laptop",
+  "query": "M5",
   "filters": [
     { "field": "in_stock", "op": "eq", "value": true },
-    { "field": "brand", "op": "eq", "value": "Apple" },
-    { "field": "query", "op": "contains", "value": "M5" }
+    { "field": "brand", "op": "eq", "value": "Apple" }
   ],
+  "limit": 10
+}
+```
+
+**Ví dụ** — *"Bên em có MacBook Air nào không?"*:
+
+```json
+{
+  "category": "laptop",
+  "query": "MacBook Air",
+  "filters": [
+    { "field": "in_stock", "op": "eq", "value": true },
+    { "field": "brand", "op": "eq", "value": "Apple" }
+  ],
+  "sort": { "field": "price_vnd", "order": "asc" },
   "limit": 10
 }
 ```
@@ -304,10 +321,10 @@ Catalog lưu **`brand: "Apple"`** — **không** có `MacBook` / `Mac` / `macboo
 ```json
 {
   "category": "laptop",
+  "query": "MacBook Air",
   "filters": [
     { "field": "in_stock", "op": "eq", "value": true },
     { "field": "brand", "op": "eq", "value": "Apple" },
-    { "field": "query", "op": "contains", "value": "MacBook Air" },
     { "field": "price_vnd", "op": "gte", "value": 23000000 },
     { "field": "price_vnd", "op": "lte", "value": 27000000 }
   ],
@@ -745,7 +762,7 @@ Mỗi phần tử trong `results[]` là **1 SKU** — đọc riêng `product_id`
 
 ### So sánh 2 máy
 
-Mỗi máy: **detect spec trước** → `search_products` (`query` ngắn + filters; Mac: `query contains`) → `get_product` → bảng so sánh.
+Mỗi máy: **detect spec trước** → `search_products` (`query` ngắn + filters; Mac: root `query` + `brand Apple`) → `get_product` → bảng so sánh.
 
 `total: 0` → fallback (mục 8) trước khi báo không tìm thấy.
 
@@ -1039,8 +1056,8 @@ Trước khi gọi MCP catalog / trước khi trả lời khách:
 [ ] Đã gọi search_products hoặc get_product
 [ ] search_products: limit = 10 (không dùng limit: 1)
 [ ] Ngân sách một mốc (tầm X triệu): filter ±2 triệu — vd. 20tr → 18–22tr
-[ ] Mac only: query contains trong filters + brand Apple — không root "query": "Mac M5"
-[ ] Mac / MacBook: brand eq "Apple" (không MacBook, Mac, macbook)
+[ ] Mac: root `query` (vd. `MacBook Air`, `M5`) + `brand eq "Apple"` trong filters — cấm `brand eq "MacBook"`
+[ ] Mac / MacBook: `brand eq "Apple"` (không MacBook, Mac, macbook)
 [ ] Filter brand: eq đúng case — Asus, Dell, Apple…
 [ ] GPU model + VRAM (vd. RTX 5050 8GB): gpu_model contains "RTX 5050" + gpu_vram_gb eq 8
 [ ] Filter attributes: chỉ 17 field schema (ram_gb, cpu_series, …)
@@ -1102,7 +1119,7 @@ Trước khi gọi MCP catalog / trước khi trả lời khách:
 ┌─────────────────────────────────────────────────────────────────┐
 │  Detect spec từ câu hỏi                                         │
 │  • Tách query (tên dòng / SKU) vs filters (brand + attributes)  │
-│  • Mac → brand Apple + query contains trong filters             │
+│  • Mac → root query (MacBook Air / M5…) + brand Apple trong filters │
 │  • Ngân sách một mốc → ±2 triệu                               │
 └────────────────────────────┬────────────────────────────────────┘
                              ▼
