@@ -1,7 +1,7 @@
 # DOC — Search Rule MCP Product Catalog
 
 > Tài liệu kỹ thuật tra cứu laptop Phúc Anh qua MCP server **`product-catalog`**.  
-> Agent **bắt buộc** gọi `get_knowledge_file` → `sonnn/default/docs/DOC.md` **trước mỗi lần** filter / `search_products`.
+> Agent **bắt buộc** gọi `get_knowledge_file` → `sonnn/default/docs/DOC.md` **trước mỗi lần** gọi tool MCP catalog (`get_category_schema`, `list_categories`, `search_products`, `get_product`).
 
 ---
 
@@ -13,6 +13,17 @@
 | `get_category_schema` | `category: "laptop"` | Lấy schema field — gọi lần đầu session |
 | `search_products` | `category`, `filters`, `query`, `sort`, `limit` | Tìm laptop theo filter/query |
 | `get_product` | `id` hoặc `url` | Chi tiết 1 sản phẩm (cấu hình, giá, KM) |
+
+### Thứ tự bắt buộc (MCP RULE)
+
+```text
+get_knowledge_file → sonnn/default/docs/DOC.md
+    → rồi mới gọi bất kỳ tool MCP nào ở bảng trên
+```
+
+- **Mỗi lượt** cần tra catalog → load DOC **trước** lần gọi MCP đầu tiên trong lượt đó.
+- Có link Phúc Anh / URL memories → vẫn load DOC → `get_product { url }` (bỏ qua `search_products`, **không** bỏ qua DOC).
+- **Cấm** dùng tên marketing làm `id` — chỉ `url` hoặc `id` nội bộ từ MCP.
 
 ### Filter operators
 
@@ -38,7 +49,8 @@ Mỗi product trong catalog có cấu trúc sau. Dùng khi đọc kết quả `s
 | `price_vnd` | number | Giá VND nguyên (18tr → `18000000`) |
 | `brand` | string | `Asus`, `Dell`, `Acer`, `Lenovo`, `HP`, `MSI`, `Apple`, `Microsoft`, `Gigabyte` |
 | `in_stock` | boolean | `true` = còn hàng |
-| `tags` | array | `gaming`, `hoc_tap`, `van_phong`, `do_hoa` |
+| `addresses` | array | Showroom **còn hàng** của SP — mỗi phần tử: `address`, `gg_map_link` (Google Maps). **Chỉ** khi khách hỏi cửa hàng/showroom |
+| `tags` | array | `van_phong`, `gaming`, `do_hoa` — **cấm** `hoc_tap` (không có trong catalog); xem **5.4** |
 | `warranty` | string | Thông tin bảo hành |
 | `promotions` | array | Danh sách khuyến mãi — liệt kê **đủ** khi khách hỏi KM |
 | `summary` | string | Tóm tắt marketing (tham khảo) |
@@ -81,7 +93,13 @@ Mỗi product trong catalog có cấu trúc sau. Dùng khi đọc kết quả `s
 
 ---
 
-## 2. SEARCH RULE
+## 2. MCP RULE & SEARCH RULE
+
+### MCP RULE — load DOC trước mọi tool catalog
+
+Áp dụng cho: `get_category_schema`, `list_categories`, `search_products`, `get_product`.
+
+### SEARCH RULE — detect spec (khi `search_products`)
 
 **Thứ tự bắt buộc** mỗi lần search:
 
@@ -111,7 +129,8 @@ Mỗi product trong catalog có cấu trúc sau. Dùng khi đọc kết quả `s
 **Luồng tóm tắt:**
 
 ```text
-Câu hỏi → detect spec → tách query vs filters → search_products
+DOC → (có URL?) → get_product { url }
+DOC → detect spec → query + filters → search_products → [get_product]
 ```
 
 ---
@@ -205,6 +224,7 @@ Câu hỏi → detect spec → tách query vs filters → search_products
 | SSD NVMe | `attributes.storage_type eq ssd` |
 | CPU Intel | `attributes.cpu_brand eq intel` |
 | CPU AMD | `attributes.cpu_brand eq amd` |
+| Core 3 | `attributes.cpu contains Core 3` |
 | Core 5 | `attributes.cpu_series eq core_5` |
 | Core 7 | `attributes.cpu_series eq core_7` |
 | Ultra 5 / 225H | `attributes.cpu contains Ultra 5` hoặc `225H`; kèm `cpu_brand intel` |
@@ -218,7 +238,7 @@ Câu hỏi → detect spec → tách query vs filters → search_products
 | Intel Iris Xe | `attributes.gpu_model contains Iris Xe` |
 | Windows 11 | `attributes.os contains Windows 11` |
 | Chơi game | `attributes.gpu_type ne onboard` |
-| Văn phòng / học tập | ưu tiên `gpu_type eq onboard`; tag `van_phong` / `hoc_tap` — xem **5.4** |
+| Văn phòng / học tập / sinh viên (VP, kế toán, Word) | `tags` `van_phong` + `gpu_type eq onboard` — xem **5.4** |
 | CPU mới nhất trong nhóm | filter tag + giá → **cấm** sort `attributes.cpu`; xem mục **9** |
 | Từ khóa tự do | root `query` (SP Windows/Dell/Asus…) — **Mac** xem **5.2** |
 
@@ -321,16 +341,35 @@ price_max = (X + 2) × 1_000_000
 
 Nếu không tìm thấy kết quả sau fallback → nới rộng ngân sách lên **±5 triệu** hoặc +10–20%.
 
-### 5.4 Tags
+**Trả khách khi gap ngân sách:** so giá máy rẻ nhất (`sort price_vnd asc`) với NS khách — **gap lớn** (chênh > 5 triệu hoặc máy rẻ nhất > ~150% NS, vd. khách 5tr / máy ~14tr) → **lượt 1 cấm list máy**, hỏi NS cứng/linh hoạt trước ([SKILL.md](SKILL.md) § *Gap nhỏ vs gap lớn*, UC 2.1).
 
-| Tag | Khi nào dùng |
-|-----|----------------|
-| `hoc_tap` | Sinh viên, học online, budget thấp–trung |
-| `van_phong` | Làm văn phòng, doanh nghiệp |
-| `gaming` | Chơi game, LOQ/Nitro/ROG, RTX/GTX |
-| `do_hoa` | Render, edit video nhẹ, RAM cao |
+### 5.4 Tags — catalog thực tế
 
-Filter: `{ "field": "tags", "op": "contains", "value": "hoc_tap" }`
+**Chỉ filter các tag sau** (đồng bộ MCP). **Cấm** `hoc_tap` — **không tồn tại** trong catalog.
+
+| Tag | Count (tham khảo) | Khi nào dùng |
+|-----|-------------------|--------------|
+| `van_phong` | ~247 | Văn phòng, Word/Excel, **sinh viên ngành VP/kế toán/marketing**, học online nhẹ |
+| `gaming` | ~187 | Chơi game, LOQ/Nitro/Victus, RTX/GTX |
+| `do_hoa` | ~653 | Thiết kế, edit video/ảnh, render nhẹ, RAM/GPU cao |
+| `may-tinh-xach-tay-laptop` | ~726 | Gắn rộng — **không** dùng làm filter tư vấn |
+| `pc-theo-cau-hinh` | — | PC lắp ráp — **không** dùng cho workflow laptop |
+
+Filter mẫu: `{ "field": "tags", "op": "contains", "value": "van_phong" }`
+
+#### Sinh viên — không có tag riêng
+
+Catalog **không** có `hoc_tap`. *"Sinh viên"* / *"học tập"* → **tư vấn sâu** rồi mới chọn tag:
+
+| Khách nói | Hỏi thêm (nếu chưa rõ) | Tag + filter gợi ý |
+|-----------|-------------------------|---------------------|
+| Chỉ *"sinh viên"* / *"học tập"* — chưa ngành, chưa PM | **1 câu:** ngành học / phần mềm chính (Word, Excel, code, Photoshop, game…) | Chưa search — hoặc tạm `van_phong` + `onboard` + hỏi thu hẹp ở câu cuối |
+| Kế toán, marketing, Word/PPT, Excel | *(đủ rõ)* | `van_phong` + `gpu_type onboard`; RAM 8–16GB |
+| Thiết kế, media, edit ảnh/video | PM cụ thể nếu nặng | `do_hoa`; RAM ≥16GB |
+| Chơi game (kể cả sinh viên) | Game / budget | `gaming` |
+| Lập trình, Docker, Android Studio | Stack nếu cần | `van_phong` hoặc **bỏ tag** + `ram_gb gte 16` |
+
+**`total: 0` với tag** → fallback bỏ `tags`, giữ giá + `gpu_type` / `ram_gb` ([mục 8](#8-fallback-khi-total-0)).
 
 ---
 
@@ -423,6 +462,7 @@ Spec **không bắt buộc nằm trong `(…)`**. Cần **đọc và trích** t�
 | Text detect từ câu hỏi | Field filter | Op | Value ví dụ |
 |----------------------|--------------|-----|-------------|
 | **CPU** | | | |
+| Core 3 100U | `cpu` | `contains` | `"Core 3"` hoặc `"100U"` |
 | Core 5 120U | `cpu_series` + `cpu` | `eq` + `contains` | `core_5`, `"120U"` |
 | Core 7 … | `cpu_series` + `cpu` | `eq` + `contains` | `core_7`, mã model |
 | Ultra 5 225H | `cpu` + `cpu_brand` | `contains` + `eq` | `"Ultra 5"` hoặc `"225H"`, `intel` |
@@ -556,6 +596,7 @@ Nếu 10 SP đầu **không** có dòng CPU thế hệ cao → search thêm (cù
 | 6 | Ryzen AI 5 | Ryzen AI 5 340 |
 | 7 | Core 7 + mã 1xxU | Core 7 150U, 160U |
 | 8 | Core 5 + mã 1xxU | Core 5 120U, 210U |
+| 8b | Core 3 + mã 1xxU | Core 3 100U |
 | 9 | Ryzen 7 8, Ryzen 5 8 | 8845HS, 8640U |
 | 10 | Core i7 thế hệ 12–14 | i7-1355U, i7-1360P |
 | 11 | Ryzen 7 7, Ryzen 5 7 | 7735U, 7530U |
@@ -585,12 +626,31 @@ Cùng một bậc → liệt kê các máy, nêu rõ cùng thế hệ. **Mạnh 
 
 ## 10. get_product
 
-Khi khách hỏi **cấu hình / giá / CPU / RAM / hệ điều hành / ưu đãi** một máy đã nêu tên:
+**Luôn load DOC trước** (MCP RULE §1), rồi chọn nhánh:
+
+### Có URL — shortcut (bỏ qua search)
+
+Khách paste link Phúc Anh hoặc URL từ memories:
+
+```json
+{ "url": "https://www.phucanh.vn/laptop-asus-vivobook-x1404va-eb509w.html" }
+```
+
+### Chỉ tên/mã — qua search
+
+Khi khách hỏi **cấu hình / giá / CPU / RAM…** theo **tên hoặc mã SKU** (không có link):
 
 1. **Detect spec** từ câu hỏi → map sang `filters` (mục 7)
 2. `search_products` — `query` ngắn + filters — **`limit: 10`**
 3. `total: 0` → fallback (mục 8)
-4. Chọn đúng SKU từ kết quả → `get_product`
+4. **`get_product { id }`** — khi cần (xem bảng dưới)
+
+| Cần `get_product` | Có thể trả từ `search_products` |
+|-------------------|----------------------------------|
+| `total > 1` — chọn đúng SKU | `total: 1` và `attributes` đủ field khách hỏi |
+| Thiếu field (kg, pin, GPU chi tiết…) | Chỉ hỏi RAM/SSD/CPU/màn có trong kết quả search |
+| Hỏi KM / bảo hành | — |
+| Khách paste link Phúc Anh | — |
 
 ```json
 { "id": "61758" }
@@ -602,7 +662,77 @@ hoặc:
 { "url": "https://www.phucanh.vn/..." }
 ```
 
-**Trường dùng khi tư vấn:** `name`, `price_vnd`, `brand`, `url`, `in_stock`, `attributes`, `tags`, `warranty`, `promotions`, `summary`.
+**Trường dùng khi tư vấn:** `name`, `price_vnd`, `brand`, `url`, `in_stock`, **`updated_at`**, `attributes`, `tags`, `warranty`, `promotions`, `summary`.
+
+### Giá & ngày cập nhật (`updated_at`)
+
+| Tình huống | Cách xử lý |
+|------------|------------|
+| Khách hỏi giá / UC 1.2 / gợi ý có giá | Mỗi SP: `price_vnd` + `updated_at` — format `*(cập nhật: DD/MM/YYYY)*` |
+| UC 1.1 chỉ hỏi cấu hình | **Cấm** giá và ngày cập nhật nếu khách chưa hỏi giá |
+| Nhiều SKU (`total > 1`) | Mỗi SKU có `updated_at` riêng — không dùng chung 1 ngày |
+| `total > 3` | Liệt kê tối đa 3 bản tiêu biểu — **nhắc** còn thêm phiên bản + hỏi liệt kê thêm (SKILL § UC 1.2) |
+| `total` 2–3 | Liệt kê hết — không cần nhắc *"còn thêm"* |
+
+**Format:** `updated_at` ISO (vd. `2026-06-29T07:00:08.657Z`) → `29/06/2026`. **Cấm** bịa ngày; thiếu field → bỏ dòng cập nhật, không đoán.
+
+**Ví dụ reply:** `**Giá:** 16.990.000 ₫ *(cập nhật: 29/06/2026)*`
+
+**CPU khi trả lời** — đổi Intel Core mới sang i-series (filter/search vẫn dùng MCP gốc):
+
+| MCP | Trả lời khách |
+|-----|---------------|
+| `Core 3 …` | **Core i3 …** |
+| `Core 5 …` | **Core i5 …** |
+| `Core 7 …` | **Core i7 …** |
+| Ultra, i-series, Ryzen, Snapdragon… | Giữ theo MCP |
+
+**UC 1.1:** trả **1 máy** · ưu tiên field khách hỏi · **cấm** giá/KM nếu khách chưa hỏi · **cấm** gợi ý máy khác · kg/pin/khe RAM chỉ khi có trong `attributes` — format: SKILL § UC 1.1.
+
+### UC 1.2 — Giá & tồn kho
+
+**Kích hoạt:** *"giá bao nhiêu"*, *"còn hàng không"*. Chi tiết luồng: SKILL § UC 1.2.
+
+| Quy tắc | Chi tiết |
+|---------|----------|
+| Trường MCP | `price_vnd`, `in_stock`, `url`, `updated_at` — có thể từ `search_products` hoặc `get_product` |
+| Giá | `price_vnd` + `updated_at` → `*(cập nhật: DD/MM/YYYY)*` |
+| Tồn | *"bên em đang còn hàng"* / *"tạm hết"* — **cấm** *in-stock* |
+| `total` 2–3 | Liệt kê **hết** từng SKU |
+| `total > 3` | Tối đa **3** bản tiêu biểu (rẻ nhất / phổ biến / cấu hình cao hơn) + **nhắc** còn thêm phiên bản + hỏi liệt kê thêm |
+| Format reply | Mã SKU gọn · spec **1 dòng** (`CPU · RAM · SSD · màn · OS`) · giá + ngày · link |
+| KM / bảo hành | **Cấm** paste khi khách chỉ hỏi giá/tồn |
+
+### Spec theo `product_id` (nhiều SKU)
+
+Mỗi phần tử trong `results[]` là **1 SKU** — đọc riêng `product_id`, `attributes`, `price_vnd`, `updated_at`.
+
+| Cấm | Ví dụ sai |
+|-----|-----------|
+| Suy CPU từ tên/đuôi SKU | `120U 08512U` có `120U` trong tên nhưng CPU/OS lấy từ `attributes` |
+| Gán Win11 vì giá cao hơn | `08512U` = NoOS · `08512W` = Win11 — khác `product_id` |
+| Copy full `name` web làm spec | Chỉ dùng `attributes` gộp 1 dòng |
+
+| Field | Cách đọc khi trả khách |
+|-------|------------------------|
+| `attributes.cpu` | Core 3/5/7 → Core i3/i5/i7 (xem bảng CPU trên) |
+| `attributes.os` | `NoOS` → NoOS · `Windows 11 Home` → Win11 |
+| `attributes.ram_gb` + `storage` | 8GB · 512GB SSD |
+| `attributes.screen` | Rút gọn 14" FHD+ |
+
+**Ví dụ đúng — Dell PV14250, `total: 10`:** xem **§11.10**.
+
+### Áp dụng quy tắc MCP theo UC
+
+| Quy tắc | UC áp dụng | Ghi chú |
+|---------|------------|---------|
+| `updated_at` khi có giá | **1.2**, **2.x**, **3.1**, **3.2**, **3.5**, **4.2**, **4.5** | **Cấm** ở **1.1** nếu khách chưa hỏi giá |
+| Spec theo `product_id` | **1.1** (`total > 1`), **1.2**, **1.3**, **3.1**, **3.5** | Mỗi máy/SKU đọc `attributes` riêng — § Spec theo `product_id` |
+| `total > 3` cùng dòng | **1.2**, **4.2** (hỏi tồn/giá cả dòng) | 3 bản tiêu biểu + nhắc còn thêm — §11.10 |
+| `total > 1` cùng dòng, UC **1.1** | Chỉ **1 máy** trong reply | Chọn SKU khớp spec hoặc hỏi khách — **cấm** liệt kê như 1.2 |
+| Core 3/5/7 → i3/i5/i7 | Mọi UC có spec CPU | Bảng CPU trên |
+| `get_product` đúng SKU | **1.3**, **3.1**, **4.2**, **4.5** | KM/bảo hành/so sánh/tồn phải đúng `product_id` |
+| Gợi ý **1–3 máy khác model** | **2.x**, **3.2** | Khác SKU cùng dòng — chọn top 3 từ search, giá + `updated_at` |
 
 ### Khuyến mãi (`promotions`)
 
@@ -623,7 +753,7 @@ Mỗi máy: **detect spec trước** → `search_products` (`query` ngắn + fil
 
 ## 11. Ví dụ theo tình huống
 
-### 11.1 Ngân sách + học tập (khoảng rõ)
+### 11.1 Ngân sách + học online / con học lớp (khoảng rõ)
 
 **Khách:** Laptop cho con lớp 10, khoảng 15–18 triệu, học online.
 
@@ -634,11 +764,57 @@ Mỗi máy: **detect spec trước** → `search_products` (`query` ngắn + fil
     { "field": "in_stock", "op": "eq", "value": true },
     { "field": "price_vnd", "op": "gte", "value": 15000000 },
     { "field": "price_vnd", "op": "lte", "value": 18000000 },
-    { "field": "tags", "op": "contains", "value": "hoc_tap" }
+    { "field": "tags", "op": "contains", "value": "van_phong" },
+    { "field": "gpu_type", "op": "eq", "value": "onboard" }
   ],
   "sort": { "field": "price_vnd", "order": "asc" },
   "limit": 10
 }
+```
+
+### 11.1b Sinh viên kế toán — ngành rõ (UC 2.2)
+
+**Khách:** Sinh viên kế toán cần laptop tầm 18 triệu.
+
+→ Ngành + PM đã rõ → **không** dùng `hoc_tap`; filter `van_phong` + onboard.
+
+```json
+{
+  "category": "laptop",
+  "filters": [
+    { "field": "in_stock", "op": "eq", "value": true },
+    { "field": "price_vnd", "op": "gte", "value": 16000000 },
+    { "field": "price_vnd", "op": "lte", "value": 20000000 },
+    { "field": "tags", "op": "contains", "value": "van_phong" },
+    { "field": "gpu_type", "op": "eq", "value": "onboard" }
+  ],
+  "sort": { "field": "price_vnd", "order": "asc" },
+  "limit": 10
+}
+```
+
+→ Reply: ưu tiên màn 15.6" / bàn phím số nếu có trong kết quả — **không** filter được thì nêu trong nhận xét.
+
+### 11.1c Showroom còn hàng (UC 1.2)
+
+**Khách:** Laptop HP 240 G9 C40M2AT còn hàng ở cửa hàng nào?
+
+```json
+{ "url": "https://www.phucanh.vn/laptop-hp-240-g9-c40m2at.html" }
+```
+
+→ `get_product` → `in_stock` + liệt kê **`addresses`** (nguyên văn `address` + `gg_map_link`). Ví dụ showroom HN từ MCP: Xã Đàn, Thái Hà, Trần Duy Hưng, Phạm Văn Đồng, Lê Duẩn — **chỉ** liệt kê địa chỉ có trong response, không copy cứng từ ví dụ.
+
+**Reply mẫu:**
+
+```markdown
+HP 240 G9 C40M2AT bên em đang còn hàng ạ. Anh/chị có thể qua các showroom sau:
+
+- Số 15 Xã Đàn, phường Kim Liên, HN — [dẫn đường](gg_map_link)
+- Số 134 Thái Hà, phường Đống Đa, HN — [dẫn đường](gg_map_link)
+… *(liệt kê hết từ MCP)*
+
+Anh/chị muốn em giữ máy hoặc check ưu đãi không ạ?
 ```
 
 ### 11.2 Một mốc ngân sách ±2 triệu
@@ -732,7 +908,9 @@ Nếu `total: 0` → bỏ `gpu_vram_gb`, giữ `gpu_model contains "RTX 5050"`.
 }
 ```
 
-**Bước 2 — get_product:** `{ "id": "61758" }` (chọn đúng SKU từ kết quả).
+**Bước 2 — `get_product` (nếu cần):** khi `total > 1`, thiếu field, hoặc hỏi KM — `{ "id": "61758" }` từ SKU đã chọn. Nếu `total: 1` và `attributes` đủ → trả luôn, không bắt buộc `get_product`.
+
+**Reply:** trả đúng field khách hỏi (vd. CPU) + spec 1 dòng + link — **cấm giá** nếu khách chưa hỏi · không gợi ý máy khác · không paste KM.
 
 ### 11.7 Tên máy dài — detect spec
 
@@ -801,15 +979,63 @@ Nếu `total: 0` → bỏ `gpu_vram_gb`, giữ `gpu_model contains "RTX 5050"`.
 
 → Filter tag + giá (mục 9) → xếp hạng `attributes.cpu` theo bảng thế hệ → gợi ý máy đứng đầu.
 
+### 11.10 Hỏi giá & tồn — nhiều SKU (UC 1.2)
+
+**Khách:** Dell Pro 14 Essential PV14250 giá bao nhiêu, còn hàng không?
+
+**Bước 1 — search** (giống §11.6):
+
+```json
+{
+  "category": "laptop",
+  "query": "Dell Pro 14 Essential PV14250",
+  "filters": [
+    { "field": "in_stock", "op": "eq", "value": true }
+  ],
+  "limit": 10
+}
+```
+
+→ `total: 10` — **không** liệt kê hết; chọn 3 bản tiêu biểu + nhắc còn thêm.
+
+**Bước 2 — đọc từng SKU** (không `get_product` nếu search đủ `price_vnd`, `updated_at`, `attributes`):
+
+| `product_id` / mã | `attributes.cpu` → trả khách | `attributes.os` | `price_vnd` |
+|-------------------|------------------------------|-----------------|-------------|
+| `71092351` | Core i3 100U | NoOS | 16.990.000 ₫ |
+| `71092661` | Core i3 100U | Win11 | 17.990.000 ₫ |
+| `120u-08512u` | Core i5 120U | **NoOS** | 19.590.000 ₫ |
+| `120u-08512w` | Core i5 120U | **Win11** | 19.990.000 ₫ |
+
+**Cấm:** gán Win11 cho `08512U` — chỉ `08512W` có `Windows 11 Home` trong MCP.
+
+**Reply mẫu:**
+
+```markdown
+Dell Pro 14 Essential PV14250 bên em có 10 phiên bản còn hàng — em gợi ý 3 mức phổ biến:
+
+**71092351** — Core i3 100U · 8GB · 512GB SSD · 14" FHD+ · NoOS
+**Giá:** 16.990.000 ₫ *(cập nhật: 30/06/2026)* → [url]
+
+**71092661** — Core i3 100U · 8GB · 512GB SSD · 14" FHD+ · Win11
+**Giá:** 17.990.000 ₫ *(cập nhật: 30/06/2026)* → [url]
+
+**120U 08512U** — Core i5 120U · 8GB · 512GB SSD · 14" FHD+ · NoOS
+**Giá:** 19.590.000 ₫ *(cập nhật: 30/06/2026)* → [url]
+
+Dòng này bên em còn thêm bản 16GB / Core i7 nếu anh/chị cần — anh/chị muốn em liệt kê thêm không ạ?
+```
+
 ---
 
 ## 12. Checklist
 
-Trước mỗi lần `search_products` / trước khi trả lời khách:
+Trước khi gọi MCP catalog / trước khi trả lời khách:
 
 ```
-[ ] Đã gọi get_knowledge_file → sonnn/default/docs/DOC.md
-[ ] Đã detect spec từ câu hỏi và map sang filters (không nhét spec vào query)?
+[ ] Đã gọi get_knowledge_file → sonnn/default/docs/DOC.md trước mọi tool MCP (schema / search / get_product / list)
+[ ] get_product { url }: đã load DOC — shortcut chỉ bỏ search, không bỏ DOC
+[ ] Đã detect spec từ câu hỏi và map sang filters (không nhét spec vào query)? — khi search_products
 [ ] Đã gọi search_products hoặc get_product
 [ ] search_products: limit = 10 (không dùng limit: 1)
 [ ] Ngân sách một mốc (tầm X triệu): filter ±2 triệu — vd. 20tr → 18–22tr
@@ -820,10 +1046,17 @@ Trước mỗi lần `search_products` / trước khi trả lời khách:
 [ ] Filter attributes: chỉ 17 field schema (ram_gb, cpu_series, …)
 [ ] total=0 sau search đúng rule: đã fallback (bỏ filter dần / nới ngân sách / rút query)
 [ ] Tư vấn/gợi ý: đã có 1–3 SP từ MCP (tên + giá + link) — không để trống kết quả
+[ ] UC 1.1: 1 máy — trả field khách hỏi; **cấm** giá/KM nếu chưa hỏi
+[ ] UC 1.2: giá + `updated_at` + tồn; `total > 3` → 3 bản + nhắc còn thêm (§10, §11.10)
+[ ] UC 2.x / 3.1 / 3.5 / 4.2 / 4.5: có giá → `updated_at`; spec đúng `product_id`
+[ ] UC 1.1 `total > 1`: 1 SKU trong reply — không liệt kê như 1.2
+[ ] Nhiều SKU: CPU/OS/RAM từ `attributes` đúng `product_id` — **cấm** suy từ tên SKU
 [ ] So sánh 2 máy: detect spec từng máy → search + get_product riêng
 [ ] CPU mới nhất: cấm sort attributes.cpu; xếp hạng thủ công theo bảng thế hệ
 [ ] Mọi SP đều từ kết quả MCP — không bịa giá/cấu hình/link
+[ ] Có giá → kèm `updated_at`: *(cập nhật: DD/MM/YYYY)* — cấm bịa ngày
 [ ] Khách hỏi KM: liệt kê toàn bộ promotions — cấm tóm tắt
+[ ] Giọng tư vấn viên (mọi UC): **em**/bên em, trả thẳng, spec 1 dòng, cấm MCP/filter — SKILL § Giọng theo UC
 ```
 
 ---
@@ -832,9 +1065,36 @@ Trước mỗi lần `search_products` / trước khi trả lời khách:
 
 ```text
 ┌─────────────────────────────────────────────────────────────────┐
-│  Khách hỏi (mua / tư vấn / so sánh / chi tiết SP)               │
+│  Khách hỏi                                                       │
 └────────────────────────────┬────────────────────────────────────┘
                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  get_knowledge_file → sonnn/default/docs/DOC.md  (MCP RULE)       │
+└────────────────────────────┬────────────────────────────────────┘
+                             ▼
+                    ┌────────┴────────┐
+                    │ Có URL phucanh  │
+                    │ .vn / memories? │
+                    └────────┬────────┘
+              ┌──────────────┼──────────────┐
+              ▼ Có                         ▼ Không
+┌─────────────────────────┐    ┌─────────────────────────────────┐
+│ get_product { url }     │    │ Detect spec → filters           │
+│ (bỏ qua search)         │    │ → search_products               │
+└────────────┬────────────┘    └──────────────┬──────────────────┘
+             │                                ▼
+             │                 (fallback nếu total: 0 — mục 8)
+             │                                │
+             └────────────────┬───────────────┘
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  Trả lời khách — chỉ dữ liệu MCP                                │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+**Luồng search đầy đủ** (nhánh không có URL):
+
+```text
 ┌─────────────────────────────────────────────────────────────────┐
 │  get_knowledge_file → sonnn/default/docs/DOC.md                 │
 └────────────────────────────┬────────────────────────────────────┘
