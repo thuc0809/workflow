@@ -7,7 +7,7 @@ description: >-
   bảng map nhu cầu sang filter MCP. Dùng khi khách muốn được gợi ý chọn máy.
 metadata:
   versions: "1.0.0"
-  revision: 9
+  revision: 10
   updated-on: "2026-07-01"
   source: official
   tags: "uc2, tu van, ngan sach, hoc tap, van phong, ke toan, gaming, do hoa, lap trinh, AI, macbook, pin, mong nhe, laptop"
@@ -125,7 +125,7 @@ Chị dự kiến ngân sách khoảng bao nhiêu để em tư vấn chính xác
 | Đồ họa nặng (Photoshop/Premiere/3D) | `gpu_type rtx`; `ram_gb gte 16`; `tags` do_hoa |
 | Lập trình (web/backend/mobile) | `ram_gb gte 16`; `storage_gb gte 512` |
 | Docker / VM / AI local | `ram_gb gte 32`; ưu tiên GPU rời nếu chạy model local |
-| Mac / MacBook / chip M* | root `query` (`MacBook Air`, `M3`, `M5`…) + `brand eq Apple` + `price_vnd` nếu có NS (mục **6.3**) |
+| Mac / MacBook / chip M* | root `query` **rút** (`Air`, `Pro`, `Neo`, `M3`…) + `brand eq Apple` + `price_vnd` nếu có NS (mục **6.3**) |
 | Mỏng nhẹ | `screen_inch_x10 lte 140`; đọc spec trọng lượng |
 | Pin lâu | ưu tiên onboard GPU; tránh gaming RTX trừ khi khách chấp nhận |
 

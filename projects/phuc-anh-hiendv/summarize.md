@@ -3,6 +3,8 @@
 > **Nguồn UC:** [Phân rã UC_Phúc Anh.md](../../Phân%20rã%20UC_Phúc%20Anh.md) — 4 UC cha gốc + **UC 5 Hậu mãi** (bổ sung)
 > **Nguồn dữ liệu sản phẩm:** MCP server `products` (realtime)
 > **Tri thức nghiệp vụ:** [knowledge_hub/](../../knowledge_hub/KNOWLEDGE_HUB.md) — project này dùng DOC (uc1–4) + SKILL (search/get)
+>
+> **Nhật ký cập nhật:** mỗi lần chỉnh DOC/SKILL/prompt → ghi vào **[§9 Nhật ký thay đổi](#9-nhật-ký-thay-đổi-changelog)** bên dưới.
 
 ---
 
@@ -115,10 +117,10 @@ Team: `sonnn`. Cấu trúc đường dẫn `{team}/{loại}/{tên}`.
 
 > Các quy tắc luôn áp dụng → đặt thẳng trong [prompts/agent.txt](prompts/agent.txt) thay vì KH (không cần retrieve chọn lọc, tránh tool call thừa mỗi lượt).
 
-1. **ZERO HALLUCINATION** — chỉ dùng dữ liệu từ MCP; không bịa spec/giá/KM.
+1. **ZERO HALLUCINATION** — chỉ dùng dữ liệu từ MCP; không bịa spec/giá/KM (kể cả *"~17tr"*, *GTX* khi `results: []`).
 2. **Giọng tư vấn viên** — xưng *em / bên em*; khách *anh/chị*; không nhắc MCP/tool/DOC/retrieve với khách.
-3. **Luôn có SP cụ thể** — UC1/2/3 kết thúc bằng tên SP + giá + link.
-4. **Hỏi tối đa 1–2 câu** làm rõ trước khi đề xuất.
+3. **SP từ MCP** — UC1/2/3 sau khi đủ điều kiện search → tên + giá + link; UC2 **thiếu cả NS lẫn mục đích** → hỏi trước, cấm list; `total: 0` → **bắt buộc** fallback L2/L3/L4 cùng lượt trước khi trả lời.
+4. **Hỏi tối đa 1–2 câu** làm rõ (gộp mục đích + NS khi cả hai thiếu).
 5. **UC4 Lead** — không ép để lại thông tin; tóm tắt + xác nhận trước khi chốt.
 
 ---
@@ -138,6 +140,7 @@ Team: `sonnn`. Cấu trúc đường dẫn `{team}/{loại}/{tên}`.
 | `knowledge_hub/skills/get_product.md` | SKILL gọi MCP get chi tiết |
 | `knowledge_hub/skills/memories.md` | SKILL ghi nhớ khách theo SĐT |
 | `test-checklist.md` | Kịch bản test 5 UC + memories |
+| `summarize.md` | Tóm tắt kiến trúc + **nhật ký thay đổi** (file này) |
 
 ---
 
@@ -147,3 +150,42 @@ Team: `sonnn`. Cấu trúc đường dẫn `{team}/{loại}/{tên}`.
 - [x] **LTM / ghi nhớ khách theo SĐT** — **đã bật** (UC4 lead + UC5 hậu mãi)
 - [ ] **UC4 Lead** — chỉ tóm tắt hội thoại, hay phải tạo lead/ticket trên CRM/Bravo?
 - [ ] **Deep Agent vs ReAct** — chốt strategy cho Agent (đề xuất Deep Agent, test rồi hạ nếu được)
+
+---
+
+## 9. Nhật ký thay đổi (changelog)
+
+> Agent ghi mục mới **đầu bảng** sau mỗi lần chỉnh sửa project. Gồm: file, revision, tóm tắt *vì sao*, hành vi kỳ vọng.
+
+### 2026-07-01 — UC1 link, UC2 mơ hồ, fallback 7.3/7.4, Mac query rút
+
+| File | Rev | Thay đổi chính |
+|------|-----|----------------|
+| `knowledge_hub/docs/uc1_thong_tin.md` | 6 | Nhánh A/B: có URL `phucanh.vn` → `get_product { url }`, bỏ search; mục **Khách paste link** + ví dụ MacBook Air M5 |
+| `knowledge_hub/skills/get_product.md` | 3 | Mục **1.1** paste link; fallback slug → `query` rút (`Air` + filters) |
+| `knowledge_hub/docs/uc2_tuvan.md` | 10 | **Câu mơ hồ**: thiếu **cả** NS+mục đích → hỏi, cấm search/list; có **một trong hai** → được search; **Mẫu hỏi làm rõ** (Dạ + 1 câu gộp + cam kết gửi mẫu) |
+| `knowledge_hub/skills/search_products.md` | 15 | **Quy tắc vàng** L1 `0` → cấm reply, bắt buộc L2–L4 cùng lượt; **7.4** chỉ khi có `results`, cấm bịa Y/spec; ví dụ gaming 15tr; **Mac 6.3** rút `query`: `Neo`/`Air`/`Pro`/`M3`… — **cấm** `Mac Neo`, `MacBook Air` |
+| `prompts/agent.txt` | — | UC2 mơ hồ; `total:0` → nhiều MCP cùng lượt; few-shot Mac Neo; mẫu hỏi làm rõ |
+| `test-checklist.md` | — | Link UC1; UC2 mơ hồ; gaming 15tr fallback; Mac Neo rẻ; Mac Air `query: "Air"` |
+| `workflow.md` | — | Nguyên tắc SP + ví dụ paste link Mac |
+
+**Hành vi kỳ vọng sau deploy:**
+
+| Tình huống | Agent phải |
+|------------|------------|
+| Paste link Phúc Anh + hỏi chi tiết | `get_product { url }` — không search |
+| Tư vấn chung (thiếu cả NS + mục đích) | Hỏi 3 dòng (mẫu uc2) — không MCP |
+| *20tr nên mua gì* / *em học lập trình* | Search ngay (chỉ NS hoặc chỉ mục đích) |
+| *15tr chơi game*, L1 `total:0` | L2 (10–20tr) → L3 (bỏ giá, giữ tag) — **cấm** bịa *17tr/GTX* |
+| *Mac Neo rẻ* | `query: "Neo"` + `brand Apple` + sort giá — **cấm** `Mac Neo` |
+
+**Lỗi thực tế đã sửa (root cause):**
+
+1. Agent list catalog ~15tr khi chưa hỏi NS/mục đích → siết UC2 + mẫu reply.
+2. Agent reply 7.4 sau 1 lần search `0` (bịa giá) → quy tắc vàng + điều kiện 7.4.
+3. `query: "Mac Neo"` → `total:0` → rule rút `Neo`/`Air`/`Pro`.
+
+**Việc tiếp theo (chưa làm):**
+
+- [ ] Deploy KH + `agent.txt` lên Studio; test lại checklist UC2.3 gaming 15tr + Mac Neo.
+- [ ] Cân nhắc model `GPT-4.1` (thay Mini) nếu agent vẫn skip fallback multi-step.

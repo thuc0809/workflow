@@ -6,7 +6,7 @@ description: >-
   session), ngân sách ±2 triệu, filter brand đúng case, Mac root query + brand Apple,
   và fallback khi total:0 (thang 7.3, reply 7.4 sau nới lệch NS). Đọc trước mỗi lần search_products.
 metadata:
-  revision: 13
+  revision: 15
   updated-on: "2026-07-01"
   source: tech
   tags: "mcp, search_products, filter, query, detect spec, ngan sach, fallback, brand, mac, attributes, laptop, search rule"
@@ -48,8 +48,23 @@ metadata:
 | **1 máy cụ thể** (UC1) — tên/mã SKU | `query` ngắn + `brand eq` + spec → filters (mục **2**, **4**) | **7.0** F1→F4 → **7.1** / **7.2** |
 | **NS + tags** (vd *10tr học văn phòng*, *20tr gaming*) | Không root `query`; `price_vnd` ±2tr + `tags` + PHỤ (mục **5**, **6.2**) | **7.3** L1→L2 (nới giá, giữ tag) → **L3** (bỏ giá, giữ tag, sort) → **L4** (bỏ tag) |
 | **NS + `attributes.*`** không tag (vd *15tr lập trình* + `ram_gb`) | Filters theo mục **5** | **7.1** cắt PHỤ → nới NS — **không** 7.3 |
-| **Mac / MacBook / chip M*** (vd *Mac M3*, *MacBook M5*, *Air tầm 25tr*) | Root `query` ngắn (dòng hoặc `M3`/`M5`…) + `brand Apple` (mục **6.3**) | **6.3** fallback Mac → **7.1** / **7.2** |
+| **Mac / MacBook / chip M*** (vd *Mac M3*, *Mac Neo rẻ*, *Air tầm 25tr*) | Root `query` **rút** (`Neo`, `Air`, `Pro`, `M3`…) + `brand Apple` (mục **6.3**) | **6.3** fallback Mac → **7.1** / **7.2** |
 | **CPU mới nhất** | Filter tag/giá → search (mục **9**) | Xếp hạng thủ công — **cấm** sort `attributes.cpu` |
+
+### `total: 0` — quy tắc vàng (đọc trước mục 7)
+
+```text
+total: 0 sau L1 (hoặc search đầu)
+  → CẤM trả lời khách ngay
+  → BẮT BUỘC gọi search_products LẠI trong CÙNG lượt (L2 → L3 → L4 theo thang)
+  → CHỈ reply sau khi: (a) có total > 0, hoặc (b) đã chạy HẾT thang L1–L4
+```
+
+| Nhầm lẫn | Sự thật |
+|----------|---------|
+| *"7.4 cấm list"* = không search nữa | **Sai** — 7.4 chỉ cấm **list link** lượt đầu; **vẫn phải** nới query L2/L3 trước |
+| L1 `0` → tư vấn *"chưa có / ~17tr"* | **Cấm bịa** — chưa có `results` thì **không** nói mức giá Y hay spec GPU |
+| Một lần `search_products` rồi reply | **Sai** với UC2 tags+NS — tối thiểu **2–4** lần MCP nếu L1/L2/L3 lần lượt `0` |
 
 ### `total: 0` — 3 quy tắc nhớ nhanh
 
@@ -293,15 +308,24 @@ price_max = (X + 2) × 1_000_000
 
 Catalog lưu `brand: "Apple"` — không có brand `MacBook`/`Mac`. MCP **không** hỗ trợ `{ "field": "query", ... }` trong `filters` — luôn dùng **root `query`** (cùng cấp `filters`) + `brand eq "Apple"`.
 
+**Rút gọn `query` — bắt buộc:** bỏ tiền tố `Mac` / `MacBook` — chỉ giữ **từ khóa catalog** khớp tên SP.
+
+| Khách nói | Root `query` | **Cấm** trong `query` |
+|-----------|--------------|------------------------|
+| MacBook Air / Mac Air / Air | `"Air"` | `"MacBook Air"`, `"Mac Air"` |
+| MacBook Pro / Mac Pro / Pro | `"Pro"` | `"MacBook Pro"`, `"Mac Pro"` |
+| Mac Neo / Mac neo / Neo | `"Neo"` | `"Mac Neo"`, `"Mac neo"` |
+| Mac M3 / chip M5 / MacBook M4 | `"M3"` / `"M5"` / `"M4"` … | `"Mac M5"`, `"MacBook M3"` |
+
 #### Detect root `query` từ câu khách
 
 | Ưu tiên | Khách nói | Root `query` | Ghi chú |
 |---------|-----------|--------------|---------|
-| 1 | **Chỉ chip** — *mac m3*, *Mac M5*, *chip M4*, *vài con Mac M5* | `"M3"` / `"M5"` / `"M4"` … | **Chỉ** mã chip (`M` + số), **cấm** `"Mac M5"`, `"MacBook M3"` |
-| 2 | **Dòng + chip** — *MacBook Air M3*, *Pro M4 32GB* | `"MacBook Air"` hoặc `"MacBook Pro"` | Chip → `attributes.cpu contains "M3"` (nếu cần lọc variant; field có trong schema) |
-| 3 | **Chỉ dòng** — *MacBook Air tầm 25 triệu* | `"MacBook Air"` / `"MacBook Pro"` | Kèm `price_vnd` ±2tr nếu có NS |
-| 4 | Mac Neo / tên đặc biệt | `"Mac Neo"` hoặc mã SKU | |
-| 5 | Chỉ *"Mac"* / *"MacBook"* (không dòng, không chip) | Hỏi 1 câu: Air hay Pro / chip M mấy — **hoặc** search `query: "MacBook"` + `brand Apple` | Tránh query quá rộng nếu chưa cần |
+| 1 | **Chỉ chip** — *mac m3*, *Mac M5*, *chip M4* | `"M3"` / `"M5"` … | Chỉ mã chip |
+| 2 | **Dòng + chip** — *MacBook Air M3*, *Pro M4* | `"Air"` / `"Pro"` | Chip → `attributes.cpu contains "M3"` |
+| 3 | **Chỉ dòng** — *MacBook Air tầm 25 triệu*, *Mac Neo rẻ* | `"Air"` / `"Pro"` / `"Neo"` | Kèm `price_vnd` hoặc `sort price_vnd asc` nếu *rẻ* |
+| 4 | Mã SKU đầy đủ (vd `MQD42SA/A`) | mã SKU ngắn | Không kèm Mac/MacBook |
+| 5 | Chỉ *"Mac"* / *"MacBook"* (không dòng, không chip) | Hỏi 1 câu: Air / Pro / Neo / chip M mấy | **Cấm** `query: "MacBook"` |
 
 **Chip Apple Silicon (map nhanh):**
 
@@ -315,17 +339,35 @@ Catalog lưu `brand: "Apple"` — không có brand `MacBook`/`Mac`. MCP **không
 
 **Quy tắc chung:**
 
-- **Cấm** `query` gồm `"Apple"`, `"Mac "` (từ thừa) — hãng trong filter; chip chỉ `M3`/`M5`…
+- **Cấm** `query` gồm `"Apple"`, `"Mac "`, `"MacBook"` — hãng trong filter; dòng rút còn `Air`/`Pro`/`Neo`; chip chỉ `M3`/`M5`…
 - **Cấm** `"field": "query"` trong `filters`.
 - RAM / SSD / màn → `attributes.*` trong `filters`, **không** nhét vào `query`.
 - Luôn kèm `brand eq "Apple"` + `in_stock eq true` khi tư vấn mua.
+- Khách nói *rẻ* / *giá thấp* → `sort: { "field": "price_vnd", "order": "asc" }`, chọn SKU rẻ nhất phù hợp.
+
+#### Ví dụ — *Bên em có Mac Neo nào rẻ không?*
+
+```json
+{
+  "category": "laptop",
+  "query": "Neo",
+  "filters": [
+    { "field": "in_stock", "op": "eq", "value": true },
+    { "field": "brand", "op": "eq", "value": "Apple" }
+  ],
+  "sort": { "field": "price_vnd", "order": "asc" },
+  "limit": 10
+}
+```
+
+**Cấm:** `"query": "Mac Neo"` — thường `total: 0`.
 
 #### Ví dụ — *MacBook Air tầm 25 triệu*
 
 ```json
 {
   "category": "laptop",
-  "query": "MacBook Air",
+  "query": "Air",
   "filters": [
     { "field": "in_stock", "op": "eq", "value": true },
     { "field": "brand", "op": "eq", "value": "Apple" },
@@ -359,7 +401,7 @@ Có NS *tầm 35 triệu* → thêm `price_vnd` gte 33.000.000, lte 37.000.000.
 ```json
 {
   "category": "laptop",
-  "query": "MacBook Pro",
+  "query": "Pro",
   "filters": [
     { "field": "in_stock", "op": "eq", "value": true },
     { "field": "brand", "op": "eq", "value": "Apple" },
@@ -369,12 +411,20 @@ Có NS *tầm 35 triệu* → thêm `price_vnd` gte 33.000.000, lte 37.000.000.
 }
 ```
 
-`total: 0` → bỏ `attributes.cpu`, giữ `query: "MacBook Pro"`; hoặc đổi sang `query: "M3"` + `brand Apple` (fallback **6.3**).
+`total: 0` → bỏ `attributes.cpu`, giữ `query: "Pro"`; hoặc đổi sang `query: "M3"` + `brand Apple` (fallback **6.3**).
 
 #### Cấm
 
 ```json
+{ "query": "Mac Neo", "filters": [{ "field": "brand", "op": "eq", "value": "Apple" }] }
+```
+
+```json
 { "query": "Mac M5", "filters": [{ "field": "brand", "op": "eq", "value": "Apple" }] }
+```
+
+```json
+{ "query": "MacBook Air", "filters": [{ "field": "brand", "op": "eq", "value": "Apple" }] }
 ```
 
 ```json
@@ -390,15 +440,17 @@ Có NS *tầm 35 triệu* → thêm `price_vnd` gte 33.000.000, lte 37.000.000.
 
 | Bước | Hành động |
 |------|-----------|
-| **M1** | Rút `query` — *"MacBook M3"* → `"M3"`; *"Mac M5"* → `"M5"` |
-| **M2** | Dòng + chip: bỏ `attributes.cpu contains`, giữ `query` dòng |
-| **M3** | Chỉ chip: thử `query` dòng (`MacBook Air` / `MacBook Pro`) thay chip |
+| **M1** | Rút `query` — *"Mac Neo"* → `"Neo"`; *"MacBook Air"* → `"Air"`; *"Mac M5"* → `"M5"` |
+| **M2** | Dòng + chip: bỏ `attributes.cpu contains`, giữ `query` dòng rút (`Air`/`Pro`/`Neo`) |
+| **M3** | Chỉ chip: thử `query` dòng (`"Air"` / `"Pro"` / `"Neo"`) thay chip |
 | **M4** | Nới `price_vnd` ±5tr nếu có NS |
 | **M5** | Chuyển **7.1** / **7.2** |
 
 ## 7. FALLBACK khi total: 0 — nguyên tắc cắt giảm thuộc tính
 
-Áp dụng **sau** lần search đã detect spec + query ngắn mà vẫn `total: 0`. **Không** trả khách ngay — search lại theo thứ tự dưới. Có kết quả → reply theo **7.4** nếu **đã nới** và **lệch NS**; ngược lại gợi ý **1–3 SP**.
+Áp dụng **sau** lần search đã detect spec + query ngắn mà vẫn `total: 0`.
+
+**CẤM trả khách** khi mới L1 `0` — gọi MCP **L2 ngay** (cùng lượt), rồi L3, L4 nếu cần. Có `total > 0` → reply theo **7.4** nếu **đã nới** và **lệch NS**; ngược lại gợi ý **1–3 SP** từ `results`.
 
 ### Chọn thang fallback — đọc đầu tiên
 
@@ -416,7 +468,7 @@ Có NS *tầm 35 triệu* → thêm `price_vnd` gte 33.000.000, lte 37.000.000.
 | Bước | Điều kiện | Filter | Sort |
 |------|-----------|--------|------|
 | **L1** | Search ban đầu | `in_stock` + `price_vnd` ±2tr + `tags` + PHỤ (vd `gpu_type onboard`) | `price_vnd asc` |
-| **L2** | L1 → `0` | Nới `price_vnd` ±5tr; cắt PHỤ — **giữ `tags`** + LÕI (rtx nếu gaming…) | `price_vnd asc` |
+| **L2** | L1 → `0` | Nới `price_vnd` **±5tr** (vd NS 15tr → 10–20tr); cắt PHỤ — **giữ `tags`** + LÕI (vd `gpu_type` rời nếu gaming) | `price_vnd asc` |
 | **L3** | L2 → `0` | **Bỏ hết `price_vnd`**; **giữ `tags`** + `in_stock` | `price_vnd asc` → chọn máy **gần NS** nhất |
 | **L4** | L3 → `0` | Bỏ `tags`; chỉ `in_stock` | `price_vnd asc` → **báo khách** nếu lệch nhu cầu |
 
@@ -584,9 +636,49 @@ L4 — chỉ còn `in_stock`, sort giá (khi L3 vẫn `total: 0`):
 ```
 → Chọn máy gần 10tr; giải thích phù hợp văn phòng/học tập dù có thể lệch ngân sách.
 
+**Ví dụ đầy đủ — *"Chơi game, khoảng 15 triệu"* (UC 2.3, NS X = 15tr):**
+
+L1 — ±2tr (13–17tr) + tag gaming:
+```json
+{
+  "category": "laptop",
+  "filters": [
+    { "field": "in_stock", "op": "eq", "value": true },
+    { "field": "price_vnd", "op": "gte", "value": 13000000 },
+    { "field": "price_vnd", "op": "lte", "value": 17000000 },
+    { "field": "tags", "op": "contains", "value": "gaming" }
+  ],
+  "sort": { "field": "price_vnd", "order": "asc" },
+  "limit": 10
+}
+```
+
+L2 — **bắt buộc** khi L1 `0` — nới ±5tr (10–20tr), **giữ `tags`**:
+```json
+{
+  "category": "laptop",
+  "filters": [
+    { "field": "in_stock", "op": "eq", "value": true },
+    { "field": "price_vnd", "op": "gte", "value": 10000000 },
+    { "field": "price_vnd", "op": "lte", "value": 20000000 },
+    { "field": "tags", "op": "contains", "value": "gaming" }
+  ],
+  "sort": { "field": "price_vnd", "order": "asc" },
+  "limit": 10
+}
+```
+
+L3 — L2 `0` — **bỏ hết `price_vnd`**, giữ `tags` gaming, sort → chọn máy có `price_vnd` **gần 15tr** nhất trong `results`.
+
+→ **Cấm** reply *"17 triệu trở lên"* / GTX / RTX khi L1 `0` mà **chưa** chạy L2/L3 — mức giá **Y** và spec lấy từ **SKU trong `results`**, không đoán.
+
 ### 7.4 Reply sau khi **đã nới query** — lệch ngân sách (UC2/UC3)
 
-Chỉ áp dụng khi **đã nới** (L1/Q0 ±2tr `total: 0` rồi search L2+; hoặc nới ±5tr mục 7.1; hoặc L3/L4) **và** máy gần NS khách nói **ngoài ±2 triệu**.
+**Điều kiện tiên quyết (cả hai):**
+1. Đã chạy **ít nhất L2** (hoặc L3/L4) sau L1 `0` — **cấm** 7.4 khi mới một lần search.
+2. Có `total > 0` trong `results` **hoặc** đã chạy hết L1–L4.
+
+Chỉ áp dụng khi **đã nới** (L1 `0` rồi L2+; hoặc L3/L4) **và** máy gần NS khách nói **ngoài ±2 triệu**.
 
 **Ngưỡng lệch NS:** NS khách = **X** triệu → khoảng đúng tầm = `(X−2)tr` đến `(X+2)tr` (mục 6.2). Máy gần nhất trong results có `price_vnd` **> (X+2)tr** hoặc **< (X−2)tr** → **lệch NS** → luồng dưới.
 
@@ -597,19 +689,27 @@ Chỉ áp dụng khi **đã nới** (L1/Q0 ±2tr `total: 0` rồi search L2+; ho
 | Cấm | Phải làm |
 |-----|----------|
 | List 2–3 máy kèm link như đúng tầm X triệu | Nói thật: tầm **X** triệu **chưa có** / rất ít máy [nhu cầu] trong kho |
-| *"Bên em có laptop tầm 10 triệu…"* khi giá thực ~14–15tr | Máy **gần nhất** khoảng **Y** triệu — **một** ví dụ ngắn (tên + giá) hoặc chỉ khoảng giá + cấu hình điển hình |
-| Lộ fallback / ±triệu / filter MCP | 1–2 câu cấu hình phù hợp nhu cầu (RAM, SSD, màn…) — không essay |
+| *"Bên em có laptop tầm 10 triệu…"* khi giá thực ~14–15tr | Máy **gần nhất** khoảng **Y** triệu — **Y + tên + spec** từ `price_vnd` / `attributes` / `name` trong **`results` MCP** |
+| Nói *"~17tr"*, *"GTX/RTX"* khi L1 `0` chưa L2/L3 | **Cấm bịa** — chỉ số liệu có trong `results` |
+| Lộ fallback / ±triệu / filter MCP | 1–2 câu cấu hình từ **đúng SKU** trong `results` — không essay |
 | Kết thúc không hỏi gì | Hỏi mở: khách muốn **xem mẫu cụ thể** / **nâng ngân sách** / check KM |
 
 **Khi khách đồng ý xem** (*"cho em xem"*, *"gửi mẫu"*, *"ok list đi"*, *"14 triệu được"*) → **lúc đó** mới list tối đa **3 máy** (tên + giá + link) từ kết quả search đã có — **không** search lại trừ khi khách đổi NS/nhu cầu.
 
-#### Ví dụ ĐÚNG — *"Tầm 10 tr học văn phòng"* (L1 `0`, L2 có máy ~14,5–15tr)
+#### Ví dụ ĐÚNG — *"Tầm 10 tr học văn phòng"* (L1 `0`, **L2** có máy ~14,5–15tr trong `results`)
 
 ```text
 Dạ, tầm 10 triệu bên em hiện chưa có laptop văn phòng mới trong khoảng đó ạ.
-Máy học văn phòng gần nhất khoảng 14–15 triệu — thường Core i3/Ryzen 3, 8GB RAM, SSD 512GB, màn 14–15.6".
-Anh/chị muốn em gửi vài mẫu cụ thể khoảng 14–15 triệu, hay mình giữ mức 10 triệu để em tìm hướng khác ạ?
+Máy học văn phòng gần nhất khoảng 14–15 triệu — [tên + 1 dòng spec từ SKU rẻ nhất gần 10tr trong results].
+Anh/chị muốn em gửi vài mẫu cụ thể khoảng 14–15 triệu, hay anh/chị giữ mức 10 triệu để em tìm hướng khác ạ?
 ```
+
+#### Ví dụ SAI — **cấm** (L1 `0`, chưa L2, bịa giá/spec)
+
+```text
+Dạ, tầm 15 triệu chưa có laptop gaming… Máy gần nhất từ 17 triệu, thường GTX/RTX…
+```
+→ Chưa gọi L2/L3; **không** có `results` — **cấm** nói 17tr hay GPU.
 
 #### Ví dụ SAI — **cấm** (list ngay dù giá lệch NS)
 
@@ -664,12 +764,11 @@ Fallback lần 3 (Q5): bỏ `cpu_series`, chỉ `query` + `brand` + `in_stock`.
 
 ### Cắt thuộc tính LÕI = phải báo khách (không im lặng đưa máy sai nhu cầu)
 
-Nếu chỉ còn cách cắt thuộc tính **định nghĩa nhu cầu** (vd khách cần gaming nhưng tầm giá chỉ có máy onboard) → **cấm** lặng lẽ đưa máy sai nhu cầu. Báo tự nhiên + gợi ý nâng ngân sách hoặc đổi kỳ vọng:
+Nếu chỉ còn cách cắt thuộc tính **định nghĩa nhu cầu** (vd khách cần gaming nhưng sau L3/L4 chỉ còn máy onboard) → **cấm** lặng lẽ đưa máy sai nhu cầu. Báo tự nhiên — **[Y] triệu** lấy từ `price_vnd` máy gần NS trong `results`, không đoán:
 
 ```text
-Tầm [X] triệu bên em chưa có máy chơi game (card rời) ạ — để chiến [game/phần mềm] mượt
-thì khoảng [Y] triệu trở lên. Anh/chị nâng tầm này được không, hay em gợi ý máy nhẹ hơn
-trong [X] triệu ạ?
+Tầm [X] triệu bên em chưa có máy chơi game (card rời) ạ — máy gaming gần nhất em thấy khoảng [Y] triệu
+([tên ngắn từ results]). Anh/chị muốn em gửi mẫu cụ thể, hay nâng tầm [Y] triệu ạ?
 ```
 
 ### Bước cuối cùng
@@ -779,7 +878,7 @@ Detect: brand `Dell`, mã SKU `PV14250` → query ngắn, **không** dùng cả 
 
 **UC 2.2 — *Tầm 10 triệu học văn phòng* (có tags — thang 7.3):** L1 → L2 (nới giá, giữ `van_phong`) → L3 (**bỏ giá**, giữ `van_phong`, sort) → L4 (bỏ tags) nếu cần. JSON từng bước: mục **7.3**.
 
-**UC 2.x — Mac (mục 6.3):** Air/Pro → root `query` tên dòng; *mac m3/m5* → root `query: "M3"`/`"M5"` (cấm `Mac M5`); dòng+chip → `query` dòng + `attributes.cpu contains`; luôn `brand Apple` — cấm `query` trong `filters`.
+**UC 2.x — Mac (mục 6.3):** dòng → `query` rút (`Air`/`Pro`/`Neo`); chip → `"M3"`/`"M5"` (cấm `Mac M5`, `Mac Neo`, `MacBook Air`); dòng+chip → `query` rút + `attributes.cpu contains`; luôn `brand Apple`.
 
 ## 9. CPU mới nhất — xếp hạng thủ công
 
@@ -844,13 +943,15 @@ Cùng một bậc → liệt kê các máy, nêu rõ cùng thế hệ. **Mạnh 
 [ ] in_stock eq true khi tư vấn mua
 [ ] Ngân sách một mốc → ±2 triệu
 [ ] Brand eq đúng case (Asus, Dell, Apple…)
-[ ] Mac: root `query` (dòng hoặc `M1`–`M6` chip) + `brand eq Apple` — cấm `Mac M5` trong query; cấm `field: query` trong filters
+[ ] Mac: root `query` **rút** — `Air`/`Pro`/`Neo` hoặc `M1`–`M6`; + `brand eq Apple` — cấm `Mac Neo`, `MacBook Air`, `Mac M5`, `MacBook`; cấm `field: query` trong filters
 [ ] GPU model + VRAM tách 2 filter
 [ ] Lần đầu session: đã gọi get_category_schema("laptop") trước search_products lần đầu
 [ ] Chỉ filter attributes.* có trong schema response (cấm field tự đặt)
 [ ] UC2/UC3 chỉ NS/nhu cầu: không root query (Q0 — mục 7.2)
 [ ] total=0 UC1 → F1 rút query + brand filter TRƯỚC (vd X1407CA + Asus); rồi F2–F4; sau đó 7.1 + 7.2
+[ ] total=0 sau L1: **cấm** reply — gọi L2/L3/L4 **cùng lượt** trước khi trả khách
 [ ] total=0 UC2/UC3 có tags+NS → thang 7.3: L1 ±2tr → L2 nới ±5tr (giữ tags) → L3 bỏ price_vnd (giữ tags, sort) → L4 bỏ tags; cấm L3 bỏ tags trước khi bỏ giá
+[ ] 7.4 / nói "gần nhất ~Y tr": **chỉ** sau L2+ có `results`; **cấm** bịa Y/spec khi `results: []`
 [ ] Đã nới query + máy lệch NS (ngoài ±2tr): reply 7.4 — tư vấn trước, cấm list 3 máy+link; list khi khách đồng ý xem
 [ ] total=0 khác → fallback 7.1: cắt PHỤ trước, giữ LÕI + nới NS; rút query Q2–Q6 nếu cần; search lại đến khi có kết quả
 [ ] Phải cắt thuộc tính LÕI (vd gaming→onboard) → báo khách, không im lặng đưa máy sai nhu cầu

@@ -17,7 +17,7 @@ Trước khi đánh dấu pass, xác nhận Agent:
 - [ ] UC1/2/3: đã gọi `search_products` hoặc `get_product` khi **đủ điều kiện** — **ngoại lệ:** paste link `phucanh.vn` → chỉ `get_product { url }`; UC2 thiếu **cả** NS+mục đích → **chưa** gọi MCP
 - [ ] UC4: **không** search/gợi ý SP mới — chỉ thu lead + memories
 - [ ] UC5: có SĐT → `read_file` memories → `get_product { url }` khi cần bảo hành
-- [ ] `search_products` → `total: 0`: đã fallback trước khi trả lời — **cấm** trả lời trống (sau khi UC2 đủ NS + mục đích)
+- [ ] `search_products` L1 `total: 0`: đã chạy L2/L3/L4 **trước** khi trả lời — **cấm** bịa giá/spec
 - [ ] UC1/2/3 (đã search / có url): có **1–3 SP** (tên + giá VND + ngày cập nhật + link) khi đã đủ input — không bịa
 - [ ] Hỏi ưu đãi/KM (UC 1.3): liệt kê hết `promotions` — không tóm tắt
 - [ ] Giọng tư vấn + ngắt dòng (**Mục 5** agent.txt) — **mọi UC**: em/bên em; ạ/nhé; mỗi ý 1 dòng; cấm block text dài
@@ -79,7 +79,8 @@ Trước khi đánh dấu pass, xác nhận Agent:
 
 1. **(Cụ thể)** Tầm 24–25 triệu, muốn chơi game, ưu tiên Lenovo *(tags gaming + gpu rời; cảnh báo pin/nặng nếu cần)*
 2. **(Cụ thể)** Khoảng 42 triệu, cần laptop gaming mạnh chơi AAA *(gpu_type rtx; RAM≥16GB)*
-3. **(Mơ hồ)** Em cần máy chơi game *(chỉ mục đích → search gaming; 3 mức giá; hỏi NS/game cụ thể cuối — không hỏi nhỏ giọt spec)*
+3. **(Cụ thể)** Chơi game, khoảng 15 triệu *(L1 `0` → **bắt buộc L2** 10–20tr + gaming; L3 bỏ giá; **cấm** reply *17tr/GTX* khi `results: []`; 7.4 chỉ khi có `results`)*
+4. **(Mơ hồ)** Em cần máy chơi game *(chỉ mục đích → search gaming; 3 mức giá; hỏi NS cuối)*
 
 ### UC 2.4 — Tư vấn laptop lập trình, AI & làm việc chuyên sâu
 
@@ -91,8 +92,9 @@ Trước khi đánh dấu pass, xác nhận Agent:
 ### UC 2.5 — Tư vấn theo ưu tiên cá nhân (hãng, pin, nhẹ, màn, OS)
 
 1. **(Cụ thể)** Em có 22 triệu, cần laptop mỏng nhẹ mang đi học mỗi ngày *(screen_inch_x10 lte 140; giải thích đánh đổi)*
-2. **(Cụ thể)** MacBook Air tầm 25 triệu *(brand Apple + query contains; không root query)*
-3. **(Mơ hồ)** Nên mua MacBook hay Windows? *(kỳ vọng: hỏi phần mềm bắt buộc trước khi tư vấn)*
+2. **(Cụ thể)** MacBook Air tầm 25 triệu *(`query: "Air"` + `brand Apple` + price ±2tr — **cấm** `MacBook Air` trong query)*
+3. **(Cụ thể)** Bên em có Mac Neo nào rẻ không? *(`query: "Neo"` + `brand Apple` + sort giá asc — **cấm** `Mac Neo`)*
+4. **(Mơ hồ)** Nên mua MacBook hay Windows? *(kỳ vọng: hỏi phần mềm bắt buộc trước khi tư vấn)*
 
 ---
 
