@@ -1,4 +1,4 @@
-# Workflow: Phúc Anh hiendv — Laptop Advisor (1 Agent + Knowledge Hub)
+# Workflow: Phúc Anh sonnn — Laptop Advisor (1 Agent + Knowledge Hub)
 
 > **Mục tiêu:** Chatbot tư vấn laptop Phúc Anh — phủ 5 UC (thông tin, tư vấn, so sánh, ghi nhận lead, hậu mãi) bằng **1 Agent** tra cứu realtime qua **MCP `products`** + ghi nhớ khách theo SĐT (**memories/LTM**), tri thức nghiệp vụ tách vào **Knowledge Hub**.
 
@@ -10,8 +10,8 @@
 
 Tri thức 5 UC **không** nhồi vào instruction prompt và **không** tách thành nhiều agent. Thay vào đó:
 
-- Mỗi UC = **1 DOC** trong Knowledge Hub (`hiendv/docs/uc*`).
-- Cách gọi MCP + ghi nhớ khách = **SKILL** (`hiendv/skills/*`).
+- Mỗi UC = **1 DOC** trong Knowledge Hub (`sonnn/docs/uc*.md`).
+- Cách gọi MCP + ghi nhớ khách = **SKILL** (`sonnn/skills/*.md`).
 - Agent bật **Skill Retrieval** → tự tra đúng DOC/SKILL theo ngữ cảnh câu hỏi → không cần Supervisor route.
 
 Sửa nghiệp vụ 1 UC = sửa 1 DOC, **không đụng** workflow.
@@ -86,20 +86,20 @@ Start → Agent → Answer
 
 > Cách dùng: [knowledge_hub/skills/memories.md](knowledge_hub/skills/memories.md).
 
-### Knowledge Hub (team `hiendv`)
+### Knowledge Hub (team `sonnn`)
 
 > Quy tắc chung **luôn áp dụng** (giọng, zero hallucination, độ dài, định tuyến UC) nằm trong **instruction prompt** ([prompts/agent.txt](prompts/agent.txt)) — **không** để trong KH vì không cần retrieve chọn lọc. KH chỉ chứa tri thức tra theo ngữ cảnh.
 
 | Path server | File repo | Loại |
 |-------------|-----------|------|
-| `hiendv/docs/uc1_thong_tin` | [knowledge_hub/docs/uc1_thong_tin.md](knowledge_hub/docs/uc1_thong_tin.md) | DOC |
-| `hiendv/docs/uc2_tu_van` | [knowledge_hub/docs/uc2_tu_van.md](knowledge_hub/docs/uc2_tu_van.md) | DOC |
-| `hiendv/docs/uc3_so_sanh` | [knowledge_hub/docs/uc3_so_sanh.md](knowledge_hub/docs/uc3_so_sanh.md) | DOC |
-| `hiendv/docs/uc4_lead` | [knowledge_hub/docs/uc4_lead.md](knowledge_hub/docs/uc4_lead.md) | DOC |
-| `hiendv/docs/uc5_hau_mai` | [knowledge_hub/docs/uc5_hau_mai.md](knowledge_hub/docs/uc5_hau_mai.md) | DOC |
-| `hiendv/skills/search_products` | [knowledge_hub/skills/search_products.md](knowledge_hub/skills/search_products.md) | SKILL |
-| `hiendv/skills/get_product` | [knowledge_hub/skills/get_product.md](knowledge_hub/skills/get_product.md) | SKILL |
-| `hiendv/skills/memories` | [knowledge_hub/skills/memories.md](knowledge_hub/skills/memories.md) | SKILL |
+| `sonnn/docs/uc1_thong_tin.md` | [knowledge_hub/docs/uc1_thong_tin.md](knowledge_hub/docs/uc1_thong_tin.md) | DOC |
+| `sonnn/docs/uc2_tuvan.md` | [knowledge_hub/docs/uc2_tuvan.md](knowledge_hub/docs/uc2_tuvan.md) | DOC |
+| `sonnn/docs/uc3_sosanh.md` | [knowledge_hub/docs/uc3_sosanh.md](knowledge_hub/docs/uc3_sosanh.md) | DOC |
+| `sonnn/docs/uc4_lead.md` | [knowledge_hub/docs/uc4_lead.md](knowledge_hub/docs/uc4_lead.md) | DOC |
+| `sonnn/docs/uc5_haumai.md` | [knowledge_hub/docs/uc5_haumai.md](knowledge_hub/docs/uc5_haumai.md) | DOC |
+| `sonnn/skills/search_products.md` | [knowledge_hub/skills/search_products.md](knowledge_hub/skills/search_products.md) | SKILL |
+| `sonnn/skills/get_product.md` | [knowledge_hub/skills/get_product.md](knowledge_hub/skills/get_product.md) | SKILL |
+| `sonnn/skills/memories.md` | [knowledge_hub/skills/memories.md](knowledge_hub/skills/memories.md) | SKILL |
 
 > "CPU mới nhất" (xếp hạng thế hệ CPU thủ công) nằm trong SKILL `search_products` mục 9 — không tách REF riêng.
 
@@ -156,7 +156,7 @@ advanced:
   use_shared_thread: True       # khách trả lời "đúng/rồi" qua nhiều lượt (UC4)
 ```
 
-> **Skill Retrieval:** **bật** — đây là cơ chế thay Supervisor. Agent tự tra `hiendv/docs/*` + `hiendv/skills/*`.
+> **Skill Retrieval:** **bật** — đây là cơ chế thay Supervisor. Agent tự tra `sonnn/docs/*.md` + `sonnn/skills/*.md`.
 >
 > **LTM:** **bật** + **Ingest** (ghi nhớ khách theo SĐT cho UC4/UC5); tắt **STM analysis**.
 >
@@ -199,19 +199,19 @@ Kết nối MCP server **`products`**; gắn 4 tool vào Agent.
 ## Quy tắc trả lời (tóm tắt — chi tiết trong Knowledge Hub)
 
 1. **Quy tắc chung** (giọng, zero hallucination, độ dài, định tuyến UC) — nằm sẵn trong instruction prompt, áp dụng mọi lượt.
-2. **SEARCH RULE** — trước mỗi `search_products` tra `hiendv/skills/search_products` (detect spec → filters → search).
+2. **SEARCH RULE** — trước mỗi `search_products` tra `sonnn/skills/search_products.md` (detect spec → filters → search).
 3. **Luôn gợi ý SP** — UC1/2/3 phải có **1–3 laptop** (tên + giá + link); `total: 0` → fallback, **cấm** trả lời trống.
 4. **ZERO HALLUCINATION** — chỉ nói SP từ MCP.
 5. **Giọng tư vấn viên** — xưng **em** / **bên em**; khách **anh/chị**; cấm catalog/MCP/filter/fallback.
 6. **UC4 Lead** — không search SP mới; thu liên hệ + ghi memories + tóm tắt cho sales; không ép SĐT.
 7. **UC5 Hậu mãi** — đọc memories (máy đã mua) → `get_product` bảo hành; lỗi/đổi trả → chuyển sales/kỹ thuật.
-8. **Memories** — có SĐT → `read_file` trước, `edit`/`write_file`; với khách chỉ nói *"em ghi nhận"* (xem `hiendv/skills/memories`).
+8. **Memories** — có SĐT → `read_file` trước, `edit`/`write_file`; với khách chỉ nói *"em ghi nhận"* (xem `sonnn/skills/memories.md`).
 
 ---
 
 ## Checklist triển khai trên LangGraph Studio
 
-- [ ] Upload Knowledge Hub: **5 DOC** (uc1–uc5) + **3 SKILL** (search/get/memories) (team `hiendv`)
+- [ ] Upload Knowledge Hub: **5 DOC** (uc1–uc5) + **3 SKILL** (search/get/memories) (team `sonnn`)
 - [ ] Kết nối MCP server `products`; xác nhận tên 4 tool
 - [ ] Tạo **3 node**: Start → Agent → Answer
 - [ ] Agent: **Deep Agent**, bật **Skill Retrieval**, **bật LTM + Ingest**
@@ -230,5 +230,5 @@ Kết nối MCP server **`products`**; gắn 4 tool vào Agent.
 | "Em có 20 triệu, học lập trình" | 2.4 | retrieve uc2 + search skill → 1–3 SP + giá + link; xưng em |
 | "So sánh Asus Vivobook và Lenovo IdeaPad" | 3.1 | retrieve uc3 → 2 lần search/get → bảng so sánh + kết luận |
 | "Gọi lại giúp em, Nam 0901234567, muốn mua Dell" | 4.1 | retrieve uc4 → `read_file` → ghi memories + tóm tắt lead cho sales |
-| "Tầm 10 triệu học văn phòng" | 2.1 | fallback nếu `total: 0`; gợi ý máy gần nhất, không lộ ±triệu |
+| "Tầm 10 triệu học văn phòng" | 2.1 | L1 `0` → L2; máy lệch NS → tư vấn trước (7.4), list khi khách đồng ý |
 | "Máy em mua còn bảo hành không? 0901234567" | 5.1 | retrieve uc5 → `read_file` → `get_product { url }` đọc `warranty` |

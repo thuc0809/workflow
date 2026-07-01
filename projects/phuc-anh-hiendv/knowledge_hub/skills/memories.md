@@ -6,17 +6,19 @@ description: >-
   markdown tiếng Việt; sản phẩm kèm URL; trạng thái SP quan tâm → đang đặt → đã
   mua. Dùng cho UC4 (lead/đặt hàng) và UC5 (hậu mãi, khách quay lại).
 metadata:
-  revision: 1
-  updated-on: "2026-06-30"
+  revision: 2
+  updated-on: "2026-07-01"
   source: tech
   tags: "memories, ghi nho khach, SDT, read_file, write_file, edit, LTM, khach quay lai, lead, hau mai, file txt"
 ---
 
 # SKILL — Ghi nhớ khách hàng (`/memories/customers`)
 
-Lưu thông tin khách **bền vững** theo SĐT. Dùng khi: chốt đơn (UC4), khách quay lại, chăm sóc lại (UC4.5), tra bảo hành/đơn đã mua (UC5).
+> **Retrieve:** DOC UC4/UC5 chỉ định **`get_knowledge_file` → `sonnn/skills/memories.md`** trước `read_file` / `write_file` / `edit`. **Luôn** `read_file` trước khi ghi.
+>
+> Tra giá/tồn/bảo hành SP trong file → `get_product { url }` (đọc `sonnn/skills/get_product.md` trước MCP).
 
-> Tools: `read_file`, `write_file`, `edit`. Tra giá/tồn SP trong file → `get_product { url }` (xem `hiendv/skills/get_product`).
+Lưu thông tin khách **bền vững** theo SĐT. Dùng khi: chốt đơn (UC4), khách quay lại, chăm sóc lại (UC4.5), tra bảo hành/đơn đã mua (UC5).
 
 ## 1. Điều kiện & đường dẫn
 

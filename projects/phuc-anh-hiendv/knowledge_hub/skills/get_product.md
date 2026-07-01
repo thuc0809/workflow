@@ -6,15 +6,17 @@ description: >-
   Kèm quy tắc đọc kết quả và liệt kê đầy đủ promotions. Dùng khi cần thông tin
   chi tiết một SKU.
 metadata:
-  revision: 1
-  updated-on: "2026-06-30"
+  revision: 2
+  updated-on: "2026-07-01"
   source: tech
   tags: "mcp, get_product, chi tiet san pham, gia, ton kho, bao hanh, khuyen mai, promotions, laptop"
 ---
 
 # SKILL — Chi tiết 1 laptop qua MCP `get_product`
 
-> Dùng khi khách hỏi cấu hình / giá / CPU / RAM / OS / ưu đãi **một máy đã nêu tên**. Tìm nhóm/lọc: `hiendv/skills/search_products`.
+> **Retrieve:** DOC UC1/3/5 chỉ định **`get_knowledge_file` → `sonnn/skills/get_product.md`** trước `get_product` (MCP). Chỉ gọi sau khi đã có `id`/`url` từ `search_products` hoặc memories — **cấm** truyền tên máy làm id.
+>
+> Tìm máy chưa có id/url: đọc `sonnn/skills/search_products.md` trước.
 
 ## 1. Cách gọi
 
@@ -68,4 +70,4 @@ hoặc:
 
 ## 5. So sánh nhiều máy
 
-Mỗi máy: detect spec riêng → `search_products` → `get_product` → so từng ô từ **đúng SP** (không gán giá máy A cho máy B). Chi tiết luồng: `hiendv/docs/uc3_so_sanh`.
+Mỗi máy: detect spec riêng → `search_products` → `get_product` → so từng ô từ **đúng SP** (không gán giá máy A cho máy B). Chi tiết luồng: `sonnn/docs/uc3_sosanh.md`.

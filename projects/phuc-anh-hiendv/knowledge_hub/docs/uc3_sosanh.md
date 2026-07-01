@@ -1,5 +1,5 @@
 ---
-name: uc3_so_sanh
+name: uc3_sosanh
 description: >-
   Quy trình UC3 — so sánh laptop Phúc Anh: 2-3 máy cụ thể theo tên/mã/link (3.1),
   cùng tầm giá chọn mẫu đáng mua (3.2), so thành phần cấu hình CPU/RAM/SSD/GPU/
@@ -7,8 +7,8 @@ description: >-
   hoặc vượt ngân sách (3.5). Dùng khi khách phân vân giữa các máy.
 metadata:
   versions: "1.0.0"
-  revision: 1
-  updated-on: "2026-06-30"
+  revision: 4
+  updated-on: "2026-07-01"
   source: official
   tags: "uc3, so sanh, compare, cung tam gia, cau hinh, CPU, RAM, GPU, phan mem, game, thay the, het hang, laptop"
 ---
@@ -17,11 +17,37 @@ metadata:
 
 **Mục tiêu:** Làm rõ khác biệt; giúp khách chọn mẫu phù hợp nhất thay vì chỉ theo giá.
 
-> Tuân quy tắc chung trong instruction prompt. Search: `hiendv/skills/search_products`, chi tiết: `hiendv/skills/get_product`.
+> **Quy tắc giọng + ngắt dòng** (mọi reply): instruction prompt **Mục 5**. Mẫu so sánh: xem UC 3.1.
+
+## Luồng retrieve + MCP bắt buộc
+
+**Cấm** gọi MCP product khi chưa đọc DOC + SKILL. Thứ tự **cố định** (lặp cho **từng máy** cần so) — **hai** `get_knowledge_file` trước MCP đầu tiên:
+
+```text
+① get_knowledge_file → sonnn/docs/uc3_sosanh.md          (nghiệp vụ UC3 — bước này)
+② get_knowledge_file → sonnn/skills/search_products.md    (BẮT BUỘC tool_call ngay sau ①)
+③ search_products (MCP) — detect spec riêng từng máy
+④ get_knowledge_file → sonnn/skills/get_product.md        (trước get_product, nếu chưa nạp)
+⑤ get_product (MCP) — id/url từ kết quả ③
+⑥ Lặp ②–⑤ cho máy thứ 2, 3… → bảng so sánh → kết luận
+```
+
+| Bước | Tool | Khi nào bỏ qua |
+|------|------|----------------|
+| ① | `get_knowledge_file` DOC UC3 | Không — luôn đọc khi vào UC3 |
+| ② | `get_knowledge_file` → `sonnn/skills/search_products.md` | **Không** — tool_call sau ①; lặp lại trước mỗi lần search máy mới nếu chưa nạp |
+| ③ | `search_products` MCP | Chỉ sau ② |
+| ④⑤ | get_product skill + MCP | Cần chi tiết từng SKU |
+
+**Sai:** ① DOC → hỏi khách / gọi thẳng MCP — **thiếu ②**.
+
+**Sai:** ① DOC → `search_products` query dài cả hãng + dòng máy, không `brand` filter.
+
+**Đúng:** ① DOC → **② skill (tool_call)** → ③ MCP (`query` ngắn + `brand eq` + `limit: 10`) → ④⑤ chi tiết từng SKU.
 
 ## Luồng chung
 
-Mỗi máy → **detect spec riêng** → `search_products` → `get_product` → bảng/bullet so sánh → kết luận theo ưu tiên khách.
+Mỗi máy → **`get_knowledge_file` search_products skill** → **detect spec riêng** → `search_products` → **`get_knowledge_file` get_product skill** (nếu cần) → `get_product` → bảng/bullet so sánh → kết luận theo ưu tiên khách.
 
 > **Quan trọng:** giá/spec mỗi ô phải lấy từ **đúng SP** — không gán giá máy A cho máy B.
 
@@ -33,10 +59,11 @@ Mỗi máy → **detect spec riêng** → `search_products` → `get_product` �
 
 **Luồng:**
 1. Nhận diện đầy đủ các SP cần so.
-2. Lấy dữ liệu từng máy: giá, CPU, RAM, SSD, GPU, màn, pin, trọng lượng, OS, bảo hành, KM.
-3. Bảng so sánh theo **tiêu chí quan trọng nhất với nhu cầu khách** (tối đa 3 tiêu chí khác biệt — không paste full spec).
-4. Nêu điểm mạnh / điểm cần cân nhắc từng máy.
-5. **Kết luận rõ:** chọn mẫu nào nếu ưu tiên giá / hiệu năng / pin / mỏng nhẹ / màn / dùng lâu.
+2. **Mỗi máy:** `get_knowledge_file` → `sonnn/skills/search_products.md` → `search_products` → `get_product` (xem luồng ①–⑤).
+3. Lấy dữ liệu từng máy: giá, CPU, RAM, SSD, GPU, màn, pin, trọng lượng, OS, bảo hành, KM.
+4. Bảng so sánh theo **tiêu chí quan trọng nhất với nhu cầu khách** (tối đa 3 tiêu chí khác biệt — không paste full spec).
+5. Nêu điểm mạnh / điểm cần cân nhắc từng máy.
+6. **Kết luận rõ:** chọn mẫu nào nếu ưu tiên giá / hiệu năng / pin / mỏng nhẹ / màn / dùng lâu.
 
 **Ngoại lệ:**
 - Tên không đầy đủ → xin link/mã.
@@ -44,6 +71,9 @@ Mỗi máy → **detect spec riêng** → `search_products` → `get_product` �
 - Một mẫu hết hàng → gợi ý thay thế (UC 3.5).
 
 **Mẫu so sánh:**
+
+> 3–4 dòng khác biệt + kết luận; cấm paste spec dài một khối.
+
 ```markdown
 **[A]** vs **[B]** — ưu tiên [X] thì **A** hơn (…); ưu tiên [Y] thì **B** hơn (…).
 Em nghiêng về **[A/B]** vì …. Anh/chị muốn em check tồn hoặc ưu đãi không ạ?
@@ -57,7 +87,7 @@ Em nghiêng về **[A/B]** vì …. Anh/chị muốn em check tồn hoặc ưu �
 
 **Luồng:**
 1. Xác định tầm giá + nhu cầu chính.
-2. `search_products` lọc cùng tầm giá.
+2. **`get_knowledge_file` → `sonnn/skills/search_products.md`** → `search_products` lọc cùng tầm giá.
 3. Phân nhóm: tốt nhất về **giá** / **hiệu năng** / **pin–mỏng nhẹ** / **dùng lâu**.
 4. Đề xuất **top 3** nên xem + lý do.
 
@@ -70,11 +100,13 @@ Em nghiêng về **[A/B]** vì …. Anh/chị muốn em check tồn hoặc ưu �
 
 ## UC 3.3 — So thành phần cấu hình
 
-**Kích hoạt:** "i5 với i7 khác nhiều không?", "RAM 8GB đủ không?", "RTX 4050 hay 4060?", "Màn 144Hz có cần không?"
+**Kích hoạt:** So sánh thành phần **trong bối cảnh đang chọn máy** — *"RTX 4050 hay 4060?"*, *"RAM 8GB hay 16GB cho máy này?"*
+
+> Câu thuần khái niệm (*"i5 với i7 khác nhiều không?"* không kèm máy) → **UC1.4** (`sonnn/docs/uc1_thong_tin.md`), không UC3.
 
 **Luồng:**
 1. Xác định thành phần đang so.
-2. Giải thích khác biệt theo **tác động thực tế**: tốc độ, đa nhiệm, lưu trữ, game, đồ họa, pin.
+2. Giải thích khác biệt theo **tác động thực tế** — format **Mục 5** (ngắt dòng, không lecture).
 3. Đưa cấu hình **tối thiểu** vs **khuyến nghị** cho từng nhu cầu.
 4. Cảnh báo chỗ **không nên tiết kiệm** (vd RAM 8GB nhanh thiếu khi đa nhiệm).
 5. Liên kết SP cụ thể nếu khách đang chọn máy.
@@ -110,7 +142,7 @@ Em nghiêng về **[A/B]** vì …. Anh/chị muốn em check tồn hoặc ưu �
 **Luồng:**
 1. Xác định tiêu chí quan trọng nhất của SP gốc (giá, hãng, CPU, RAM, SSD, GPU, màn, trọng lượng).
 2. Hỏi khách tiêu chí nào **bắt buộc giữ** / **có thể linh hoạt**.
-3. `search_products` lọc mẫu thay thế cùng tầm giá / gần cấu hình (`in_stock: true`).
+3. **`get_knowledge_file` → `sonnn/skills/search_products.md`** → `search_products` lọc mẫu thay thế cùng tầm giá / gần cấu hình (`in_stock: true`).
 4. So sánh thay thế với gốc: giống / tốt hơn / kém hơn.
 5. Đề xuất: chọn thay thế / chờ hàng / nâng NS / chuyển sales giữ hàng (UC 4.2).
 

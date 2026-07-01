@@ -1,4 +1,4 @@
-# Phương án Workflow: Phúc Anh hiendv — AI Tư Vấn Laptop
+# Phương án Workflow: Phúc Anh sonnn — AI Tư Vấn Laptop
 
 > **Nguồn UC:** [Phân rã UC_Phúc Anh.md](../../Phân%20rã%20UC_Phúc%20Anh.md) — 4 UC cha gốc + **UC 5 Hậu mãi** (bổ sung)
 > **Nguồn dữ liệu sản phẩm:** MCP server `products` (realtime)
@@ -66,7 +66,7 @@ flowchart LR
 
 ## 4. Knowledge Hub — tri thức tách khỏi Agent
 
-Team: `hiendv`. Cấu trúc đường dẫn `{team}/{loại}/{tên}`.
+Team: `sonnn`. Cấu trúc đường dẫn `{team}/{loại}/{tên}`.
 
 ### DOC (nghiệp vụ — "cái gì / tại sao")
 
@@ -74,21 +74,21 @@ Team: `hiendv`. Cấu trúc đường dẫn `{team}/{loại}/{tên}`.
 
 | Đường dẫn | Phủ UC | Nội dung |
 |-----------|--------|----------|
-| `hiendv/docs/uc1_thong_tin` | UC 1.1–1.5 | Quy trình tra cứu cấu hình, giá, tồn kho, KM, bảo hành, trả góp |
-| `hiendv/docs/uc2_tu_van` | UC 2.1–2.5 | Tư vấn theo ngân sách + nhu cầu; khung hỏi tối thiểu; gợi ý 2–3 nhóm |
-| `hiendv/docs/uc3_so_sanh` | UC 3.1–3.5 | Lập bảng so sánh; so cùng tầm giá; thay thế khi hết hàng |
-| `hiendv/docs/uc4_lead` | UC 4.1–4.5 | Ghi nhận lead + memories; tóm tắt cho sales; không ép SĐT |
-| `hiendv/docs/uc5_hau_mai` | UC 5.1–5.4 | Hậu mãi: bảo hành, đổi trả, lỗi kỹ thuật, chăm sóc sau mua |
+| `sonnn/docs/uc1_thong_tin.md` | UC 1.1–1.5 | Quy trình tra cứu cấu hình, giá, tồn kho, KM, bảo hành, trả góp |
+| `sonnn/docs/uc2_tuvan.md` | UC 2.1–2.5 | Tư vấn theo ngân sách + nhu cầu; khung hỏi tối thiểu; gợi ý 2–3 nhóm |
+| `sonnn/docs/uc3_sosanh.md` | UC 3.1–3.5 | Lập bảng so sánh; so cùng tầm giá; thay thế khi hết hàng |
+| `sonnn/docs/uc4_lead.md` | UC 4.1–4.5 | Ghi nhận lead + memories; tóm tắt cho sales; không ép SĐT |
+| `sonnn/docs/uc5_haumai.md` | UC 5.1–5.4 | Hậu mãi: bảo hành, đổi trả, lỗi kỹ thuật, chăm sóc sau mua |
 
 ### SKILL (kỹ thuật — "làm như thế nào")
 
 | Đường dẫn | Mô tả |
 |-----------|-------|
-| `hiendv/skills/search_products` | Cách gọi MCP `products` tìm laptop theo filter/query, đọc kết quả |
-| `hiendv/skills/get_product` | Cách lấy chi tiết 1 SP theo id/url |
-| `hiendv/skills/memories` | Ghi nhớ khách theo SĐT (read/write/edit file) — UC4 + UC5 |
+| `sonnn/skills/search_products.md` | Cách gọi MCP `products` tìm laptop theo filter/query, đọc kết quả |
+| `sonnn/skills/get_product.md` | Cách lấy chi tiết 1 SP theo id/url |
+| `sonnn/skills/memories.md` | Ghi nhớ khách theo SĐT (read/write/edit file) — UC4 + UC5 |
 
-> DOC trỏ sang SKILL ở bước cần thao tác (vd UC1 bước "tra cứu" → `hiendv/skills/search_products`).
+> DOC trỏ sang SKILL ở bước cần thao tác (vd UC1 bước "tra cứu" → `sonnn/skills/search_products.md`).
 
 ---
 
@@ -130,10 +130,10 @@ Team: `hiendv`. Cấu trúc đường dẫn `{team}/{loại}/{tên}`.
 | `workflow.md` | Cấu hình 3 node (YAML) + sơ đồ + checklist Studio |
 | `prompts/agent.txt` | Instruction prompt: quy tắc chung (giọng, zero hallucination, độ dài) + định tuyến UC |
 | `knowledge_hub/docs/uc1_thong_tin.md` | DOC UC1 — thông tin SP |
-| `knowledge_hub/docs/uc2_tu_van.md` | DOC UC2 — tư vấn |
-| `knowledge_hub/docs/uc3_so_sanh.md` | DOC UC3 — so sánh |
+| `knowledge_hub/docs/uc2_tuvan.md` | DOC UC2 — tư vấn |
+| `knowledge_hub/docs/uc3_sosanh.md` | DOC UC3 — so sánh |
 | `knowledge_hub/docs/uc4_lead.md` | DOC UC4 — ghi nhận lead + memories |
-| `knowledge_hub/docs/uc5_hau_mai.md` | DOC UC5 — hậu mãi (mới) |
+| `knowledge_hub/docs/uc5_haumai.md` | DOC UC5 — hậu mãi (mới) |
 | `knowledge_hub/skills/search_products.md` | SKILL gọi MCP search (+ CPU mới nhất, fallback) |
 | `knowledge_hub/skills/get_product.md` | SKILL gọi MCP get chi tiết |
 | `knowledge_hub/skills/memories.md` | SKILL ghi nhớ khách theo SĐT |
