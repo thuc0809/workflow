@@ -7,7 +7,7 @@ description: >-
   bảng map nhu cầu sang filter MCP. Dùng khi khách muốn được gợi ý chọn máy.
 metadata:
   versions: "1.0.0"
-  revision: 10
+  revision: 12
   updated-on: "2026-07-01"
   source: official
   tags: "uc2, tu van, ngan sach, hoc tap, van phong, ke toan, gaming, do hoa, lap trinh, AI, macbook, pin, mong nhe, laptop"
@@ -125,7 +125,10 @@ Chị dự kiến ngân sách khoảng bao nhiêu để em tư vấn chính xác
 | Đồ họa nặng (Photoshop/Premiere/3D) | `gpu_type rtx`; `ram_gb gte 16`; `tags` do_hoa |
 | Lập trình (web/backend/mobile) | `ram_gb gte 16`; `storage_gb gte 512` |
 | Docker / VM / AI local | `ram_gb gte 32`; ưu tiên GPU rời nếu chạy model local |
-| Mac / MacBook / chip M* | root `query` **rút** (`Air`, `Pro`, `Neo`, `M3`…) + `brand eq Apple` + `price_vnd` nếu có NS (mục **6.3**) |
+| Mac + NS, không dòng/chip (*con mac 30tr*) | `brand eq Apple` + `price_vnd` ±2tr — **không** root `query` (mục **6.3**) |
+| Mac / MacBook có dòng hoặc chip M* | root `query` rút + `brand eq Apple` + `price_vnd` nếu có NS (mục **6.3**) |
+| Hãng + dòng + NS (*HP ProBook 30tr*, *Acer Aspire 20tr*) | root `query` = **tên dòng** + `brand eq` + `price_vnd` ±2tr — **cấm** chỉ brand+giá (mục **6.4**) |
+| Chỉ hãng + NS (*HP 30tr* — không dòng) | `brand eq` + `price_vnd` ±2tr — **không** root `query` |
 | Mỏng nhẹ | `screen_inch_x10 lte 140`; đọc spec trọng lượng |
 | Pin lâu | ưu tiên onboard GPU; tránh gaming RTX trừ khi khách chấp nhận |
 

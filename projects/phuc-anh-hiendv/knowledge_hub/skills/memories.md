@@ -6,7 +6,7 @@ description: >-
   markdown tiếng Việt; sản phẩm kèm URL; trạng thái SP quan tâm → đang đặt → đã
   mua. Dùng cho UC4 (lead/đặt hàng) và UC5 (hậu mãi, khách quay lại).
 metadata:
-  revision: 2
+  revision: 3
   updated-on: "2026-07-01"
   source: tech
   tags: "memories, ghi nho khach, SDT, read_file, write_file, edit, LTM, khach quay lai, lead, hau mai, file txt"
@@ -33,8 +33,8 @@ Lưu thông tin khách **bền vững** theo SĐT. Dùng khi: chốt đơn (UC4)
 2. read_file — LUÔN gọi trước (biết file đã tồn tại chưa)
 3. Cần chi tiết SP trong file → get_product { url } (cấm đoán từ tên)
 4. Cập nhật:
-      • File CHƯA có → write_file (Template mục 4)
-      • File ĐÃ có  → edit merge (CẤM write_file — lỗi "already exists")
+      • File CHƯA có → write_file (Template mục 4 — format chuẩn)
+      • File ĐÃ có  → edit merge (CẤM write_file — giữ đúng 4 section mục 4)
 5. SP ghi dạng bảng | Tên | URL | — URL bắt buộc từ MCP
 6. Cập nhật mục "Cập nhật lần cuối"
 7. Với khách: chỉ nói "em ghi nhận" — CẤM nhắc memories/file txt
@@ -61,7 +61,36 @@ Lưu thông tin khách **bền vững** theo SĐT. Dùng khi: chốt đơn (UC4)
 
 **Cấm:** `write_file` khi file đã có; ghi SP không URL; bịa tên/địa chỉ/URL; ghi đè mất SP quan tâm cũ (phải **merge**).
 
-## 4. Template file (cho `write_file` — khách mới)
+## 4. Format chuẩn file (bắt buộc)
+
+Mọi file `/memories/customers/{SĐT}.txt` **phải** theo đúng cấu trúc dưới — **cấm** đổi tiêu đề section, đổi tên cột, thêm field tiếng Anh/snake_case, hoặc ghi SP dạng list/bullet.
+
+### Cấu trúc cố định (4 section, đúng thứ tự)
+
+```text
+# Ghi nhớ khách — {SĐT}
+
+## Thông tin khách          ← bảng 8 dòng (Mục | Giá trị)
+## Sản phẩm quan tâm        ← bảng | Tên | URL |
+## Sản phẩm đang đặt hàng    ← bảng | Tên | URL |
+## Sản phẩm đã đặt hàng      ← bảng | Tên | URL |
+```
+
+### Quy tắc từng trường
+
+| Trường | Quy tắc |
+|--------|----------|
+| Tiêu đề `# Ghi nhớ khách — {SĐT}` | `{SĐT}` trùng tên file (chỉ số) |
+| **Tên khách** | Tên khách cung cấp (vd *Sơn*, *Nguyễn Văn A*) |
+| **Số điện thoại** | Cùng SĐT file |
+| **Địa chỉ** | Địa chỉ giao / khách nói; chưa có → để trống |
+| **Số lượng đã mua** | Số nguyên — mỗi lần xác nhận đơn +1 (khách mới: `0`) |
+| **Nhu cầu** / **Ngân sách** / **Ghi chú** | Để trống nếu chưa có — **giữ dòng**, không xóa |
+| **Cập nhật lần cuối** | `dd/MM/yyyy` (vd `26/06/2026`) — cập nhật mỗi lần `edit` |
+| **Tên** (SP) | Tên đầy đủ từ MCP (`name` / `summary`) — cấm rút tùy ý |
+| **URL** (SP) | Link `https://www.phucanh.vn/...html` từ MCP — **bắt buộc** |
+
+### Mẫu khách mới (`write_file`)
 
 ```markdown
 # Ghi nhớ khách — {SĐT}
@@ -95,7 +124,50 @@ Lưu thông tin khách **bền vững** theo SĐT. Dùng khi: chốt đơn (UC4)
 |-----|-----|
 ```
 
-> Toàn bộ nội dung **tiếng Việt**. Ngoại lệ giữ nguyên: `URL` SP, tên model từ MCP. Cấm field tiếng Anh/snake_case (`ten_khach`…).
+### Mẫu tham chiếu — khách đã có lịch sử (0972227047)
+
+> Dùng làm chuẩn khi `edit` merge — **không** đổi layout; chỉ cập nhật giá trị / thêm dòng SP.
+
+```markdown
+# Ghi nhớ khách — 0972227047
+
+## Thông tin khách
+
+| Mục | Giá trị |
+|-----|---------|
+| Tên khách | Sơn |
+| Số điện thoại | 0972227047 |
+| Địa chỉ | 85 Vũ Trọng Phụng |
+| Số lượng đã mua | 2 |
+| Nhu cầu | |
+| Ngân sách | |
+| Cập nhật lần cuối | 26/06/2026 |
+| Ghi chú | |
+
+## Sản phẩm quan tâm
+
+| Tên | URL |
+|-----|-----|
+| Asus Vivobook 14 X1404VA-EB609W | https://www.phucanh.vn/laptop-asus-vivobook-14-x1404va-eb609w.html |
+
+## Sản phẩm đang đặt hàng
+
+| Tên | URL |
+|-----|-----|
+| Asus Vivobook Go 14 E1404FA-EB012W | https://www.phucanh.vn/laptop-asus-vivobook-go-14-e1404fa-eb012w.html |
+| Asus Gaming ROG Zephyrus G14 GA403WP-QS045WS | https://www.phucanh.vn/laptop-asus-gaming-rog-zephyrus-g14-ga403wp-qs045ws.html |
+
+## Sản phẩm đã đặt hàng
+
+| Tên | URL |
+|-----|-----|
+| Asus Vivobook Go 14 E1404FA-EB012W | https://www.phucanh.vn/laptop-asus-vivobook-go-14-e1404fa-eb012w.html |
+| Asus Gaming ROG Zephyrus G14 GA403WP-QS045WS | https://www.phucanh.vn/laptop-asus-gaming-rog-zephyrus-g14-ga403wp-qs045ws.html |
+```
+
+**Luồng trạng thái SP trong file:** máy mới xem → **quan tâm**; chốt đặt + SĐT → **đang đặt hàng**; xác nhận đơn → chuyển sang **đã đặt hàng** (+1 **Số lượng đã mua**). Cùng một SP có thể xuất hiện ở nhiều section theo thời điểm — **cấm** xóa lịch sử **đã đặt** khi thêm **quan tâm** mới.
+
+> Toàn bộ nội dung **tiếng Việt**. Ngoại lệ giữ nguyên: `URL` SP, tên model từ MCP. Cấm field tiếng Anh/snake_case (`ten_khach`, `phone_number`…).
 
 ## 5. Khi nào ĐỌC file
 

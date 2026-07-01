@@ -231,5 +231,7 @@ Kết nối MCP server **`products`**; gắn 4 tool vào Agent.
 | "Em có 20 triệu, học lập trình" | 2.4 | retrieve uc2 + search skill → 1–3 SP + giá + link; xưng em |
 | "So sánh Asus Vivobook và Lenovo IdeaPad" | 3.1 | retrieve uc3 → 2 lần search/get → bảng so sánh + kết luận |
 | "Gọi lại giúp em, Nam 0901234567, muốn mua Dell" | 4.1 | retrieve uc4 → `read_file` → ghi memories + tóm tắt lead cho sales |
+| "Lấy cho anh máy Dell Pro 14 Essential PV14250" | 4.1 | uc4 → memories — xin SĐT; **cấm** search/list |
+| "Em lấy …71092351" (sau khi đã list) | 4.1b | uc4 — xác nhận chốt + xin SĐT; **cấm** get_product dump spec |
 | "Tầm 10 triệu học văn phòng" | 2.1 | L1 `0` → L2; máy lệch NS → tư vấn trước (7.4), list khi khách đồng ý |
 | "Máy em mua còn bảo hành không? 0901234567" | 5.1 | retrieve uc5 → `read_file` → `get_product { url }` đọc `warranty` |

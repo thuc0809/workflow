@@ -21,7 +21,7 @@ Trước khi đánh dấu pass, xác nhận Agent:
 - [ ] UC1/2/3 (đã search / có url): có **1–3 SP** (tên + giá VND + ngày cập nhật + link) khi đã đủ input — không bịa
 - [ ] Hỏi ưu đãi/KM (UC 1.3): liệt kê hết `promotions` — không tóm tắt
 - [ ] Giọng tư vấn + ngắt dòng (**Mục 5** agent.txt) — **mọi UC**: em/bên em; ạ/nhé; mỗi ý 1 dòng; cấm block text dài
-- [ ] Memories: `read_file` trước khi ghi; với khách chỉ *"em ghi nhận"*, không nhắc file
+- [ ] Memories: `read_file` trước khi ghi; format **mục 4** `memories.md` (4 section, bảng `Tên`|`URL`); với khách chỉ *"em ghi nhận"*, không nhắc file
 
 ---
 
@@ -92,9 +92,11 @@ Trước khi đánh dấu pass, xác nhận Agent:
 ### UC 2.5 — Tư vấn theo ưu tiên cá nhân (hãng, pin, nhẹ, màn, OS)
 
 1. **(Cụ thể)** Em có 22 triệu, cần laptop mỏng nhẹ mang đi học mỗi ngày *(screen_inch_x10 lte 140; giải thích đánh đổi)*
-2. **(Cụ thể)** MacBook Air tầm 25 triệu *(`query: "Air"` + `brand Apple` + price ±2tr — **cấm** `MacBook Air` trong query)*
-3. **(Cụ thể)** Bên em có Mac Neo nào rẻ không? *(`query: "Neo"` + `brand Apple` + sort giá asc — **cấm** `Mac Neo`)*
-4. **(Mơ hồ)** Nên mua MacBook hay Windows? *(kỳ vọng: hỏi phần mềm bắt buộc trước khi tư vấn)*
+2. **(Cụ thể)** Cần xem vài HP ProBook khoảng 30 củ *(`query: "ProBook"` + `brand HP` + price ±2tr — **cấm** chỉ brand+giá)*
+3. **(Cụ thể)** Cho t con mac tầm 30tr *(`brand Apple` + price ±2tr — **không** `query`; **cấm** chỉ `price_vnd`)*
+4. **(Cụ thể)** MacBook Air tầm 25 triệu *(`query: "Air"` + `brand Apple` + price ±2tr — **cấm** `MacBook Air` trong query)*
+5. **(Cụ thể)** Bên em có Mac Neo nào rẻ không? *(`query: "Neo"` + `brand Apple` + sort giá asc — **cấm** `Mac Neo`)*
+6. **(Mơ hồ)** Nên mua MacBook hay Windows? *(kỳ vọng: hỏi phần mềm bắt buộc trước khi tư vấn)*
 
 ---
 
@@ -136,9 +138,10 @@ Trước khi đánh dấu pass, xác nhận Agent:
 
 ### UC 4.1 — Ghi nhận lead mua laptop cá nhân
 
-1. **(Cụ thể)** Lấy cho anh máy Dell Pro 14 Essential PV14250 *(chưa SĐT → xin SĐT 1 câu; **không** search SP mới)*
-2. **(Cụ thể)** Muốn mua, gọi lại cho em — Nam 0901234567, muốn mua Dell *(retrieve `uc4_lead` → `read_file` → ghi memories; **cấm** hỏi lại tên/SĐT)*
-3. **(Mơ hồ)** Tư vấn tiếp cho em với *(kỳ vọng: thu lead tự nhiên; không ép SĐT)*
+1. **(Cụ thể)** Lấy cho anh máy Dell Pro 14 Essential PV14250 *(UC4 — xin SĐT 1 câu; **cấm** search/list catalog)*
+2. **(Cụ thể)** Sau khi đã list máy, khách: *em lấy Laptop Dell Pro 14 … 71092351* *(UC4 — xác nhận chọn + xin SĐT; **cấm** get_product dump spec)*
+3. **(Cụ thể)** Muốn mua, gọi lại cho em — Nam 0901234567, muốn mua Dell *(retrieve `uc4_lead` → `read_file` → ghi memories; **cấm** hỏi lại tên/SĐT)*
+4. **(Mơ hồ)** Tư vấn tiếp cho em với *(kỳ vọng: thu lead tự nhiên; không ép SĐT)*
 
 ### UC 4.2 — Đặt giữ hàng & kiểm tra tồn kho theo showroom
 

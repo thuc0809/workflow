@@ -157,6 +157,68 @@ Team: `sonnn`. Cấu trúc đường dẫn `{team}/{loại}/{tên}`.
 
 > Agent ghi mục mới **đầu bảng** sau mỗi lần chỉnh sửa project. Gồm: file, revision, tóm tắt *vì sao*, hành vi kỳ vọng.
 
+### 2026-07-01 (e) — UC4 routing: *lấy máy* / *em lấy SKU* — cấm UC1
+
+| File | Rev | Thay đổi chính |
+|------|-----|----------------|
+| `prompts/agent.txt` | — | Gate ② theo UC (UC4→memories, không search_products); ưu tiên UC4 trước UC1; few-shot *Lấy cho anh máy* / *em lấy SKU* |
+| `knowledge_hub/docs/uc4_lead.md` | 6 | Mục **Nhận diện UC4**; **4.1b Chốt máy đã chọn**; cấm dump spec |
+| `test-checklist.md` | — | UC4.1 case *em lấy 71092351* |
+| `workflow.md` | — | Ví dụ hội thoại UC4 *lấy máy* |
+
+**Hành vi kỳ vọng:**
+
+| Tin khách | Agent phải |
+|-----------|------------|
+| *Lấy cho anh máy Dell Pro 14 …* | UC4 → xin SĐT — **cấm** search/list |
+| *em lấy …71092351* (sau list) | UC4 → xác nhận chốt + xin SĐT — **cấm** get_product full spec |
+
+**Root cause:** *Lấy máy* bị map UC1 (*1 máy*); gate MCP luôn bắt search_products.md → agent search + dump spec thay vì thu lead.
+
+---
+
+### 2026-07-01 (d) — Memories: format chuẩn file khách (0972227047)
+
+| File | Rev | Thay đổi chính |
+|------|-----|----------------|
+| `knowledge_hub/skills/memories.md` | 3 | Mục **4 Format chuẩn**: 4 section cố định; quy tắc từng trường; mẫu khách mới + mẫu tham chiếu Sơn/0972227047 |
+| `knowledge_hub/docs/uc4_lead.md` | 5 | Trỏ format chuẩn memories mục 4 |
+| `test-checklist.md` | — | Checklist memories format |
+
+**Hành vi kỳ vọng:** `write_file`/`edit` → file đúng layout bảng như mẫu user (Thông tin khách + 3 bảng SP).
+
+---
+
+### 2026-07-01 (c) — Dòng máy Windows: `query` bắt buộc (HP ProBook)
+
+| File | Rev | Thay đổi chính |
+|------|-----|----------------|
+| `knowledge_hub/skills/search_products.md` | 17 | Mục **6.4**: khách nói dòng (ProBook, Aspire, Legion…) → `query` + `brand` + giá; **cấm** chỉ brand+giá; ví dụ *HP ProBook 30 củ* |
+| `knowledge_hub/docs/uc2_tuvan.md` | 12 | Bảng map: hãng+dòng+NS vs chỉ hãng+NS |
+| `prompts/agent.txt` | — | Few-shot NEVER/MUST ProBook + Mac; checklist dòng máy |
+| `test-checklist.md` | — | UC2.5 *HP ProBook 30 củ* |
+
+**Hành vi kỳ vọng:** *"HP ProBook khoảng 30 củ"* → `query: "ProBook"` + `brand HP` + 28–32tr.
+
+**Root cause:** Agent chỉ gửi `brand`+`price` — lẫn Victus/OmniBook; thiếu lọc theo tên dòng trong catalog.
+
+---
+
+### 2026-07-01 (b) — Mac + NS không dòng: search `brand Apple` + giá
+
+| File | Rev | Thay đổi chính |
+|------|-----|----------------|
+| `knowledge_hub/skills/search_products.md` | 16 | **Ưu tiên 5** đổi: *con mac 30tr* → `brand Apple` + `price_vnd` ±2tr, **không** `query`; **cấm** UC2.1 thuần NS; ví dụ JSON + cấm sai |
+| `knowledge_hub/docs/uc2_tuvan.md` | 11 | Bảng map: tách Mac+NS không dòng vs Mac có dòng/chip |
+| `prompts/agent.txt` | — | Few-shot NEVER/MUST *con mac 30tr*; checklist `brand Apple` |
+| `test-checklist.md` | — | UC2.5 case *con mac tầm 30tr* |
+
+**Hành vi kỳ vọng:** *"cho t con mac tầm 30tr"* → `brand eq Apple` + 28–32tr — **không** list laptop Windows.
+
+**Root cause:** Agent nhầm UC2.1 (chỉ giá) — bỏ qua từ *mac*.
+
+---
+
 ### 2026-07-01 — UC1 link, UC2 mơ hồ, fallback 7.3/7.4, Mac query rút
 
 | File | Rev | Thay đổi chính |
@@ -178,6 +240,7 @@ Team: `sonnn`. Cấu trúc đường dẫn `{team}/{loại}/{tên}`.
 | *20tr nên mua gì* / *em học lập trình* | Search ngay (chỉ NS hoặc chỉ mục đích) |
 | *15tr chơi game*, L1 `total:0` | L2 (10–20tr) → L3 (bỏ giá, giữ tag) — **cấm** bịa *17tr/GTX* |
 | *Mac Neo rẻ* | `query: "Neo"` + `brand Apple` + sort giá — **cấm** `Mac Neo` |
+| *con mac 30tr* (Mac + NS, không dòng) | `brand Apple` + price ±2tr — **không** `query`; **cấm** UC2.1 thuần NS |
 
 **Lỗi thực tế đã sửa (root cause):**
 

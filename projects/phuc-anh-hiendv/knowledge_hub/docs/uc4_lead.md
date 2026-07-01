@@ -7,7 +7,7 @@ description: >-
   (4.5). KHÔNG gọi MCP product — chỉ thu thập liên hệ và tóm tắt cho sales.
 metadata:
   versions: "1.0.0"
-  revision: 4
+  revision: 5
   updated-on: "2026-07-01"
   source: official
   tags: "uc4, lead, ghi nhan, sales, dat hang, giu hang, bao gia doanh nghiep, tra gop, VAT, cham soc, SDT, lien he"
@@ -19,7 +19,7 @@ metadata:
 
 > **Quy tắc giọng + ngắt dòng** (mọi reply): instruction prompt **Mục 5**. Mẫu xin SĐT: UC 4.1.
 >
-> **Ghi nhớ khách (memories):** có SĐT → ghi lead vào `/memories/customers/{SĐT}.txt` theo `sonnn/skills/memories.md` (read trước → edit/write; SP dạng `Tên` \| `URL`). Với khách chỉ nói *"em ghi nhận"* — không nhắc file.
+> **Ghi nhớ khách (memories):** có SĐT → ghi vào `/memories/customers/{SĐT}.txt` theo **format chuẩn** `sonnn/skills/memories.md` mục 4 (4 section: Thông tin khách + 3 bảng SP `Tên` \| `URL`). Với khách chỉ nói *"em ghi nhận"* — không nhắc file.
 >
 > **Chưa tích hợp CRM/Bravo/ticket tự động.** Ngoài ghi memories, Agent **tóm tắt** lead cho sales; **không** cam kết *"đã tạo ticket"* khi chưa có API. **Không** gọi MCP product để tư vấn trong UC này (trừ khi khách hỏi lại chi tiết máy — quay về UC 1/2/3; hoặc cần `get_product { url }` từ memories để xác nhận giá/tồn).
 
