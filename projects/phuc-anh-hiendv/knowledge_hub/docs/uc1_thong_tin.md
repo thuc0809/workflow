@@ -9,7 +9,7 @@ description: >-
   gợi ý chọn máy theo ngân sách (UC2).
 metadata:
   versions: "1.0.0"
-  revision: 5
+  revision: 6
   updated-on: "2026-07-01"
   source: official
   tags: "uc1, thong tin san pham, cau hinh, gia, ton kho, khuyen mai, bao hanh, tra gop, thuat ngu, i5, i7, RAM, OLED, RTX, khac gi, du khong, laptop"
@@ -26,25 +26,72 @@ metadata:
 
 **Cấm** gọi MCP product khi chưa đọc đủ DOC + SKILL. Thứ tự **cố định**:
 
+Hai nhánh — chọn theo input khách:
+
+**A — Khách paste link `https://www.phucanh.vn/...html` (hoặc `url` từ memories):**
+
 ```text
-① get_knowledge_file → sonnn/docs/uc1_thong_tin.md        (nghiệp vụ UC1 — bước này)
-② get_knowledge_file → sonnn/skills/search_products.md    (BẮT BUỘC trước mọi search_products)
+① get_knowledge_file → sonnn/docs/uc1_thong_tin.md
+② get_knowledge_file → sonnn/skills/search_products.md    (cổng agent — vẫn bắt buộc)
+   (bỏ qua ③ — đã có url đầy đủ)
+④ get_knowledge_file → sonnn/skills/get_product.md
+⑤ get_product (MCP) { "url": "<link nguyên vẹn khách gửi>" }
+```
+
+**B — Chỉ có tên/mã, chưa có link:**
+
+```text
+① get_knowledge_file → sonnn/docs/uc1_thong_tin.md
+② get_knowledge_file → sonnn/skills/search_products.md
 ③ search_products (MCP) — detect spec → query + filters theo skill ②
-④ get_knowledge_file → sonnn/skills/get_product.md        (trước get_product, nếu chưa nạp)
-⑤ get_product (MCP) — chỉ dùng id/url từ kết quả ③
+④ get_knowledge_file → sonnn/skills/get_product.md
+⑤ get_product (MCP) — id/url từ kết quả ③
 ```
 
 | Bước | Tool | Khi nào bỏ qua |
 |------|------|----------------|
 | ① | `get_knowledge_file` DOC UC1 | Không — luôn đọc khi vào UC1 |
-| ② | `get_knowledge_file` search_products skill | **Không** — luôn đọc trước `search_products` MCP |
-| ③ | `search_products` MCP | — |
+| ② | `get_knowledge_file` search_products skill | **Không** — cổng agent trước mọi MCP product |
+| ③ | `search_products` MCP | **Bỏ qua** khi khách/memories đã có **url** `phucanh.vn` hợp lệ |
 | ④ | `get_knowledge_file` get_product skill | Skill Retrieval đã nạp sẵn nội dung ④ |
-| ⑤ | `get_product` MCP | Đã có `url` từ memories → có thể nhảy ④⑤ nếu skill đã nạp |
+| ⑤ | `get_product` MCP | Luôn gọi — `url` từ khách/memories hoặc `id`/`url` từ ③ |
 
 **Sai (thiếu bước ②):** đọc DOC UC1 → gọi thẳng `search_products` với `query: "Asus Vivobook X1407CA"`, `limit: 3` → `total: 0`.
 
-**Đúng:** ① DOC → **② skill search_products** → ③ MCP với `query: "X1407CA"` + `brand eq "Asus"` + `limit: 10` (xem skill mục UC1 + fallback 7.0).
+**Sai (có link mà search thừa):** khách paste `https://www.phucanh.vn/laptop-apple-macbook-air-m5-....html` → parse slug vào `query`/`filters` thay vì `get_product { url }`.
+
+**Đúng (có link):** ① → ② → ④ → ⑤ `get_product { url }` — **cấm** nhét cả URL vào `query` của `search_products`.
+
+**Đúng (chỉ tên/mã):** ① → ② → ③ với `query: "X1407CA"` + `brand eq "Asus"` + `limit: 10` (xem skill mục UC1 + fallback 7.0) → ④⑤.
+
+---
+
+## Khách paste link phucanh.vn
+
+**Kích hoạt:** Khách gửi URL dạng `https://www.phucanh.vn/<slug>.html` rồi hỏi cấu hình, giá, tồn, KM, bảo hành — thường kèm *"máy này"*, *"link này"*, *"cho em xem chi tiết"*.
+
+**Nhận diện:** Chuỗi bắt đầu `http://` hoặc `https://`, host chứa `phucanh.vn`, kết thúc `.html` (hoặc path SP hợp lệ từ memories).
+
+**Luồng (nhánh A):**
+1. ①② như bảng trên.
+2. **`get_knowledge_file` → `sonnn/skills/get_product.md`** → `get_product` với **toàn bộ URL** khách gửi — không cắt slug, không đổi query string.
+3. Đọc field theo câu hỏi (UC 1.1 `attributes`; 1.2 `price_vnd` + `in_stock`; 1.3 `promotions` / `warranty`).
+4. Trả lời + giữ nguyên `url` trong reply.
+
+**Ví dụ MCP:**
+
+```json
+{
+  "url": "https://www.phucanh.vn/laptop-apple-macbook-air-m5-10-core-cpu-8-core-gpu-16gb-512gb-ssd-13.6inch-sky-blue.html"
+}
+```
+
+**Cấm:**
+- `get_product { "id": "laptop-apple-macbook-air-m5-..." }` — slug URL **không** phải `id` MCP.
+- `get_product` với tên máy parse từ slug.
+- Gọi `search_products` khi URL đã đủ — trừ khi `get_product` lỗi (fallback).
+
+**Fallback khi `get_product` lỗi / không tìm thấy:** ③ `search_products` — parse slug thành `query` ngắn + filters (xem `get_product` skill mục 1.1), `limit: 10` → chọn SKU khớp màu/cấu hình → `get_product { url }` từ kết quả. **Cấm** bịa spec khi MCP fail.
 
 ---
 
@@ -53,11 +100,12 @@ metadata:
 **Kích hoạt:** "Máy này cấu hình thế nào?", "RAM bao nhiêu?", "Có card rời không?"
 
 **Luồng:**
-1. Nhận diện SP: tên, mã SKU, link Phúc Anh.
-2. **`get_knowledge_file` → `sonnn/skills/search_products.md`** (bắt buộc — xem luồng ①–⑤ trên).
-3. Detect spec → `search_products` (`query` ngắn + filters, `limit: 10`) → `get_product` (xem `get_product` skill).
-4. Chuẩn hóa spec **dễ hiểu** — không liệt kê khô cứng; giải thích phù hợp nhóm nhu cầu (học tập, gaming, đồ họa, lập trình…).
-5. Gợi ý bước tiếp: so sánh (UC 3.1), tồn kho (UC 1.2), KM (UC 1.3).
+1. Nhận diện SP: tên, mã SKU, **link Phúc Anh** (`phucanh.vn`).
+2. **`get_knowledge_file` → `sonnn/skills/search_products.md`** (cổng ② — xem luồng nhánh A/B).
+3. **Đã có url** (khách paste / memories) → nhánh **A**: `get_product.md` → `get_product { url }` — **không** `search_products`.
+4. **Chưa có url** → nhánh **B**: detect spec → `search_products` (`query` ngắn + filters, `limit: 10`) → chọn SKU → `get_product`.
+5. Chuẩn hóa spec **dễ hiểu** — không liệt kê khô cứng; giải thích phù hợp nhóm nhu cầu (học tập, gaming, đồ họa, lập trình…).
+6. Gợi ý bước tiếp: so sánh (UC 3.1), tồn kho (UC 1.2), KM (UC 1.3).
 
 **Ngoại lệ:**
 - Không nhận diện được → xin link/mã đầy đủ.
@@ -73,8 +121,8 @@ metadata:
 **Kích hoạt:** "Giá bao nhiêu?", "Còn hàng không?", "Showroom nào có?"
 
 **Luồng:**
-1. **`get_knowledge_file` → `sonnn/skills/search_products.md`** (bắt buộc trước MCP).
-2. Detect spec → `search_products` (`query` ngắn + filters, `limit: 10`) → chọn SKU → `get_product` bằng `id`/`url` từ kết quả. **Cấm** `get_product` với tên máy làm id. Đã có **url** (memories / khách paste link) → `get_product { url }` trực tiếp.
+1. **`get_knowledge_file` → `sonnn/skills/search_products.md`** (cổng ②).
+2. **Đã có url** `phucanh.vn` → nhánh **A**: `get_product { url }` trực tiếp. **Chưa có url** → nhánh **B**: `search_products` → chọn SKU → `get_product` bằng `id`/`url` từ kết quả. **Cấm** `get_product` với tên máy hoặc slug URL làm `id`.
 3. Đọc `price_vnd`, `in_stock`, `url` → nêu giá + **ngày cập nhật**; báo **"bên em đang còn hàng"** / **"tạm hết"** — không dùng từ *in-stock*.
 4. MCP chỉ có `in_stock` boolean → báo còn/hết; **không bịa** tồn từng showroom nếu không có data.
 5. Hết hàng → chuyển UC 3.5 (mẫu thay thế, xem `sonnn/docs/uc3_sosanh.md`).
@@ -88,8 +136,8 @@ metadata:
 **Kích hoạt:** "Có khuyến mãi?", "Bảo hành bao lâu?", "Đổi trả thế nào?"
 
 **Luồng:**
-1. **`get_knowledge_file` → `sonnn/skills/search_products.md`** → `search_products` xác định SP (nếu chưa có id/url).
-2. **`get_knowledge_file` → `sonnn/skills/get_product.md`** (nếu chưa nạp) → `get_product`.
+1. **`get_knowledge_file` → `sonnn/skills/search_products.md`** (cổng ②). **Đã có url** → bỏ `search_products`; **chưa có** → `search_products` xác định SP.
+2. **`get_knowledge_file` → `sonnn/skills/get_product.md`** (nếu chưa nạp) → `get_product { url }` hoặc `{ id }`.
 3. Liệt kê **đủ** từng mục `promotions` — **chỉ trong reply UC 1.3**, không nhét vào gợi ý máy ở UC 2.x. **Cấm** tóm tắt/bỏ sót mục.
 4. Bảo hành/đổi trả từ field MCP (nếu có); không có → khung chính sách chung + sales xác nhận.
 

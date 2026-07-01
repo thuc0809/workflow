@@ -7,7 +7,7 @@ description: >-
   bảng map nhu cầu sang filter MCP. Dùng khi khách muốn được gợi ý chọn máy.
 metadata:
   versions: "1.0.0"
-  revision: 6
+  revision: 9
   updated-on: "2026-07-01"
   source: official
   tags: "uc2, tu van, ngan sach, hoc tap, van phong, ke toan, gaming, do hoa, lap trinh, AI, macbook, pin, mong nhe, laptop"
@@ -35,20 +35,80 @@ metadata:
 |------|------|----------------|
 | ① | `get_knowledge_file` DOC UC2 | Không — luôn đọc khi vào UC2 |
 | ② | `get_knowledge_file` → `sonnn/skills/search_products.md` | **Không** — luôn gọi tool sau ①, kể cả sắp hỏi khách làm rõ |
-| ③ | `search_products` MCP | Chỉ sau ② |
+| ③ | `search_products` MCP | **Bỏ qua** chỉ khi **thiếu cả NS lẫn mục đích** — xem mục **Câu mơ hồ**. Có **một trong hai** → được ③ theo nhánh tương ứng. |
 | ④⑤ | get_product skill + MCP | Gợi ý 1–3 máy từ ③ đủ tên/giá/link — không bắt buộc |
 
 **Sai:** ① DOC → hỏi khách / gọi thẳng MCP / trả lời — **thiếu ②**.
 
 **Sai:** ① DOC → `search_products` không filter / `limit: 3` → `total: 0`.
 
-**Đúng:** ① DOC → **② skill (tool_call)** → ③ MCP (filters + fallback mục 7 skill).
+**Sai:** ① DOC → **③** khi khách **chưa nêu NS và chưa nêu mục đích** → list máy catalog mặc định (vd ~15tr văn phòng).
+
+**Đúng:** ① DOC → **② skill** → ③ MCP theo nhánh (chỉ NS / chỉ mục đích / đủ cả hai) — xem bảng **Câu mơ hồ**.
+
+## Câu mơ hồ — thiếu cả ngân sách và mục đích
+
+**Kích hoạt:** Khách muốn gợi ý / tư vấn chung nhưng **không có tầm giá** (vd *15tr*, *dưới 20 triệu*) **và không có mục đích** (vd văn phòng, gaming, lập trình).
+
+**Tín hiệu mơ hồ:** *laptop rẻ*, *tư vấn giúp em*, *gợi ý laptop*, *mua laptop*, *cho xem máy* — chỉ xưng hô / xin tư vấn, không kèm NS **và** không kèm mục đích.
+
+**Luồng lượt đầu (cấm list máy):**
+
+```text
+① get_knowledge_file → sonnn/docs/uc2_tuvan.md
+② get_knowledge_file → sonnn/skills/search_products.md
+   (bỏ qua ③ — thiếu cả NS lẫn mục đích)
+→ Hỏi khách — **gộp** mục đích + NS trong **một** câu hỏi; mở đầu *Dạ* + cam kết bước tiếp
+→ Cấm search_products; cấm list tên/giá/link máy
+```
+
+### Mẫu trả lời khách (lượt hỏi làm rõ)
+
+**Cấu trúc:** mở đầu xác nhận → **một** câu hỏi gộp (mục đích + NS) → câu cam kết bước tiếp. **Cấm** tách hai câu hỏi riêng; **cấm** *"ví dụ:"* dài trong ngoặc.
+
+```text
+Dạ em báo giá và gợi ý laptop cho chị được ạ.
+
+Chị mua để làm gì (văn phòng, học tập, lập trình, chơi game…), và dự kiến tầm khoảng bao nhiêu ạ?
+
+Chị cho em hai ý này, em gửi ngay vài mẫu phù hợp kèm giá nhé.
+```
+
+**SAI — cấm** (form / FAQ, thiếu giọng tư vấn):
+
+```text
+Chị mua laptop để làm gì ạ? (ví dụ: văn phòng, học tập, lập trình, chơi game, đồ họa...)
+Chị dự kiến ngân sách khoảng bao nhiêu để em tư vấn chính xác hơn nhé?
+```
+
+| SAI | ĐÚNG |
+|-----|------|
+| Hai câu hỏi tách dòng | Một câu gộp mục đích + NS |
+| Không *Dạ* / không xác nhận yêu cầu | *"Dạ em báo giá và gợi ý… được ạ"* |
+| *"ví dụ:"* + liệt kê dài trong ngoặc | Gợi ý ngắn trong câu: *(văn phòng, học tập…)* |
+| Kết thúc trống | *"em gửi ngay vài mẫu… kèm giá nhé"* |
+
+### Ma trận input → hành động
+
+| Tình huống | ③ search | List máy | Ghi chú |
+|------------|----------|----------|---------|
+| **Thiếu cả NS và mục đích** | **Cấm** | **Cấm** | Hỏi — ưu tiên mục đích |
+| **Có NS, thiếu mục đích** | **Được** | **Được** | UC 2.1 — Q0: `price_vnd` ±2tr + `in_stock`; gợi ý 3 mức trong tầm; cuối hỏi mục đích để thu hẹp |
+| **Có mục đích, thiếu NS** | **Được** | **Được** | Map `tags` / `attributes.*` theo bảng dưới; **không** `price_vnd` lần 1; `sort price_vnd asc` → chọn tiết kiệm / cân bằng / cao hơn; cuối hỏi tầm giá |
+| **Đủ NS + mục đích** | **Được** | **Được** | Search ngay — chính xác nhất (±2tr + tags/filter nhu cầu) |
+
+**Sau khi khách bổ sung** thông tin còn thiếu → search lại hoặc thu hẹp gợi ý — không bịa spec.
+
+**Cấm:**
+- Tự gán *văn phòng / học tập / cơ bản* khi khách chưa nói.
+- Search catalog rẻ hoặc *"mới nhất"* khi **thiếu cả hai** — không thay tư vấn có chủ đích.
+- Dùng *"NEVER để trống"* để list máy khi **thiếu cả NS lẫn mục đích**.
 
 ## Luồng chung UC 2
 
-1. Xác định UC con + thu thập **ngân sách**.
-2. **`get_knowledge_file` → `sonnn/skills/search_products.md`** (bắt buộc trước MCP).
-3. **Đủ ngân sách + mục đích dùng → search NGAY**, không hỏi thêm. Thiếu thì hỏi **tối đa 2 câu** trong cả cuộc → sau đó **bắt buộc** search.
+1. Xác định UC con + kiểm tra **ngân sách** và **mục đích dùng**.
+2. **`get_knowledge_file` → `sonnn/skills/search_products.md`** (bắt buộc — kể cả lượt chỉ hỏi khách).
+3. **Thiếu cả NS lẫn mục đích** → hỏi (**tối đa 2 câu** trong cả cuộc) — **cấm** ③, **cấm** list. **Có ít nhất một** → ③ search theo ma trận trên; **đủ cả hai** → không hỏi thêm trước search.
 4. Map nhu cầu → filters (bảng dưới) — **không** viết filter vào reply.
 5. `search_products` → chọn tối đa **3 máy** đại diện (tiết kiệm / cân bằng / tốt hơn nếu nâng ngân sách).
 6. Trả lời theo mẫu cuối file + **Mục 5** (ngắt dòng mỗi máy) + 1 câu kết luận + 1 câu hỏi mở.
@@ -91,7 +151,7 @@ metadata:
 
 **Ngoại lệ:**
 - NS < nhu cầu → *"Tầm X triệu khó có máy [nhu cầu], gần nhất quanh Y triệu"* — gợi ý máy **mới** hoặc hỏi nâng ngân sách; **cấm** đề xuất tân trang/cũ.
-- Chưa rõ nhu cầu → hỏi 1 câu (nhóm phổ biến) trước khi list máy.
+- **Thiếu cả NS lẫn mục đích** → mục **Câu mơ hồ** — hỏi trước, **cấm** list.
 - Hãng khách thích không có mẫu trong tầm giá → gợi ý hãng thay thế + nói rõ lý do.
 
 ---
@@ -99,6 +159,8 @@ metadata:
 ## UC 2.2 — Học tập, văn phòng, kế toán
 
 **Kích hoạt:** "Mua cho sinh viên", "Dùng Excel/Word, họp online", "Làm kế toán".
+
+**Search khi chỉ có mục đích (chưa NS):** `tags` van_phong / hoc_tap + filter phụ bảng map → `sort price_vnd asc` → 3 mức giá; cuối hỏi tầm NS.
 
 **Khuyến nghị cấu hình:** RAM 8–16GB, SSD 512GB, CPU Core i5 / Ryzen 5. Ưu tiên bàn phím tốt, webcam ổn, pin tốt. **Kế toán:** bàn phím số + màn 15.6".
 
@@ -155,7 +217,21 @@ Chia đề xuất theo NS: entry → cân bằng → hiệu năng cao.
 
 ---
 
-## Mẫu gợi ý nhiều máy (UC 2.x)
+## Mẫu hỏi làm rõ (UC2 — thiếu cả NS lẫn mục đích)
+
+> Chỉ dùng khi **cấm** search/list — xem mục **Câu mơ hồ**. 3–4 dòng; xưng **em** / **chị|anh**.
+
+```text
+Dạ em [báo giá / tư vấn / gợi ý] laptop cho [anh/chị] được ạ.
+
+[Anh/Chị] mua để làm gì (văn phòng, học tập, lập trình, chơi game…), và dự kiến tầm khoảng bao nhiêu ạ?
+
+[Anh/Chị] cho em hai ý này, em gửi ngay vài mẫu phù hợp kèm giá nhé.
+```
+
+---
+
+## Mẫu gợi ý nhiều máy (UC 2.x — sau khi đã search)
 
 > Mỗi máy 3–4 dòng, ngắt dòng; cấm một đoạn dài.
 

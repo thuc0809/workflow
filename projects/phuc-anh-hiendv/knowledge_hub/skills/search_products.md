@@ -6,7 +6,7 @@ description: >-
   session), ngân sách ±2 triệu, filter brand đúng case, Mac root query + brand Apple,
   và fallback khi total:0 (thang 7.3, reply 7.4 sau nới lệch NS). Đọc trước mỗi lần search_products.
 metadata:
-  revision: 11
+  revision: 13
   updated-on: "2026-07-01"
   source: tech
   tags: "mcp, search_products, filter, query, detect spec, ngan sach, fallback, brand, mac, attributes, laptop, search rule"
@@ -42,9 +42,11 @@ metadata:
 
 | Khách hỏi | Search lần 1 | `total: 0` → thang fallback |
 |-----------|--------------|----------------------------|
+| **UC2 mơ hồ** — thiếu **cả** NS **và** mục đích | **Cấm** `search_products` — hỏi (`uc2_tuvan` **Câu mơ hồ**) | — |
+| **Chỉ NS** (UC2.1 — *20 triệu nên mua gì?*) | Q0: `price_vnd` ±2tr + `in_stock` (mục **7.2**) | Nới ±5tr → bước cuối (`in_stock` + sort) — **không** 7.3 |
+| **Chỉ mục đích** (UC2.2–2.4 — *học lập trình*, *chơi game*…) | `tags` / `attributes.*` theo map UC2; **không** `price_vnd` lần 1; `sort price_vnd asc` | Fallback 7.1 / 7.3 khi sau này khách cho NS |
 | **1 máy cụ thể** (UC1) — tên/mã SKU | `query` ngắn + `brand eq` + spec → filters (mục **2**, **4**) | **7.0** F1→F4 → **7.1** / **7.2** |
 | **NS + tags** (vd *10tr học văn phòng*, *20tr gaming*) | Không root `query`; `price_vnd` ±2tr + `tags` + PHỤ (mục **5**, **6.2**) | **7.3** L1→L2 (nới giá, giữ tag) → **L3** (bỏ giá, giữ tag, sort) → **L4** (bỏ tag) |
-| **Chỉ NS** (vd *20 triệu nên mua gì?*) | Q0: `price_vnd` ±2tr + `in_stock` (mục **7.2**) | Nới ±5tr → **bước cuối** (`in_stock` + sort) — **không** 7.3 |
 | **NS + `attributes.*`** không tag (vd *15tr lập trình* + `ram_gb`) | Filters theo mục **5** | **7.1** cắt PHỤ → nới NS — **không** 7.3 |
 | **Mac / MacBook / chip M*** (vd *Mac M3*, *MacBook M5*, *Air tầm 25tr*) | Root `query` ngắn (dòng hoặc `M3`/`M5`…) + `brand Apple` (mục **6.3**) | **6.3** fallback Mac → **7.1** / **7.2** |
 | **CPU mới nhất** | Filter tag/giá → search (mục **9**) | Xếp hạng thủ công — **cấm** sort `attributes.cpu` |

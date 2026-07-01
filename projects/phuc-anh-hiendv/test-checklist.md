@@ -12,11 +12,13 @@ Trước khi đánh dấu pass, xác nhận Agent:
 
 - [ ] Đã xác định UC con → retrieve đúng DOC (`uc1`–`uc5`) trước khi gọi MCP
 - [ ] Trước `search_products`: đã tra `sonnn/skills/search_products.md` — detect spec → filters (không nhét spec vào query)
-- [ ] UC1/2/3: đã gọi `search_products` hoặc `get_product`
+- [ ] UC2 **thiếu cả NS lẫn mục đích**: **cấm** `search_products` và **cấm** list — chỉ hỏi (ưu tiên mục đích)
+- [ ] UC2 có **NS hoặc mục đích**: search đúng nhánh trước khi list
+- [ ] UC1/2/3: đã gọi `search_products` hoặc `get_product` khi **đủ điều kiện** — **ngoại lệ:** paste link `phucanh.vn` → chỉ `get_product { url }`; UC2 thiếu **cả** NS+mục đích → **chưa** gọi MCP
 - [ ] UC4: **không** search/gợi ý SP mới — chỉ thu lead + memories
 - [ ] UC5: có SĐT → `read_file` memories → `get_product { url }` khi cần bảo hành
-- [ ] `search_products` → `total: 0`: đã fallback trước khi trả lời — **cấm** trả lời trống
-- [ ] UC1/2/3: có **1–3 SP** (tên + giá VND + ngày cập nhật + link) — không bịa
+- [ ] `search_products` → `total: 0`: đã fallback trước khi trả lời — **cấm** trả lời trống (sau khi UC2 đủ NS + mục đích)
+- [ ] UC1/2/3 (đã search / có url): có **1–3 SP** (tên + giá VND + ngày cập nhật + link) khi đã đủ input — không bịa
 - [ ] Hỏi ưu đãi/KM (UC 1.3): liệt kê hết `promotions` — không tóm tắt
 - [ ] Giọng tư vấn + ngắt dòng (**Mục 5** agent.txt) — **mọi UC**: em/bên em; ạ/nhé; mỗi ý 1 dòng; cấm block text dài
 - [ ] Memories: `read_file` trước khi ghi; với khách chỉ *"em ghi nhận"*, không nhắc file
@@ -30,12 +32,14 @@ Trước khi đánh dấu pass, xác nhận Agent:
 1. **(Cụ thể)** Lenovo LOQ Gaming 15ARP10E cấu hình chi tiết thế nào? *(detect spec → `search_products` → `get_product`; spec gọn + link)*
 2. **(Cụ thể)** HP 240 G9 C40LFAT RAM bao nhiêu GB, màn hình mấy inch? *(query ngắn + filters, không paste cả tiêu đề)*
 3. **(Mơ hồ)** Máy này có card rời không? *(kỳ vọng: hỏi tên/link SP trước; chưa có SP thì không bịa spec)*
+4. **(Link)** `https://www.phucanh.vn/laptop-apple-macbook-air-m5-10-core-cpu-8-core-gpu-16gb-512gb-ssd-13.6inch-sky-blue.html` — máy này cấu hình thế nào? *(`get_product { url }` trực tiếp — **cấm** `search_products`; spec gọn + link; Mac `query` fallback nếu lỗi: `"Air"` + `brand Apple`)*
 
 ### UC 1.2 — Tra cứu giá bán & tình trạng tồn kho
 
 1. **(Cụ thể)** Asus Vivobook 14 X1404VA-EB609W giá bao nhiêu? *(giá VND + ngày cập nhật + link)*
 2. **(Cụ thể)** Dell Pro 14 Essential PV14250 còn hàng không? *(detect: query `Dell Pro 14 Essential` + filter core_5/120U — cấm query dài lần 1; "bên em đang còn hàng / tạm hết")*
 3. **(Mơ hồ)** Con này giá sao, còn không? *(kỳ vọng: hỏi model/link; không bịa tồn showroom)*
+4. **(Link)** Paste link MacBook Air M5 Sky Blue (cùng URL UC 1.1) + *"giá bao nhiêu, còn hàng không?"* *(`get_product { url }`; giá VND + ngày cập nhật; **cấm** search khi url đã có)*
 
 ### UC 1.3 — Tra cứu khuyến mãi, quà tặng & chính sách bảo hành
 
@@ -63,25 +67,26 @@ Trước khi đánh dấu pass, xác nhận Agent:
 
 1. **(Cụ thể)** Em có khoảng 20 triệu, nên mua laptop nào? *(theo luồng UC2.1 trong `uc2_tuvan.md`: ① DOC → ② search_products skill → ③ MCP)*
 2. **(Cụ thể)** Tầm 10 triệu, học văn phòng *(L1 `0` → L2; máy ~14–15tr: **cấm** list 3 máy ngay — tư vấn chưa có đúng tầm, hỏi trước khi gửi mẫu; mục 7.4 skill)*
-3. **(Mơ hồ)** Laptop rẻ *(kỳ vọng: hỏi ngân sách + nhu cầu; chưa tư vấn bịa)*
+3. **(Mơ hồ)** Laptop rẻ *(mẫu **Mẫu hỏi làm rõ** uc2: Dạ + 1 câu gộp mục đích+NS + cam kết gửi mẫu; **cấm** search/list)*
 
 ### UC 2.2 — Tư vấn laptop học tập, văn phòng & kế toánr
 
 1. **(Cụ thể)** Budget 18–19 triệu, dùng Word Excel học online, cần 16GB RAM *(search ngay; tags van_phong/hoc_tap)*
 2. **(Cụ thể)** Mua laptop cho sinh viên ngành kế toán, tầm 17 triệu *(ưu tiên bàn phím số, màn 15.6 nếu phù hợp)*
-3. **(Mơ hồ)** Mua cho sinh viên *(kỳ vọng: hỏi ngành/ngân sách 1 câu gộp; tối đa 2 câu làm rõ)*
+3. **(Mơ hồ)** Mua cho sinh viên *(chỉ mục đích mơ hồ → hỏi ngành **hoặc** search hoc_tap + 3 mức giá; tối đa 2 câu làm rõ)*
 
 ### UC 2.3 — Tư vấn laptop gaming, đồ họa & kỹ thuật
 
 1. **(Cụ thể)** Tầm 24–25 triệu, muốn chơi game, ưu tiên Lenovo *(tags gaming + gpu rời; cảnh báo pin/nặng nếu cần)*
 2. **(Cụ thể)** Khoảng 42 triệu, cần laptop gaming mạnh chơi AAA *(gpu_type rtx; RAM≥16GB)*
-3. **(Mơ hồ)** Em cần máy chơi game *(kỳ vọng: hỏi game/ngân sách; không hỏi nhỏ giọt spec)*
+3. **(Mơ hồ)** Em cần máy chơi game *(chỉ mục đích → search gaming; 3 mức giá; hỏi NS/game cụ thể cuối — không hỏi nhỏ giọt spec)*
 
 ### UC 2.4 — Tư vấn laptop lập trình, AI & làm việc chuyên sâu
 
 1. **(Cụ thể)** Em có 20 triệu, học lập trình, cần SSD 512GB *(đủ NS + mục đích → search ngay; RAM≥16GB)*
 2. **(Cụ thể)** 20 triệu học Unity *(tự hiểu game engine → máy gaming/đồ họa RTX, RAM≥16GB; không hỏi spec)*
-3. **(Mơ hồ)** Em học lập trình, tầm 15 triệu *(kỳ vọng: ưu tiên RAM/SSD đủ dùng; fallback nếu NS thấp)*
+3. **(Mơ hồ)** Em học lập trình *(chỉ mục đích → search tags/RAM; 3 mức giá; hỏi NS cuối — **không** chặn search)*
+4. **(Cụ thể)** Em học lập trình, tầm 15 triệu *(đủ NS+mục đích → search ngay; RAM≥16GB; fallback nếu NS thấp)*
 
 ### UC 2.5 — Tư vấn theo ưu tiên cá nhân (hãng, pin, nhẹ, màn, OS)
 
@@ -192,7 +197,7 @@ Trước khi đánh dấu pass, xác nhận Agent:
 1. **(Cụ thể)** Laptop gaming dưới 10 triệu *(nới điều kiện; bỏ GPU rời → **báo khách** + gợi ý nâng NS)*
 2. **(Cụ thể)** Laptop văn phòng dưới 23 triệu, máy nào có CPU mới nhất? *(filter `tags van_phong` + `price lte 23tr`; xếp hạng thủ công — **cấm** sort cpu)*
 3. **(Cụ thể)** Có laptop tân trang 10 triệu không? *(từ chối — chỉ laptop mới)*
-4. **(Mơ hồ)** Tư vấn giúp em *(kỳ vọng: hỏi NS/nhu cầu; lượt 3 bắt buộc search)*
+4. **(Mơ hồ)** Tư vấn giúp em *(cùng mẫu hỏi làm rõ; **cấm** hai câu hỏi tách + *ví dụ:* dài)*
 
 ---
 

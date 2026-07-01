@@ -200,7 +200,7 @@ Kết nối MCP server **`products`**; gắn 4 tool vào Agent.
 
 1. **Quy tắc chung** (giọng, zero hallucination, độ dài, định tuyến UC) — nằm sẵn trong instruction prompt, áp dụng mọi lượt.
 2. **SEARCH RULE** — trước mỗi `search_products` tra `sonnn/skills/search_products.md` (detect spec → filters → search).
-3. **Luôn gợi ý SP** — UC1/2/3 phải có **1–3 laptop** (tên + giá + link); `total: 0` → fallback, **cấm** trả lời trống.
+3. **Luôn gợi ý SP** — UC1/2/3 sau khi **đủ điều kiện search** (UC2: có **NS hoặc mục đích**; thiếu **cả hai** → hỏi trước, cấm list) phải có **1–3 laptop**; `total: 0` → fallback, **cấm** trả lời trống.
 4. **ZERO HALLUCINATION** — chỉ nói SP từ MCP.
 5. **Giọng tư vấn viên** — xưng **em** / **bên em**; khách **anh/chị**; cấm catalog/MCP/filter/fallback.
 6. **UC4 Lead** — không search SP mới; thu liên hệ + ghi memories + tóm tắt cho sales; không ép SĐT.
@@ -227,6 +227,7 @@ Kết nối MCP server **`products`**; gắn 4 tool vào Agent.
 | User nói | UC | Kỳ vọng |
 |----------|----|---------|
 | "Dell Pro 14 Essential PV14250 cấu hình gì?" | 1.1 | retrieve uc1 + search skill → `get_product` → spec gọn + link |
+| Paste link MacBook Air M5 Sky Blue + hỏi chi tiết | 1.1 | uc1 nhánh A → `get_product { url }` — **không** search |
 | "Em có 20 triệu, học lập trình" | 2.4 | retrieve uc2 + search skill → 1–3 SP + giá + link; xưng em |
 | "So sánh Asus Vivobook và Lenovo IdeaPad" | 3.1 | retrieve uc3 → 2 lần search/get → bảng so sánh + kết luận |
 | "Gọi lại giúp em, Nam 0901234567, muốn mua Dell" | 4.1 | retrieve uc4 → `read_file` → ghi memories + tóm tắt lead cho sales |
